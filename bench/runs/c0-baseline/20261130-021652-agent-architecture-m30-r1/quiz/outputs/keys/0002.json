@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "A workflow orchestrates LLMs and tools through predefined code paths; an agent is one where the model dynamically directs its own process and tool use. Design W's code fixes the steps even though it calls the model several times, so it is a workflow; Design A's model owns the sequence, so it is an agent. Several model calls (b) and calling the model at all (c) do not decide the category, and prompt length (d) never did (M1).",
+      "distractors": {"b": "M7", "c": "M8", "d": "M1"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The steps and their order are known and never vary, so a fixed workflow gives the predictability and consistency a booking needs, and it spends model calls only where a step truly needs the model. An agent's freedom to skip a required step (a) is a liability here, not a saving, and a workflow can call tools just as an agent can (c); an agent can call a calendar API (d).",
+      "distractors": {"a": "M9", "c": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "What makes a system an agent is the model itself choosing what happens next; if code fixes which model calls run and in what order, it is a workflow, however many calls there are.",
+      "accepted": [
+        "The number of model calls does not decide it; whether the model or the code chooses the next step does.",
+        "A workflow can call the model many times too; only the model choosing its own next steps makes an agent."
+      ],
+      "rationale": "Full credit needs the control-flow test named: in this system the code, not the model, fixes which calls run and in what order, so the call count proves nothing. Saying only that workflows can also make several calls, without naming who chooses the steps, is partial. The teammate's claim shows M7."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Free-form questions need an unpredictable number and order of lookups, so no one can hardcode the path in advance; that is exactly the case where the model should direct the steps. A workflow is not cheaper (a), it can branch on model output (b), and both designs' models have the same knowledge, since the model knows only what it is given (c).",
+      "distractors": {"a": "M9", "b": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "A workflow makes only the model calls the task needs, while an agent pays for a model call at every step, including extra, repeated or wasted steps.",
+      "accepted": [
+        "Each agent step is another model call, so an agent uses more calls and tokens than a fixed path that runs only the needed steps.",
+        "An agent decides its own steps, so it can take extra or repeated steps, each costing another model call."
+      ],
+      "rationale": "Full credit ties the cost to model calls or tokens spent on the agent's self-chosen steps, which can wander or repeat; a fixed path spends exactly the calls its steps need. Saying only that an agent is more advanced, or names no call-or-token mechanism, is partial."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The right system is the simplest one that meets the need; complexity is worth adding only when it demonstrably improves outcomes. An agent buys autonomy at the price of cost, latency and compounding errors, and with no measured problem to solve, that trade is unjustified. More autonomy is not automatically better (a), the training check already exists in the workflow (b), and refusing all change (d) is rigidity, not judgment.",
+      "distractors": {"a": "M9"}
+    }
+  ]
+}

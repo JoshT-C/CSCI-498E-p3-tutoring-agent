@@ -1,0 +1,44 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student sends the assistant its second message in a chat. On this call, what does the model receive as input?",
+      "options": [
+        {"id": "a", "text": "Only the new message, since the model still holds the first message in its own memory"},
+        {"id": "b", "text": "The new message, the whole conversation so far, the system prompt and the tool definitions"},
+        {"id": "c", "text": "The new message plus a summary of every conversation the assistant has had this term"},
+        {"id": "d", "text": "The new message plus the full text of every machine manual, reloaded on every call"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student closes the chat and returns the following week. In one or two sentences, what does the assistant know about last week's conversation by default, and what would have to be true for it to know anything?"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The assistant serves one request with 4 model calls. The system prompt and tool definitions total 2,000 tokens and are sent on every call. The conversation history - the question, the model's outputs, the tool calls and their results - is empty on the first call and after each call grows by exactly 500 more tokens, because that call's output and tool results are appended to it. Each call's input is the system prompt, the tool definitions and the conversation history so far. How many input tokens are sent in total across the 4 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student asks about a detail buried in a 300-page machine manual. In two or three sentences, explain how retrieval (RAG) gets the model the right information without putting the whole manual in its context."
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Your assistant must handle two things: the text of the machine manuals, and each student's training status. For each, say where it should live between requests - in the context window, in files or a database read back into context, or in an indexed store reached by retrieval - and give one reason for each placement."
+    }
+  ]
+}

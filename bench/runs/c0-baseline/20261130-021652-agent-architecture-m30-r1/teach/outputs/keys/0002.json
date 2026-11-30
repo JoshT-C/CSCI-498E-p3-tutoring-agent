@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model is stateless, so the program re-sends everything: the system prompt, the tool definitions and the whole conversation so far, with the new message added. Only the new message (a) assumes the model remembers on its own (M7); a summary of every conversation (c) assumes automatic cross-session memory (M3); reloading every manual (d) assumes a bigger window is automatically better (M8).",
+      "distractors": {"a": "M7", "c": "M3", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "Nothing by default: the model is stateless and the new conversation starts with an empty window. It knows anything only if the program saved notes or records last week and sends them with the new request.",
+      "accepted": [
+        "It knows nothing by default; only saved notes or database records that the program includes in the new request can carry information over.",
+        "Nothing; the window starts empty each session, and anything it knows must be re-fed by the program from saved files or records."
+      ],
+      "rationale": "Full credit needs both halves: nothing carries over by default (stateless model, empty window at session start), and knowing anything requires saved state that the program re-feeds into the new request. Answering only 'it remembers last week' shows M3; stating the forgetting without the re-feeding mechanism is partial."
+    },
+    {
+      "id": "q3",
+      "answer": 11000,
+      "rationale": "The whole history is re-sent every call, so the call inputs are 2,000, 2,500, 3,000 and 3,500 tokens: 11,000 in total. Answering 4,500 (2,000 + 4 x 500 + the 2,000 only once, or similar) prices only the new content and misses that history is re-sent each step."
+    },
+    {
+      "id": "q4",
+      "answer": "The manual is split into chunks and indexed ahead of time; at question time the question is matched to the most relevant passages, and only those passages are appended to the prompt for that request.",
+      "accepted": [
+        "Chunks are indexed with embeddings; matching finds the few most relevant passages and appends only those to the prompt, leaving the rest of the manual on disk."
+      ],
+      "rationale": "Full credit needs the pre-built index (chunking plus embeddings or search), matching the question to passages, and only those passages entering the context. Saying the model read the manual in training, or that RAG means the model knows the whole manual, shows M9."
+    },
+    {
+      "id": "q5",
+      "answer": "Manual text: an indexed store reached by retrieval, because it is reference material too large and often too irrelevant to keep in context. Training status: files or a database read back into context, because it is durable per-student state needed from the start of each visit.",
+      "accepted": [
+        "Manuals: an index queried by retrieval, since the full text is too big for every request; training status: a database or notes file re-fed into context, since it must persist across sessions."
+      ],
+      "rationale": "Full credit: manuals go in the index reached by retrieval with a size or relevance reason; training status in saved files or a database re-fed into context with a persistence reason. Putting the manual in the window on every request shows M8; expecting training status to survive in the model between sessions shows M3."
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is the defining structure: the model picks an action, the program runs it, and the result comes back. A longer prompt or a bigger model changes what a single call can do, but it never changes the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The slip is in 'opening the booking system on its own'. A model only ever produces text: at that point its output is a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments. The program around the model parses that request, runs the tool, and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. A step limit is a stopping condition: it ends the loop and hands the stuck agent to a person. Since all 40 steps already fit in the context, a larger window would change nothing, and 'try harder' does not break a cycle."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The count is 4, not 1. Each model call ends with either one tool request or the final answer: the question drives call 1 (check_calendar), that result drives call 2 (search_manuals), the next drives call 3 (check_training_record), and the last result drives call 4, which writes the answer. Your reason, 'it runs the 3 tools itself', is the same idea as q2: the model never runs tools; the program does, and each result is a fresh call."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: you have the what, the program sends the tool's result back to the model. The why is missing: the result goes into the model's next input and the model is called again, so it can use the result to choose the next step or write the final answer. Without that second call, the loop never turns."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the program gives the model a list of tools, each with a name and a description, and the model picks the one that fits the request. The added claim is wrong: a model call remembers nothing from earlier sessions on its own; it sees only what the program puts in the prompt. Remembering between sessions is something the program has to build, which is the next topic."
+    }
+  ],
+  "summary": "You have the loop's structure down: you picked out what makes a system an agent, chose a step limit as the safeguard against a looping agent, and explained tool choice from the descriptions the model is given. The idea to fix is one you used in three places: the model does not run tools or open systems itself, it only outputs a request; the program runs each tool, and every result comes back as a new model call (q2 and q4, and the count there is 4, not 1). Your q6 aside also assumes the model remembers earlier sessions on its own, which it does not. Next step: retrace the laser cutter request on paper, and for every step write who does it, model or program, and keep a running count of model calls; when you get 4 calls with every tool run by the program, this misconception is closed and you are ready for the context-and-memory lesson."
+}

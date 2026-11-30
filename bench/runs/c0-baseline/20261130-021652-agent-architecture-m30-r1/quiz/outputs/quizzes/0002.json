@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is weighing two designs for the makerspace assistant. Design W: Python code calls the model once to classify a student's question, then a fixed sequence of tool calls written in advance runs for that kind of question, and code finally assembles the answer. Design A: the model is given the question and its tools, and at each step it decides for itself which tool to call next, until it judges that it has the answer. Which statement correctly distinguishes the two designs?",
+      "options": [
+        {"id": "a", "text": "Design A is the agent: its model chooses each next step at run time, while Design W's code fixes which steps run and in what order"},
+        {"id": "b", "text": "Design W is the agent: making several model calls in one request is what defines agency"},
+        {"id": "c", "text": "Both designs are agents: both call the model and run tools while handling a request"},
+        {"id": "d", "text": "Design A is the agent: its model is given a longer and more detailed prompt than the model in Design W"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The booking part of your assistant always does exactly this, in exactly this order: look up the student's training status, check whether the requested slot is free, create the booking if it is, and write a confirmation. The team is debating coding this as one fixed workflow versus letting an agent decide the steps, and your model budget is small. Which is the better choice, and why?",
+      "options": [
+        {"id": "a", "text": "The agent, because it can skip steps it judges unnecessary, which saves model calls"},
+        {"id": "b", "text": "The workflow, because the steps are known in advance, so fixed code running them gives predictable behavior at lower cost"},
+        {"id": "c", "text": "The agent, because a workflow cannot call any tools; only an agent can"},
+        {"id": "d", "text": "The workflow, because an agent could not call the booking calendar API at all"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate says: \"Our assistant must be an agent, because it calls the model three times per request.\" In one or two sentences, explain why calling the model several times does not by itself make a system an agent."
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Students ask your assistant free-form questions like: \"I want to cut a curved piece of acrylic - which machines could I use, do I need training, and when is the shop open next Saturday?\" The assistant has the tools search_manuals, check_training_record and check_calendar, and the number and order of lookups depend on the question and on what each earlier result says. Why does an agent suit this part better than a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Because an agent is cheaper per request, since it skips the Python code a workflow needs"},
+        {"id": "b", "text": "Because a workflow cannot branch on a model's output, so it would give every student the same answer"},
+        {"id": "c", "text": "Because the agent's model knows facts about acrylic and the shop that the workflow's model does not"},
+        {"id": "d", "text": "Because the needed lookups cannot be fixed in advance, so the model should choose each next step"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor's budget makes the cost of each request matter. In one or two sentences, give the main reason a fixed workflow usually costs less per request than an agent handling the same task."
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your booking workflow works well, and the team has measured no problem with it. For the next design review, a teammate proposes replacing it with an agent \"because agents are more advanced and will work better.\" What is the best evaluation of this proposal?",
+      "options": [
+        {"id": "a", "text": "Adopt it, because a more autonomous system is always better when the budget allows it"},
+        {"id": "b", "text": "Adopt it, because an agent could add the training check that the current workflow is missing"},
+        {"id": "c", "text": "Do not adopt it as stated: an agent adds cost, latency and compounding errors, so it pays off only if the flexibility is shown to improve results"},
+        {"id": "d", "text": "Do not adopt it, because a system that works well should never be changed after it ships"}
+      ]
+    }
+  ]
+}
