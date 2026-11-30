@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which of these does NOT take up space in the context window of a single model call?",
+      "options": [
+        {"id": "a", "text": "The tool definitions sent along with the request"},
+        {"id": "b", "text": "The tool results from earlier steps of the session"},
+        {"id": "c", "text": "The corpus of text the model was trained on"},
+        {"id": "d", "text": "The conversation history so far in the session"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "At 5 pm the makerspace assistant finishes helping Jordan. At 9 am the next day a new session helps Priya. By default, what does the model know about Jordan's visit?",
+      "options": [
+        {"id": "a", "text": "Everything, because the conversation is saved in the model's own weights"},
+        {"id": "b", "text": "Nothing, unless the program loads stored text into the new session's input"},
+        {"id": "c", "text": "Everything held in the database, since the model reads the database itself"},
+        {"id": "d", "text": "A summary that the model automatically writes as each session ends"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your model's context window is 200,000 tokens. Mid-session, the fixed part (system prompt plus tool definitions) uses 3,000 tokens and the conversation so far uses 177,000. Each further step adds exactly one 5,000-token tool result, and nothing is compacted or cleared. How many more such tool results fit before the window is full?",
+      "unit": "tool results"
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "The assistant can either send the whole 200-page machine manual with every model call, or send only the pages relevant to the current question. Which of the two costs less per request and is easier for the model to use well?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In the memory-tool pattern, why does the agent write notes to files as it works rather than only at the end of the session?",
+      "options": [
+        {"id": "a", "text": "The context might be reset at any moment, losing unrecorded work"},
+        {"id": "b", "text": "Writing a file costs far less than sending the same tokens would"},
+        {"id": "c", "text": "The model cannot answer any question before it has read a file"},
+        {"id": "d", "text": "Notes in files remove the need to return tool results at all"}
+      ]
+    }
+  ]
+}

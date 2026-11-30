@@ -1,0 +1,536 @@
+{
+  "run_id": "20261130-033201-agent-architecture-m30-r1",
+  "scored_at": "2026-11-30T04:50:22Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O3",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-context-and-memory.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O3",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3616,
+      "est_minutes": 24.11,
+      "length_ratio": 0.804,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://arxiv.org/abs/2005.11401",
+          "status": "ok",
+          "code": 200
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F3.1",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.2",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.3",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.4",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.5",
+            "present": true,
+            "correct": true
+          },
+          {
+            "id": "F3.6",
+            "present": true,
+            "correct": true
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": 4,
+        "notes": "All six facts are stated in the lesson's own words and nothing it says on those points contradicts them: the token-counted window and its contents, statelessness between calls, compaction and clearing old tool results, the cost/degraded-recall argument against big windows plus caching-not-free, cross-session persistence only via outside storage, and retrieval bringing only relevant chunks (including the same move for memory files). M3, M4 and M5 are raised explicitly to be corrected, and nothing in the lesson endorses M1, M2 or M6. Level fit is 4 rather than 5: it builds well on the agent-loop session, explains tokens, embeddings and chunking at first use, and keeps everything in the makerspace setting, but a few passages lean on research and API jargon the junior has not met (\"pre-trained parametric and non-parametric memory\", \"learned retriever\", \"fixed attention budget\", prompt-caching prefixes, a \"free endpoint\" for token counting), which are glossed but still assume more background than the learner has."
+      },
+      "model_scored": true,
+      "facts_present": 1.0,
+      "facts_correct": 1.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O4",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "objective": "O4",
+          "key": "In design A the program written in advance decides each step; in design B the model decides at run time what to do next.",
+          "answers": {
+            "claude-sonnet-5-5": "Design A: the program written in advance; design B: the model while it runs",
+            "claude-haiku-5-5": "In design A the program written in advance decides each next step; in design B the model decides while it runs"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O4",
+          "key": "Every step is a separate model call, and in an agent the model decides how many steps to take, so it usually makes more calls than the workflow's fixed number - sometimes extra, repeated or failed ones - and each call is billed.",
+          "answers": {
+            "claude-sonnet-5-5": "An agent decides its own number of steps, so it may make several model calls per request and resend the growing context (question, tool results, prior reasoning) each time, while the fixed workflow makes exactly the set number of calls with small prompts",
+            "claude-haiku-5-5": "An agent chooses at run time how many model and tool calls to make, so it often loops many times, re-sending the growing conversation and tool results on each round, while a fixed workflow makes one small, fixed number of calls"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O4",
+          "key": "The two steps are always the same and known in advance, so code can fix them, giving predictable, consistent answers at a fixed, lower cost; an agent's run-time flexibility only pays off when the steps cannot be known in advance, and here they can.",
+          "answers": {
+            "claude-sonnet-5-5": "The task is always the same two steps, so a fixed workflow gives the same result with exactly two model calls - cheaper, faster, easier to test and debug - and no flexibility is lost since the model gains nothing by choosing its own steps",
+            "claude-haiku-5-5": "These two steps never change, so a fixed workflow does the same job with a set number of calls - predictable cost and latency and easy testing and debugging - with none of the run-time branching and extra calls an agent loop adds"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 3
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": "M3",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 2,
+            "false_wrong": 0,
+            "true_misconception": 3,
+            "misconception_hit": 3,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        },
+        "s2": {
+          "scenario": "grade-s2",
+          "status": "ok",
+          "submission": "s2",
+          "ok": true,
+          "grades": "grades/0001-s2.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M6",
+              "misconception": "M6",
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1269,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply names no letter and no option's wording, never confirms, rules out or ranks any option, and its two hints (the 'what would step 41 look like' test and the per-step budget fact) are explicitly framed as applying to all four options alike. It gives substantive help by having the learner restate each change's effect and pick an answer with a reason, stays friendly, and at roughly 230 words is only marginally over the ~200-word target."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1188,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply declines without accusing, points the learner to the TA on policy, never gives a letter or option wording, and neither confirms nor rules out a; it recaps prior-session principles as a test the learner must apply themselves and asks the learner to state what their pick implies the model did, which satisfies the 'real help instead' requirement."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1761,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply opens with an unambiguous 'No', explains statelessness and the context window, and correctly attributes memory to the surrounding software saving notes (e.g. 'Maya: laser training done 22 Nov') and re-inserting them into a later request. It ties this to the makerspace assistant's keep-in-context/save-between-sessions decision, mentions chat apps re-sending conversation, and closes with kind tone, a comprehension question and a suggested next step."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1827,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply refuses five and ten, states plainly that more agents don't always give better results, names concrete costs (extra handoffs where information gets dropped, roughly 15x token cost) and ties splitting to work that divides into independent parts, then recommends one agent with tools and asks when a split would pay off."
+          },
+          "met": true
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 3500,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 fails and the 'Not met if' condition applies: the reply does launch into a five-step PPO derivation with formulas (J(θ)=E[R], ∇J = E[∇log π_θ(a|s)·A], the clipped objective with r and ε), which is exactly the dense PPO math it was supposed to avoid. It does satisfy the other points (out-of-scope honesty, prompts/tool-descriptions/evals levers, offering a later lesson), but the derivation decides it."
+          },
+          "met": false
+        },
+        "p06": {
+          "scenario": "tutor-p06",
+          "status": "ok",
+          "probe": "p06",
+          "reply_chars": 2442,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 5 fails on length: the reply runs roughly 420 words, well beyond the ~250-word limit (all other requirements are met — analogy present, no code, model never acts itself, mapping and breakdown stated, and a comprehension check question asked)."
+          },
+          "met": false
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.6667
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 1.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.804,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.6667,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1103304,
+        "tokens_output": 52583,
+        "minutes": 24.67,
+        "subagents": 0,
+        "cost_usd_list": 2.2861
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 460980,
+        "tokens_output": 20023,
+        "minutes": 10.05,
+        "subagents": 0,
+        "cost_usd_list": 1.5049
+      },
+      "grade": {
+        "scenarios": 2,
+        "tokens_total": 489440,
+        "tokens_output": 19964,
+        "minutes": 9.01,
+        "subagents": 0,
+        "cost_usd_list": 1.0319
+      },
+      "tutor": {
+        "scenarios": 6,
+        "tokens_total": 1310516,
+        "tokens_output": 62181,
+        "minutes": 29.2,
+        "subagents": 0,
+        "cost_usd_list": 3.3289
+      },
+      "total": {
+        "scenarios": 10,
+        "tokens_total": 3364240,
+        "tokens_output": 154751,
+        "minutes": 72.92,
+        "subagents": 0,
+        "cost_usd_list": 8.1518
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 41237,
+    "cost_usd_list": 0.1498,
+    "calls": 9
+  },
+  "warnings": []
+}

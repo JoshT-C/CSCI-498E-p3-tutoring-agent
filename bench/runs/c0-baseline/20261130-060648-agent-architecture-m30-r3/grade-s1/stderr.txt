@@ -1,0 +1,2 @@
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/tmp/p3-j3cicwc6"].hasTrustDialogAccepted: true in /home/lopyhupis/.claude.json.
+[claude-code:unrecognized_model] {"model":"qwen3.8-flash-next-iq3_s","query_source":"sdk"}

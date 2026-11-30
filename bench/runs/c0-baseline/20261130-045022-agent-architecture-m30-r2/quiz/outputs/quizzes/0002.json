@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches two designs for the makerspace assistant answering \"How do I use the drill press?\". Design X: the program always calls search_manual first, then passes the result to the model to write the answer. Design Y: the model is given the question and the tool descriptions, and decides for itself which tools to call, how many times, and when to write the final answer. Which design is the agent, and why?",
+      "options": [
+        {"id": "a", "text": "X, because its steps being fixed in code ahead of time is exactly what acts on its own"},
+        {"id": "b", "text": "Y, because the model decides which tool to call next and when to write the answer"},
+        {"id": "c", "text": "Y, because there the model itself carries out the tools, which a workflow never does"},
+        {"id": "d", "text": "Y, because the more model calls a system makes, the more of an agent it is"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "For the request \"Book the laser cutter for Friday at 3 pm\", the program always does this: one model call turns the sentence into a machine name and a time, then the program calls check_training, then check_calendar, then book, in that order. Is this a workflow or an agent?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate argues: \"Don't call our booking check a workflow - that is just if/else code with no real AI in it.\" Why is that wrong?",
+      "options": [
+        {"id": "a", "text": "They are right: the steps of a workflow are code, so none of them can call the model"},
+        {"id": "b", "text": "The workflow would become a real agent once its prompts are written in enough detail"},
+        {"id": "c", "text": "The workflow still spends model calls, so the choice does not change the budget"},
+        {"id": "d", "text": "A workflow can call the model inside fixed steps; what is fixed is the path, not the use of the model"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is deciding how to build each part of the makerspace assistant. For which part is a fixed workflow the better choice?",
+      "options": [
+        {"id": "a", "text": "Answering \"why won't my print stick?\" questions, where the next step depends on what the student last tried"},
+        {"id": "b", "text": "Chatting with students about which machines might suit an open project idea"},
+        {"id": "c", "text": "The booking check, which must always confirm training, then availability, then book, in that order"},
+        {"id": "d", "text": "Deciding how to fix a failing booking script, where each step depends on what the last step showed"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your sponsor's budget allows 900 model calls a day. A fixed workflow makes exactly 4 model calls per booking request. An agent version of the same request averages 6 calls and sometimes needs 11. What is the largest number of booking requests a day the workflow version can handle within this budget?",
+      "unit": "requests"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Before choosing between a fixed workflow and an agent for a part of the assistant, one question about the task's steps settles most such choices. In one sentence, what is that question?"
+    }
+  ]
+}

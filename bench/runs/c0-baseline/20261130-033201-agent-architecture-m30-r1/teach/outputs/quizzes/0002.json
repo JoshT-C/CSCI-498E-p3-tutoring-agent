@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Two students each have their own conversation with your makerspace assistant today, one after the other. The program saves nothing between conversations. In the second conversation, what does the assistant know about the first?",
+      "options": [
+        {"id": "a", "text": "Everything, because the model keeps each conversation it generates"},
+        {"id": "b", "text": "Nothing, unless the program stored something and adds it to the second conversation"},
+        {"id": "c", "text": "A summary, because the program automatically compacts each conversation when it ends"},
+        {"id": "d", "text": "The final answer only, because intermediate steps are dropped automatically"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "In one agent run, the model is called again at step 5, five calls after the first. It correctly uses a fact stated only in step 2. In one or two sentences: how does step 5 have access to step 2, given that the model itself keeps nothing between calls?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team switches the assistant to a model with a 1,000,000-token context window instead of 200,000, and leaves the program otherwise unchanged, letting history pile up freely. What should they expect?",
+      "options": [
+        {"id": "a", "text": "Better recall, because a bigger window is simply a better scratchpad"},
+        {"id": "b", "text": "No cost change, because only the model's output is billed"},
+        {"id": "c", "text": "Recall from the fuller window can worsen, and every fuller call costs more"},
+        {"id": "d", "text": "No more need for compaction, because the history now always fits"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student says, \"Remember that I'm certified for the 3D printer.\" Your program could handle this with compaction, a memory file, or a bigger context window. Which one can make the assistant know this next week, and why do the other two fail?"
+    },
+    {
+      "id": "q5",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The assistant's first model call has 1,000 input tokens. Each call's output, plus the tool result that follows it, adds 500 tokens to the history. Every call is sent the whole history so far as its input, and nothing is compacted. Across the three model calls, how many input tokens are sent in total?",
+      "unit": "tokens"
+    }
+  ]
+}

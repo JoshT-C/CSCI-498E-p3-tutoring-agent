@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A fixed workflow and an agent are two ways of building a system around a language model. Both can call the model several times and run tools along the way. What separates an agent from a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Who decides what happens next: code written in advance, or the model while it runs"},
+        {"id": "b", "text": "Whether the system runs any tools at all, or answers from the model alone"},
+        {"id": "c", "text": "Whether a language model is used anywhere in the system, or only plain code"},
+        {"id": "d", "text": "Whether the system can remember earlier conversations with the same student"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Design A: your program always runs the same three steps in the same order - call the model to pull a machine name and a date out of the student's question, run check_calendar, then call the model again to write the answer. Design B: the model is given check_calendar as a tool and is free to call it as many times as it wants, or not at all, before writing its answer. In one sentence each: in design A and in design B, who decides what the next step is - the program written in advance, or the model while it runs?"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says: \"Our booking flow always runs check_training, then check_calendar, then create_booking, in that order - so it must be just a script with no model calls in it.\" Which reply to the teammate is correct?",
+      "options": [
+        {"id": "a", "text": "Correct - a system whose steps are fixed in advance never calls the model"},
+        {"id": "b", "text": "Wrong - the code fixes the order of the steps, but any step can still be a model call"},
+        {"id": "c", "text": "Wrong - a fixed order of tool calls is on its own enough to make the flow an agent"},
+        {"id": "d", "text": "Correct - only an agent can make changes in a real system like the booking calendar"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your model budget is small. Which of these makerspace assistant features is the best fit for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Answering \"is machine X free on day D?\": always extract the machine and date, query the calendar, then write the answer"},
+        {"id": "b", "text": "A study mode that quizzes a student on any machine, choosing each next question from how the student answered the last one"},
+        {"id": "c", "text": "A project-help mode that answers open-ended questions with as many manual lookups and calendar checks as each one turns out to need"},
+        {"id": "d", "text": "A debugging helper that tries a fix, reads the error message, and decides from it what to try next until the student's code runs"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor asks why an agent version of the manual-question feature would cost more per request than a fixed workflow that does the same job. In two or three sentences, explain why."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your sponsor suggests: \"Make the whole assistant one agent - it is the more modern design, and it will impress the review panel.\" The manual-question feature always does two things: search the manual for the student's question, then write an answer from what was found. In two or three sentences, give the strongest case for building that feature as a fixed workflow instead."
+    }
+  ]
+}

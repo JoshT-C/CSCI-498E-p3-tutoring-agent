@@ -1,0 +1,95 @@
+{
+  "duration_api_ms": 159414,
+  "stop_reason": "end_turn",
+  "session_id": "52b37e80-f8f1-4a11-ba8a-9078e636a040",
+  "total_cost_usd": 0.33383525,
+  "usage": {
+    "input_tokens": 5,
+    "cache_creation_input_tokens": 23515,
+    "cache_read_input_tokens": 90383,
+    "output_tokens": 5666,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 5,
+      "outputTokens": 5666,
+      "cacheReadInputTokens": 90383,
+      "cacheCreationInputTokens": 23515,
+      "webSearchRequests": 0,
+      "costUSD": 0.33383525,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Skill",
+      "tool_use_id": "call_e8c7da60221940e6aa5afa45",
+      "tool_input": {
+        "skill": "claude-api"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Let's try a different angle. This one holds the whole idea: the model has no hands.\n\nPicture the model as an expert advisor locked in a room — no computer, no phone, no door they can open. All the advisor can do is write on paper and slide it under the door. Outside stands an assistant — that's your program — and the assistant has hands: it can open the booking calendar, call an API, look things up.\n\nBeforehand, the advisor is shown which forms exist and what fields each has (\"book_equipment: machine, date, time\"). That sheet of form descriptions is the tool descriptions you write. When a student asks your assistant to book the 3D printer for Thursday at 3, the advisor slides out a filled-in form: *book_equipment — 3D printer, Thursday, 15:00*. That form is the tool call, and the fixed fields matter: the assistant outside can carry it out mechanically, without guessing at prose.\n\nTwo things to hold onto:\n\nThe advisor never touches the calendar. The assistant outside actually calls the booking system, then slides the result back under the door as text: \"Thursday 15:00 — booked.\" The model only chose which form to fill in and what to write in the fields.\n\nWhen the result comes back, the assistant starts a fresh call: it hands the advisor the whole stack — question, form, result — and the advisor writes either another form or the final answer. The advisor has no memory between calls; it knows only what's on the page it's handed. That's also why cost grows with each step: the stack gets re-read every time, which matters for your small budget.\n\nA real tool call is exactly this, in JSON instead of paper, with the assistant being code you write.\n\nOne check: in the \"is the laser cutter free Friday?\" run you traced on paper — which parts were the advisor writing, and which were the assistant outside doing? If that click lands, tool calling is done and context and memory is your next lesson — say the word and I'll build it.",
+  "ttft_ms": 15653,
+  "type": "result",
+  "duration_ms": 159558,
+  "uuid": "dd00a91e-e20a-4dda-98c6-f5a636f3dfeb",
+  "ttft_stream_ms": 99,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 12658,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

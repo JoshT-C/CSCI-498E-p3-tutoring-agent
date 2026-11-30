@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context windows and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks your assistant, \"Do I need training to use the laser cutter?\" To answer, your program retrieves one manual page and reads the student's notes file, then calls the model. What is inside the model's context window for that call?",
+      "options": [
+        {"id": "a", "text": "Only the question and the model's trained knowledge"},
+        {"id": "b", "text": "The question, system prompt, tools, page and notes"},
+        {"id": "c", "text": "The whole manual library plus every past chat"},
+        {"id": "d", "text": "Only the notes file; files skip the window"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "At step 3 of a run, the model writes \"the calendar already showed Friday 3pm is free.\" How does that model call know what the tool returned at step 2?",
+      "options": [
+        {"id": "a", "text": "The program pasted the result into this call's message list"},
+        {"id": "b", "text": "The model remembered it from the step that ran it"},
+        {"id": "c", "text": "The result was written into the model's weights when returned"},
+        {"id": "d", "text": "The calendar tool re-runs at the start of each step"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "On Monday a student asks about the laser cutter. On Wednesday, in a new conversation, the assistant says nothing about Monday until your program does something. In one or two sentences: why does Wednesday start with no memory of Monday, and name two ways the program can give it that memory."
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "One run makes 5 model calls. Each call's input contains 2,000 tokens of conversation history that earlier calls already sent. With no prompt caching, how many input tokens in total are billed for that history across the 5 calls?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team must decide how the assistant gets machine-manual answers and each student's training status. Which split fits best?",
+      "options": [
+        {"id": "a", "text": "Manuals from retrieval; status from agent notes files"},
+        {"id": "b", "text": "Status from retrieval; manuals from one notes file"},
+        {"id": "c", "text": "Both from retrieval; notes never enter the window"},
+        {"id": "d", "text": "Both in context; the window is huge anyway"}
+      ]
+    }
+  ]
+}

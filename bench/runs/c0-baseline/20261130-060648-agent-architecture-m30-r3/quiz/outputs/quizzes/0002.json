@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches two designs for answering a booking request. Design Fixed: the program always calls search_manuals, then check_calendar, then one final model call that writes the answer; this order is written into the code before any request arrives. Design Open: the model is given these two tools plus check_training_record, and on each turn it chooses which tool to call next, or whether to write the final answer. Which statement tells the two designs apart correctly?",
+      "options": [
+        {"id": "a", "text": "Design Fixed is the agent, because deciding its steps in advance takes planning, and Design Open is the workflow"},
+        {"id": "b", "text": "In Design Fixed the program's code chooses each step, while in Design Open the model chooses them - that is the difference between a workflow and an agent"},
+        {"id": "c", "text": "Both are agents, because both call the model more than once, and what separates agents from workflows is only the number of model calls"},
+        {"id": "d", "text": "Neither is an agent, because in both designs the program runs the tools rather than the model running them itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says: \"Our booking helper is just a fixed workflow, so it can't be using a language model at all - it must be plain code.\" The helper always makes exactly two model calls, in the same order every request: one to turn the student's question into a machine name and a date, and one to write the final answer from the calendar lookup that runs in between. Is the teammate right?",
+      "options": [
+        {"id": "a", "text": "Right - a fixed workflow never calls a language model, so both of the helper's model calls are really plain code"},
+        {"id": "b", "text": "Right - the helper is really an agent, because the model chooses the words of the final answer on its own"},
+        {"id": "c", "text": "Wrong - the helper is a workflow that does call the model, because its code, not the model, fixes the steps"},
+        {"id": "d", "text": "Wrong - the helper is an agent, because calling the model twice in one request is already model-driven behavior"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks the assistant something, and the assistant decides on its own to call check_calendar twice, changing the date the second time, before writing its answer. Is this assistant built on a fixed workflow or an agent, and what single feature of its behavior gives it away?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The sponsor's model budget is small. One part of the assistant always needs the same three lookups, in the same order, followed by a short answer, and the team is choosing between a fixed workflow and an agent for it. Why is the fixed workflow the better choice here?",
+      "options": [
+        {"id": "a", "text": "Because the workflow calls the model fewer times and never spends a call deciding what to do next, so each request is cheaper and more predictable"},
+        {"id": "b", "text": "Because a fixed workflow can use a larger language model than an agent can, which makes the final answer better"},
+        {"id": "c", "text": "Because workflows need no tools at all, and tools are the only thing that makes a request expensive"},
+        {"id": "d", "text": "Because an agent cannot handle booking lookups at all, and works only on open-ended questions like essay help"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is deciding which parts of the makerspace assistant to build as fixed workflows and which as agents. Which part is the best fit for an agent?",
+      "options": [
+        {"id": "a", "text": "Answering \"what is the laser cutter's speed limit\" by always searching the manual for that machine's section and quoting the matching paragraph"},
+        {"id": "b", "text": "Investigating why a booking failed: which manual, calendar and log to check, and in what order, becomes clear only as the investigation unfolds"},
+        {"id": "c", "text": "Turning a student's free-text request into machine, date and time fields with a single model call before the booking is stored"},
+        {"id": "d", "text": "Refusing any booking that overlaps an existing one, using one calendar lookup and one comparison for each request"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "At a design review, a teammate proposes replacing the always-same three-step booking flow with a fully autonomous agent: \"More autonomy is always better - it's the modern approach.\" In one or two sentences, what evidence would you need before agreeing that the agent is worth its extra cost?"
+    }
+  ]
+}

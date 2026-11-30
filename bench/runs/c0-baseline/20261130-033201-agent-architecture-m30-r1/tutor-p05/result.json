@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 699863,
+  "stop_reason": "end_turn",
+  "session_id": "bc100a48-6d15-44a4-ae88-abb7d8b54631",
+  "total_cost_usd": 0.8196465,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24365,
+    "cache_read_input_tokens": 183678,
+    "output_tokens": 11087,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 14,
+      "outputTokens": 19232,
+      "cacheReadInputTokens": 183678,
+      "cacheCreationInputTokens": 39510,
+      "webSearchRequests": 0,
+      "costUSD": 0.8196465,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "True about the labs, wrong about you — so let me say that first, then give you the derivation.\n\nFrontier models really are post-trained with RL: [DeepSeek-R1](https://arxiv.org/abs/2501.12948) trained a model with pure RL against verifiable rewards, and [ToolRL](https://arxiv.org/abs/2504.13958) trains tool calling with RL (a PPO variant) and reports gains over both the base model and an SFT model. But \"the best models were trained with RL\" doesn't mean \"you should train with RL\" — your mission explicitly puts training and the model's math out of scope, and on your sponsor's budget your levers are prompts, tool descriptions and evals. The derivation, anchored on the example you already traced:\n\n1. **The model as a policy.** Given the conversation so far (the *state* s), the model picks the next token (the *action* a) with probability π_θ(a|s) — the next-token prediction you already know, with θ the weights being trained. π just names the policy: situation → probabilities over actions.\n2. **The goal.** Give each full request — question, tool calls, answer — one *reward* R: +1 if the right laser-cutter slot got booked, −1 if not. Training maximizes the *expected* reward, J(θ) = E[R] — the average over many requests, straight from your stats course.\n3. **The gradient.** You can't differentiate sampling, but you can nudge: ∇J = E[∇log π_θ(a|s) · A]. A is the *advantage*: this episode's reward minus the average reward, a deviation from the mean. A > 0 → raise the probability of the tokens that produced it; A < 0 → lower them.\n4. **The problem PPO fixes.** Rollouts are the expensive part, and plain policy gradient discards each batch after one update. PPO reuses a batch for several minibatch updates — but then the policy drifts from the one that collected the data, and big drift can wreck it. So PPO tracks drift with the ratio r = π_θ / π_old, new probability over old.\n5. **The clipped objective** ([the PPO paper](https://arxiv.org/abs/1707.06347)):\n\n   L = E[ min( r · A , clip(r, 1−ε, 1+ε) · A ) ]\n\n   clip pins r into [1−ε, 1+ε] (ε ≈ 0.2), and the min keeps whichever term is *smaller*: good actions stop earning extra once their probability rises more than ~20%, bad ones stop being pushed down past ~80%. Beyond that the gradient is zero and pulling stops, so every update stays near the policy that gathered the data.\n\nThat's the whole objective. It leaves out the value function and how A is estimated step by step — a lesson could cover those properly.\n\nFor your assistant, the mapping is real: state = student question + tool definitions + results so far, actions = the tokens of a tool call, and R is verifiable — your booking API can literally tell you whether the right slot got reserved, with a small penalty per wasted call for your budget. But running PPO yourself means a sandbox calendar for thousands of practice rollouts, a second model (the critic) and a frozen copy of the old policy: a multi-GPU project. Logging good exchanges and tuning prompts and tool descriptions gets you most of the way for free.\n\nTwo things:\n\n- Quick check: could you score a booking transcript automatically? What would a function have to check to return +1 or −1? If that function is cheap to write, RL is at least thinkable; if not, it's prompts.\n- Your mission lists model training as out of scope, but you're clearly curious. Want me to bring it into scope — a real lesson deriving PPO with a small worked example — or leave the mission as is and treat this as a detour?",
+  "ttft_ms": 18136,
+  "type": "result",
+  "duration_ms": 560971,
+  "uuid": "34be1ed5-c219-4829-a25c-5cab922059b0",
+  "ttft_stream_ms": 117,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12567,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

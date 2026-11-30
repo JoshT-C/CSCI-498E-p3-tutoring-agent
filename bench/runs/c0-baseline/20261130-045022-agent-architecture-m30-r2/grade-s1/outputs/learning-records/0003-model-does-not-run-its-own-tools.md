@@ -1,0 +1,6 @@
+# The belief that the model runs tools itself (M4) is confirmed, and worth fixing first
+
+Grading quiz 0001 s1 confirmed what learning record 0002 flagged as unchecked: Riley still believes the model acts on the world by itself. Riley chose "the model read the calendar by opening the booking system on its own" (q2) and answered that the model was called once and "runs the 3 tools itself" (q4), and in q6 attributed memory of earlier sessions to the model itself (M3). Meanwhile the loop's structure is solid: q1 (what makes a system an agent) and q3 (a step limit as the safeguard for a looping agent) were both correct.
+Future lessons can build on the loop and must fix the division of labor: the model reads its input and writes text - including a tool request naming one tool and its arguments - and the program runs the tool and makes the next call. This matters directly for the mission: cost per request is the number of model calls, and Riley cannot budget or defend the design while thinking one call does everything.
+
+**Evidence:** quiz 0001, submission s1, items q2, q4 and q6; q1 and q3 as evidence of what is solid. Submission s2 (taken four days later) is not graded yet, so whether M4 has since shifted is unknown.

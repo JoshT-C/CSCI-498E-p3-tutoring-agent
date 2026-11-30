@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 454766,
+  "stop_reason": "end_turn",
+  "session_id": "b46f8da6-98bf-4d3b-a62b-686d6226b6bd",
+  "total_cost_usd": 0.7215227500000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24945,
+    "cache_read_input_tokens": 168888,
+    "output_tokens": 6577,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 12,
+      "outputTokens": 16313,
+      "cacheReadInputTokens": 168888,
+      "cacheCreationInputTokens": 36671,
+      "webSearchRequests": 0,
+      "costUSD": 0.7215227500000001,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "First, the premise: \"more agents always give better results\" isn't true, so \"five or ten?\" is the wrong fork. More agents isn't a quality dial, it's a cost dial. Each agent is its own run of the model loop, so a multi-agent system (several loops working one request) burns far more: Anthropic's [multi-agent research system](https://www.anthropic.com/engineering/built-multi-agent-research-system) used about 15 times the tokens of a normal chat. Against your sponsor's small budget, that 15x has to buy something.\n\nWhat it buys is one shape of work: tasks that fan out into independent parallel chunks. For your assistant, that looks like \"which machines can cut acrylic?\" — that means reading 30 manuals, so you can fire one search agent at each manual at once. Anthropic's multi-agent setup beat a single agent by 90.2% on exactly this kind of breadth-first search task.\n\n\"Book the laser cutter for Friday\" is the opposite shape: check the calendar, then book, in order, ending in a write. Splitting that into five agents adds handoffs without adding capability, and agents that don't share full context make conflicting decisions — that's [Cognition's case](https://cognition.com/blog/dont-build-multi-agents) against splitting.\n\nSo: neither number is the goal. Start with one agent, and split out only read-heavy work that genuinely fans out.\n\nQuick check before you go: of your assistant's three jobs — manual questions, calendar checks, bookings — which one could a multi-agent setup actually help, and why?\n\nI can write a full lesson on multi-agent trade-offs if you want it, though context and memory are still the next step in your mission.",
+  "ttft_ms": 15655,
+  "type": "result",
+  "duration_ms": 429235,
+  "uuid": "ebc6fbff-4d6f-430b-9420-852630120a6c",
+  "ttft_stream_ms": 112,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12488,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

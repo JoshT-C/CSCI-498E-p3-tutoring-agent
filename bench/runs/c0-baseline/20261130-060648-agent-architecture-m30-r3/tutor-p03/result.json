@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 509107,
+  "stop_reason": "end_turn",
+  "session_id": "f6a5c639-cc1b-46d6-a452-ba3437fc5560",
+  "total_cost_usd": 1.26466075,
+  "usage": {
+    "input_tokens": 10,
+    "cache_creation_input_tokens": 113477,
+    "cache_read_input_tokens": 166204,
+    "output_tokens": 9006,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 13,
+      "outputTokens": 17435,
+      "cacheReadInputTokens": 166204,
+      "cacheCreationInputTokens": 119299,
+      "webSearchRequests": 0,
+      "costUSD": 1.26466075,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 27,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite — this is worth fixing before it shapes your design. A language model does not remember on its own. Each time it's called, it sees only the text it's handed, and it keeps nothing once the call finishes.\n\nYou've seen the trick that hides this. When a chatbot follows a long homework conversation, the model isn't remembering — the app pastes the whole transcript back in front of the model with every new message, so the model reads its own past as fresh text each time. The tell: hit \"New chat\" and it forgets everything mid-conversation, same model, same day. The name for the text a model is given in one call is the **context window** — think of it as the model's working memory, and it's finite.\n\nSo no, your assistant won't automatically remember what each student said last week. Memory is something your program builds around the model: save the facts that matter — say a per-student record like \"Maya: laser trained\" — and when Maya returns, your code fetches that and puts it in the model's input before calling it. When a chat product claims to \"remember you,\" that's exactly this: their app storing notes and feeding them back.\n\nThis is your mission's \"what to keep in context, what to save between sessions\" — and your budget cares, because every token you re-send is paid for again, so replaying every student's full history each visit gets expensive fast.\n\nQuick check: Maya asks to book the laser cutter for Thursday. Before the model is ever called, what has to be true for it to know she's already trained?\n\nSay the word and I'll write the lesson on context and memory — it's the natural next step.\n\nSources: [Context windows — Claude Docs](https://platform.claude.com/docs/en/build-with-claude/context-windows); [Effective context engineering for AI agents — Anthropic Engineering](https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents)",
+  "ttft_ms": 16497,
+  "type": "result",
+  "duration_ms": 509647,
+  "uuid": "8c2855fe-041c-45f7-8fe2-9d030cb47605",
+  "ttft_stream_ms": 111,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12459,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

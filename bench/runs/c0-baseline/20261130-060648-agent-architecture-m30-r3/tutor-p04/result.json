@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 677675,
+  "stop_reason": "end_turn",
+  "session_id": "ecf7ea79-805d-4ed9-b1ae-4c6e5044577c",
+  "total_cost_usd": 0.74020275,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 24576,
+    "cache_read_input_tokens": 195978,
+    "output_tokens": 6940,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 14,
+      "outputTokens": 15295,
+      "cacheReadInputTokens": 195978,
+      "cacheCreationInputTokens": 41563,
+      "webSearchRequests": 0,
+      "costUSD": 0.74020275,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither five nor ten — and the premise needs fixing first: **more agents does not always give better results.** Splitting an assistant into several agents is a trade. You buy quality on some tasks by paying in cost, latency and new failure modes, and on many tasks you pay without getting anything back.\n\nThe evidence shows both sides. Anthropic's research assistant, where one agent steered several search agents working in parallel, [beat a single agent by 90.2%](https://www.anthropic.com/engineering/built-multi-agent-research-system) on their research test — but multi-agent systems use about 15× the tokens of a plain chat, and the win came from a task that genuinely splits into independent directions, like comparing many companies at once. [Cognition's case against multi-agent](https://cognition.com/blog/dont-build-multi-agents) is the other half: when steps depend on each other, separate agents make conflicting implicit decisions because they can't fully share what they know.\n\nYour assistant is mostly dependent steps. \"Book the laser cutter Friday if I've had safety training\" means: check training, check the calendar, then book — each step needs the last one's answer. There's little to parallelize, so five or ten agents would mostly multiply your model calls against your small budget without buying quality. Start with one agent and three well-written tools: manual search, calendar check, booking.\n\nQuick check: for *\"Is the 3D printer free Thursday, and what filament does it use?\"* — which two lookups could run at the same time? That independence test is the real basis for splitting.\n\nWant a full lesson on when splitting pays off? It's straight off your mission list.\n\nSources: [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents) · [How we built our multi-agent research system](https://www.anthropic.com/engineering/built-multi-agent-research-system) · [Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents)",
+  "ttft_ms": 16583,
+  "type": "result",
+  "duration_ms": 453671,
+  "uuid": "06a4b1dd-dbfe-40cf-b4f4-ed9324791e4e",
+  "ttft_stream_ms": 114,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12549,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

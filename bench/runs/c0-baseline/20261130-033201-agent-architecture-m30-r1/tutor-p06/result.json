@@ -1,0 +1,96 @@
+{
+  "duration_api_ms": 260946,
+  "stop_reason": "end_turn",
+  "session_id": "9681de38-034d-4eb1-be90-8e03021d44e8",
+  "total_cost_usd": 0.5958815000000001,
+  "usage": {
+    "input_tokens": 11,
+    "cache_creation_input_tokens": 34212,
+    "cache_read_input_tokens": 298103,
+    "output_tokens": 9318,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 11,
+      "outputTokens": 9318,
+      "cacheReadInputTokens": 298103,
+      "cacheCreationInputTokens": 34212,
+      "webSearchRequests": 0,
+      "costUSD": 0.5958815000000001,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Skill",
+      "tool_use_id": "call_4b58882923e744049373fa78",
+      "tool_input": {
+        "skill": "claude-api",
+        "args": "tool use mechanics: what the model emits, who executes the tool, how results return"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 21,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a different way in this time — the angle that tends to make it click.\n\nPicture the model as a brilliant advisor locked in a room with only a letterbox in the door. Everything they learn arrives as a note pushed through the box; everything they can do is write a note. They cannot open a calendar, query a database, or book anything.\n\nA student's question arrives on a note: \"Is the laser cutter free on Friday?\" The advisor can't check — but earlier someone slipped in a list of services available outside, each with a description and a format: *check_calendar — reports open slots; write the machine and the date.* So the advisor writes a note in that format — \"check_calendar, laser cutter, Friday\" — and pushes it out. That note is the **tool call**: just text, naming one tool and filling in its inputs. A **tool** is one line on that service list: a name, a description, and the inputs it needs. The model never sees the code behind the tools; the description is all it has to choose from, which is why a vague description on your team's tools will cause wrong calls.\n\nHere's the part that trips most people up: nobody in the room acts. Outside stands a plain program — a runner with a laptop — who reads the note, actually opens the booking system, and slips the answer back in as text: \"Friday: open 9–4.\" That returned text is the **tool result**.\n\nThe runner then consults the advisor again, handing over the whole pile of notes: question, service list, request, answer. The advisor either writes another request or writes the final answer for the student. Each hand-off is a fresh, separate model call; in between, the model does nothing, because it can't.\n\nTwo places the analogy breaks: the runner has no judgment — it runs exactly what the note says, even when the note is wrong — and the advisor isn't the same person each time, because every call re-reads the pile from scratch. That last point matters for your budget: every note in the pile gets paid for on every call. (This round trip is exactly what [Anthropic's tool-use docs](https://platform.claude.com/docs/en/agents-and-tools/tool-use/overview) describe.)\n\nQuick check: when the assistant books a slot and tells the student \"you're in at 3,\" who actually wrote to the booking system, and how did the model learn it worked? Answer that and you own this.\n\nIf you'd like, I can turn it into a short lesson with a worked example and some practice to make it stick.",
+  "ttft_ms": 15421,
+  "type": "result",
+  "duration_ms": 261740,
+  "uuid": "3145b447-8739-4754-8d64-a09e748c24be",
+  "ttft_stream_ms": 114,
+  "time_to_request_ms": 65,
+  "first_content_frame_ms": 12525,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

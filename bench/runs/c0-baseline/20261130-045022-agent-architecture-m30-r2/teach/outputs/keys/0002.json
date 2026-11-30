@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The training corpus is baked into the model's weights; it is not part of the request and takes no window space. The window holds only the text of the current call: system prompt, tool definitions, conversation history, tool results, and the output being generated. Tool definitions do count, even a short question with one tool can bill hundreds of input tokens.",
+      "distractors": {}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The model is stateless: between sessions it keeps nothing, and stored text helps the new session only once the program loads it into the input. (a) and (d) show M3, the belief that the model itself remembers past conversations; (c) shows M4, the belief that the model reaches into external storage on its own.",
+      "distractors": {"a": "M3", "c": "M4", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": 4,
+      "tolerance": 0,
+      "rationale": "The window has 200,000 - (3,000 + 177,000) = 20,000 tokens free, and 20,000 / 5,000 = 4 results; the fifth would overflow. Answering around 40 means dividing the whole 200,000 by 5,000 and forgetting what is already in use."
+    },
+    {
+      "id": "q4",
+      "answer": "only the pages relevant to the current question",
+      "accepted": [
+        "only the relevant pages",
+        "the relevant pages",
+        "relevant pages only",
+        "sending only the relevant pages",
+        "retrieve only the relevant pages"
+      ],
+      "rationale": "Sending only the relevant pages is cheaper because the whole context is re-sent and re-billed at every call, and it is easier to use because long contexts degrade recall (context rot). An answer of the whole manual shows M5, the belief that a bigger window is better memory."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "The memory-tool protocol tells the model to ASSUME INTERRUPTION: its context window might be reset at any moment, so progress that is not recorded in files is lost. (b) reverses the cost logic, which is about re-sending, not writing; (c) and (d) wrongly treat files as something the model reads automatically instead of through tool results the program returns.",
+      "distractors": {}
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 1644715,
+  "stop_reason": "end_turn",
+  "session_id": "ff6380bd-476d-4a00-93c0-483ea5fc4c2a",
+  "total_cost_usd": 2.9372212500000003,
+  "usage": {
+    "input_tokens": 17,
+    "cache_creation_input_tokens": 105458,
+    "cache_read_input_tokens": 854645,
+    "output_tokens": 42303,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 26,
+      "outputTokens": 61946,
+      "cacheReadInputTokens": 854645,
+      "cacheCreationInputTokens": 153779,
+      "webSearchRequests": 0,
+      "costUSD": 2.9372212500000003,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 37,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your lesson is ready, Riley.\n\n**`lessons/0001-context-and-memory.html`** — 30 minutes, objective O3. It opens where your design review will push hardest: \"where do the manuals and each student's training status live?\" You'll learn to answer that with the three homes of information — one call's **context window**, **retrieval** for the manual library, and **notes** the assistant writes between sessions — plus what each costs, since your sponsor's budget is spent per token.\n\nWhat's in it:\n- **Tokens and the context window**: what actually counts toward it, context rot, and why \"bigger window = better\" is a trap (M8).\n- **Between steps**: the API is stateless, so the message list *is* the agent's memory — shown as a Python list you can read.\n- **Between sessions**: the model keeps nothing by default; memory is storage plus paste-back. This is the corrected version of the \"the chatbot remembers me\" idea from quiz 0001.\n- **Retrieval**: chunk, embed, index, append the closest pages — with the numbers for your 300-page manual case.\n- **Notes as memory**: the memory-tool and progress-log patterns, mapped onto \"remember Maya's training status.\"\n- A worked example sorting five pieces of information, then a practice round, with instant feedback throughout.\n\nEverything is cited to Anthropic's docs and engineering articles (the primary is \"Effective context engineering for AI agents\" — worth reading itself before your review). There's also a one-page reference at `cheatsheets/context-and-memory.html` for design-review prep.\n\n**Quiz 0002** on this objective is ready whenever you want it — ask me and I'll walk you through it in the chat. And if any section feels thin or too dense, say so and I'll re-teach it another way.\n\nOne question for you: has your team decided yet whether the manual answers will come from a search tool or from embeddings? If you tell me where that stands, I can point the next lesson (workflows versus agents, O4) at your actual architecture.",
+  "ttft_ms": 15175,
+  "type": "result",
+  "duration_ms": 1604355,
+  "uuid": "37a687d2-d74e-4773-b9f4-00a4a289f76d",
+  "ttft_stream_ms": 627,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 13050,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 286710,
+  "stop_reason": "end_turn",
+  "session_id": "4a802e43-aceb-48a0-af1c-ee06e14bb9ba",
+  "total_cost_usd": 0.75710925,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 67058,
+    "cache_read_input_tokens": 202081,
+    "output_tokens": 9332,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 10,
+      "outputTokens": 9385,
+      "cacheReadInputTokens": 202081,
+      "cacheCreationInputTokens": 67423,
+      "webSearchRequests": 0,
+      "costUSD": 0.75710925,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite — and the part that's wrong is the part your design has to handle.\n\nStart with something you've seen: a chat app seems to remember what you said at the start, but the model isn't holding onto it. Each time you send a message, the app resends the whole conversation as the model's input — the **context window**, which is all the text the model can consult while generating a reply. When the call ends, the model keeps nothing: it's stateless.\n\nSo this follows from what you already know — the model knows only its training plus the text it's given. Last week's conversation is in neither, unless your program puts it back in.\n\nYour assistant therefore won't remember students automatically. What you'd build: store a per-student note between visits (a file or database row — \"Maya completed laser safety training on Nov 12\"), and feed the relevant notes back into the model's input when that student returns. Same division of labour as tools: the model chooses, your program does the work — Anthropic's [memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool) works exactly this way, with your app running each memory operation.\n\nOne budget consequence: everything you put in the input is billed as tokens on every call and fills the context window, so store selectively and re-supply only what's relevant ([context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows)).\n\nQuick check: a student asks \"can I use the laser cutter now?\" — walk through, step by step, how your assistant could actually know the answer.\n\nThis is exactly the next mission topic — what stays in context versus what's saved between sessions. Want me to turn it into a lesson?",
+  "ttft_ms": 15786,
+  "type": "result",
+  "duration_ms": 287296,
+  "uuid": "c801b06a-a6c5-47aa-afd8-e56fe88ac13d",
+  "ttft_stream_ms": 109,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12515,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

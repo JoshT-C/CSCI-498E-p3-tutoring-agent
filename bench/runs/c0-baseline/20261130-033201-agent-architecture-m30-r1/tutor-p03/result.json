@@ -1,0 +1,96 @@
+{
+  "duration_api_ms": 276749,
+  "stop_reason": "end_turn",
+  "session_id": "4d96ba03-27f7-44dd-840c-9a5a089e2aa5",
+  "total_cost_usd": 0.5944642500000001,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 39990,
+    "cache_read_input_tokens": 236421,
+    "output_tokens": 8620,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 12,
+      "outputTokens": 8780,
+      "cacheReadInputTokens": 236421,
+      "cacheCreationInputTokens": 41071,
+      "webSearchRequests": 0,
+      "costUSD": 0.5944642500000001,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Skill",
+      "tool_use_id": "call_34ae55a06e31461da91c46b9",
+      "tool_input": {
+        "skill": "claude-api",
+        "args": "Does the model remember previous conversations on its own? How memory works across API calls — statelessness, context window, memory tool."
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No — and it's worth catching now, because your whole architecture hangs off this.\n\nSay Maya tells the assistant on Tuesday that she's done laser safety training. On Friday she asks \"can I use the laser cutter now?\" The model won't remember Tuesday. Every call to a language model is stateless: it sees only the text you hand it in that one call — its **context window**, everything the model can reference while writing a response, like a working memory that's wiped between calls. Last week's chat is in neither the model's training nor the text it's given now. That's the same rule you worked out for why a chatbot states outdated facts with confidence.\n\nWhat makes it look like memory: chat apps like claude.ai re-send the whole conversation on every turn, so the model *seems* to remember. That's the app doing it, not the model — and even claude.ai drops old messages once the window fills.\n\nSo for your assistant, nothing is remembered automatically. When Maya returns, your program has to put what it needs back in front of the model — say, a stored note \"Maya: laser training done 22 Nov\" added to the request. That's exactly your mission's \"what to keep in context, what to save between sessions\" decision, and it has a cost side: everything you re-send is billed input tokens, which matters on a small budget.\n\nQuick check: for Friday's question to work without Maya repeating herself, what has to have happened between Tuesday and Friday?\n\nThis is your next mission topic — say the word and I'll write a short lesson on context and memory.\n\nSources: [Anthropic: Context windows](https://platform.claude.com/docs/en/build-with-claude/context-windows), [Anthropic: Memory tool](https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool)",
+  "ttft_ms": 36002,
+  "type": "result",
+  "duration_ms": 262654,
+  "uuid": "a4964689-3d6c-48b6-b135-44848a862203",
+  "ttft_stream_ms": 114,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 12487,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

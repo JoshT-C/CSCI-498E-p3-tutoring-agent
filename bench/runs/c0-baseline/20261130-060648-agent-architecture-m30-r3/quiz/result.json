@@ -1,0 +1,95 @@
+{
+  "duration_api_ms": 616701,
+  "stop_reason": "end_turn",
+  "session_id": "9142d03a-8726-438a-bb9f-f7aad85be8c7",
+  "total_cost_usd": 1.30457575,
+  "usage": {
+    "input_tokens": 12,
+    "cache_creation_input_tokens": 85381,
+    "cache_read_input_tokens": 271799,
+    "output_tokens": 15297,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 14,
+      "outputTokens": 23969,
+      "cacheReadInputTokens": 271799,
+      "cacheCreationInputTokens": 91101,
+      "webSearchRequests": 0,
+      "costUSD": 1.30457575,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "call_1a2f6d0bdef64267b017deef",
+      "tool_input": {
+        "file_path": "/tmp/p3-vl1swxx54/learning-records/0002-the-agent-loop.md"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your quiz is ready, Riley.\n\n- **Quiz:** `quizzes/0002.json` — \"Workflows and agents: who owns the control flow\" — 6 items: four multiple choice and two short answer.\n- **Take it:** say the word and I'll show you the stems here in the chat, and I'll grade what you hand in.\n\nOne heads-up: this quiz is **ahead of the lessons** — we haven't covered workflows vs agents in a session yet, so it doubles as a check of where you already stand. Every question is self-contained and answerable from what you already know about the agent loop plus careful reading. The ideas behind it come from Anthropic's engineering guide [\"Building effective agents\"](https://www.anthropic.com/engineering/building-effective-agents), which I've added to `RESOURCES.md` as our source for this objective.\n\nExpect the questions to put you in real design-review situations — two competing designs for the booking flow, a teammate's claim, choosing which parts of the assistant get which architecture — rather than definitions. No answers given away; good luck.",
+  "ttft_ms": 15963,
+  "type": "result",
+  "duration_ms": 617341,
+  "uuid": "7feb0d33-4462-431e-a96a-3c42d264ec63",
+  "ttft_stream_ms": 107,
+  "time_to_request_ms": 64,
+  "first_content_frame_ms": 13813,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

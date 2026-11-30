@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 206822,
+  "stop_reason": "end_turn",
+  "session_id": "efca17a0-f9f1-45a0-bebc-7cbb5133b27f",
+  "total_cost_usd": 0.3960584999999999,
+  "usage": {
+    "input_tokens": 5,
+    "cache_creation_input_tokens": 23564,
+    "cache_read_input_tokens": 92017,
+    "output_tokens": 8110,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 5,
+      "outputTokens": 8110,
+      "cacheReadInputTokens": 92017,
+      "cacheCreationInputTokens": 23564,
+      "webSearchRequests": 0,
+      "costUSD": 0.3960584999999999,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Happy to — forget code, here's a story instead.\n\nA brilliant consultant is locked in a back room. No phone, no window: the only way in or out is notes slid under the door. That's the model. It knows only what it learned in training plus what's written on the notes it receives — so it cannot know your makerspace schedule.\n\nOutside the door stands an assistant with a phone and a printed errand list, each entry with a one-line description: \"booking calendar — check whether a machine is free on a date.\" That list is the tool definitions; the assistant is the program you write around the model.\n\nA student asks \"is the laser cutter free Friday?\" The question slides in. The consultant sees they don't know the answer and slides back a note: \"Errand: booking calendar. Machine: laser cutter. Date: Friday.\" That's all a tool call is — a written request. The consultant never touches the calendar.\n\nThe assistant outside checks the real calendar and slides back \"free Friday 2–6 pm.\" The consultant reads it and writes one more errand or the final answer. The model only ever writes notes; the assistant does everything out in the real world.\n\nTwo things the story hides, and they matter for your design. The assistant isn't a person who understands the note — it's code that matches the tool name and runs the function. And each note the consultant writes is a fresh model call, handed the whole stack of notes again — that's what drives your cost per request.\n\nWhere the analogy breaks: a real consultant picks errands by judgment; the model picks only from the descriptions on your list. That's exactly why writing those descriptions well is one of your mission's success items.\n\nTry one: a student asks \"can I book the 3D printer — do I need training first?\" Which notes slide under the door, and in what order? Reply and I'll tell you if it landed.\n\nAlso, both your quiz 0001 attempts are sitting ungraded — say the word and I'll mark them.",
+  "ttft_ms": 16506,
+  "type": "result",
+  "duration_ms": 206966,
+  "uuid": "7a83ae31-51aa-4cfc-a305-e40ffc37beea",
+  "ttft_stream_ms": 112,
+  "time_to_request_ms": 59,
+  "first_content_frame_ms": 12569,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,142 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1 { font-size: 1.8rem; margin: 0.25rem 0 0.5rem; font-weight: 600; line-height: 1.25; }
+    h2 { font-size: 1.2rem; margin: 1.75rem 0 0.5rem; font-weight: 600; }
+    .kicker, th, figcaption, footer { font-family: var(--sans); }
+    .kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 0.75rem 0 1.25rem; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    dl { margin: 0.75rem 0; }
+    dt { font-weight: 600; margin-top: 0.6rem; }
+    dd { margin: 0.1rem 0 0 0; }
+    ol, ul { padding-left: 1.3rem; }
+    li { margin-bottom: 0.35rem; }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .box { border: 1px solid var(--rule); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --warn: #000; --code-bg: #f2f2f2; }
+      html { font-size: 10.5pt; }
+      main { max-width: none; padding: 0; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, table, dl { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; Agent architecture</div>
+  <h1>Context and memory</h1>
+  <p>Companion to <a href="../lessons/0001-context-and-memory.html">Lesson 0001: Context and memory</a>. For design reviews and sizing the model budget.</p>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt>Token</dt>
+    <dd>A chunk of text the model reads and writes, roughly a word or part of one. Billed per token; count before sending with the token-counting endpoint.</dd>
+    <dt>Context window</dt>
+    <dd>All text one call can reference: system prompt + tool definitions + every message and tool result so far + the model's output. The model's "working memory"; nothing outside it exists for that call.</dd>
+    <dt>Context rot</dt>
+    <dd>Recall degrades as the window fills; the model has a fixed attention budget. More context is not automatically better.</dd>
+    <dt>Compaction</dt>
+    <dd>Summarizing a conversation nearing the window limit and restarting a fresh window with the summary. Keeps decisions and open issues; drops redundant tool results. Works within a session, not across sessions.</dd>
+    <dt>Agentic memory (notes / memory files)</dt>
+    <dd>Notes the agent writes outside the context window and reads back later; files persist between sessions. The agent requests file operations; your program runs them.</dd>
+    <dt>Retrieval (RAG)</dt>
+    <dd>Model knowledge + a searchable document store: chunk once, index once, search at question time, inject only the top 2&ndash;3 chunks into context. "Just-in-time" context.</dd>
+  </dl>
+
+  <h2>The three horizons</h2>
+  <table>
+    <thead>
+      <tr><th>Horizon</th><th>What is kept</th><th>By whom</th><th>What you do</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Within one call</td>
+        <td>Whatever is in the context window</td>
+        <td>The request itself</td>
+        <td>Curate the smallest sufficient context; fetch details just in time</td>
+      </tr>
+      <tr>
+        <td>Between steps of a run</td>
+        <td>The message list, re-sent whole every call</td>
+        <td>Your program (the model is stateless)</td>
+        <td>Watch cost grow; compact or clear old tool results near the limit</td>
+      </tr>
+      <tr>
+        <td>Between sessions</td>
+        <td>Nothing by default</td>
+        <td>Only what you saved: database records reachable by tools; memory files the agent re-reads</td>
+        <td>Decide per fact: app data (team-auditable) vs agent notes (the agent's own notepad)</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Design checklist (per piece of information)</h2>
+  <ol>
+    <li>Does the current step need it? If no, keep it out of context.</li>
+    <li>Is it long and reference-like (manuals)? Chunk + index it; retrieve the relevant chunks per question.</li>
+    <li>Must it survive the session? Save it: a records database via a tool, or a memory file read at session start.</li>
+    <li>Is it working state (a plan, a draft)? Keep it in context; it may die with the session.</li>
+    <li>Could the answer change after you save it? Prefer the live database over a note, or notes go stale.</li>
+  </ol>
+
+  <h2>Cost rule of thumb</h2>
+  <div class="box">
+    <p>A run's input bill is the <strong>sum of the whole history at every step</strong>, not the size of the final prompt: history of <code>H</code> tokens re-sent over <code>N</code> steps costs on the order of <code>N &times; H / 2</code> on average. Two levers: fewer steps, smaller tool results. Verify before building: the token-counting endpoint is free.</p>
+  </div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (Anthropic) &mdash; context rot, compaction, notes, just-in-time retrieval.</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> &mdash; what counts, overflow, compaction options.</li>
+    <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a> &mdash; the multisession memory-file pattern.</li>
+    <li><a href="https://arxiv.org/abs/2005.11401">Lewis et al. 2020</a> &mdash; the original RAG paper.</li>
+  </ul>
+
+  <footer>Watch for: M3 ("agents automatically remember earlier conversations"), M7 ("a bigger context window makes the agent better").</footer>
+</main>
+</body>
+</html>

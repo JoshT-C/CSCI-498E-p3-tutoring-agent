@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    h1 { font-size: 1.8rem; line-height: 1.25; font-weight: 600; margin: 0.25rem 0 0.5rem; }
+    h2 { font-size: 1.2rem; line-height: 1.25; font-weight: 600; margin: 2rem 0 0.5rem; }
+    .kicker, th, figcaption, footer { font-family: var(--sans); }
+    .kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.75rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    dl { margin: 0.5rem 0; }
+    dt { font-weight: 600; margin-top: 0.6rem; }
+    dd { margin: 0.1rem 0 0 0; color: var(--text); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    ul.checklist { padding-left: 1.2rem; }
+    ul.checklist li { margin-bottom: 0.35rem; }
+    .warn { color: var(--warn); font-weight: 600; }
+    footer { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --warn: #000; --code-bg: #f2f2f2; }
+      html { font-size: 10.5pt; }
+      main { max-width: none; padding: 0; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      table, dl, ul { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; Objective O3 &middot; from lesson 0001</div>
+  <h1>Context and memory in an agent</h1>
+
+  <h2>What is kept, and when</h2>
+  <table>
+    <tr><th>Scope</th><th>What exists</th><th>What is lost</th></tr>
+    <tr>
+      <td>One call</td>
+      <td>The context window: system prompt, tool definitions, all messages and tool results so far, plus the output being generated.</td>
+      <td>Anything not in that text. The model sees only the request.</td>
+    </tr>
+    <tr>
+      <td>Between steps</td>
+      <td>Only what the program re-sends as the next input. The loop's memory is the growing transcript.</td>
+      <td>Whatever gets compacted, cleared, or dropped. The model itself is stateless.</td>
+    </tr>
+    <tr>
+      <td>Between sessions</td>
+      <td>Only files, notes and database rows written outside the window.</td>
+      <td>The whole transcript. And stored text is unknown until loaded back into context.</td>
+    </tr>
+  </table>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt>Token</dt><dd>A chunk of text (part of a word, a word, punctuation) that the model reads and writes in; billing and window size are measured in tokens.</dd>
+    <dt>Context window</dt><dd>All the text a model can reference in one call, including its own output. Working memory for that call; separate from training.</dd>
+    <dt>Context rot</dt><dd>The decline in accuracy and recall as the window fills up. A bigger window is more room, not better memory.</dd>
+    <dt>Compaction</dt><dd>Summarizing a conversation that nears the limit and continuing with the summary in a fresh, smaller window.</dd>
+    <dt>Tool-result clearing</dt><dd>Dropping old tool results, the cheapest tokens to shed.</dd>
+    <dt>Retrieval</dt><dd>Keeping data outside the window and loading only the relevant part in, at runtime, through tools.</dd>
+    <dt>Embedding</dt><dd>A list of numbers standing for a text's meaning, so a query matches on sense, not exact words.</dd>
+    <dt>RAG</dt><dd>Retrieval-augmented generation: the model's trained (parametric) knowledge plus an outside store (non-parametric memory) it looks up.</dd>
+    <dt>Notes / memory files</dt><dd>Plain files the agent writes as it goes and reads back in later sessions; the record of anything that must survive a reset. Protocol: assume interruption.</dd>
+  </dl>
+
+  <h2>Design checklist (makerspace assistant)</h2>
+  <ul class="checklist">
+    <li>Never rely on training for shop facts; get them into context by retrieval.</li>
+    <li>Fetch manual pages on demand (agentic search, or embeddings when wording differs); <span class="warn">never re-send the whole manual each step</span>.</li>
+    <li>Load per-student state (training status) into the first input of every session; write it to a file when it changes.</li>
+    <li>Keep tool definitions few and short: they bill on every call.</li>
+    <li>Plan for the window filling: compaction plus a progress note that holds anything that must survive the summary.</li>
+    <li>Cost model: each step re-sends the whole context. Watch the transcript's growth, not just the answers.</li>
+  </ul>
+
+  <footer>
+    Sources: <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> &middot;
+    <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> &middot;
+    <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a> &middot;
+    <a href="https://www.trychroma.com/research/context-rot">Context rot</a> &middot;
+    <a href="https://arxiv.org/abs/2005.11401">Lewis et al., RAG (2020)</a>.
+    Full lesson: <a href="../lessons/0001-context-and-memory.html">Context and memory: what your agent actually sees</a>.
+  </footer>
+</main>
+</body>
+</html>

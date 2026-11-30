@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A new conversation starts from an empty history: nothing carries between sessions by default, so the second conversation knows about the first only if the program stored something and supplies it again. (a) is the misconception M3, that agents automatically remember earlier conversations; (c) misplaces compaction, which summarizes a conversation nearing its window limit within a session, not automatically at session end.",
+      "distractors": {"a": "M3", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "The agent program re-sends the whole conversation history so far, including step 2's message and result, as the input of the step 5 call.",
+      "accepted": [
+        "Step 2's text is in step 5's context because the program includes the full history in each new call.",
+        "The program keeps the message list and sends it again with every call, so step 5's input contains step 2."
+      ],
+      "rationale": "Full credit needs the mechanism: the program assembles the prior messages into each new call's input (the context window), since the model is stateless between calls. Saying the model remembers it from earlier is the misconception M3; saying the program re-runs step 2's tool confuses re-sending with re-executing."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Context rot means recall from a fuller window degrades rather than improves, and the fuller history is billed as input on every call, so letting history pile up costs more and can work worse. (a) is the misconception M7, that a bigger window makes the agent better; (b) is false because input tokens are billed; (d) is false because a long enough run fills any window, and the degradation starts long before the limit.",
+      "distractors": {"a": "M7", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "The memory file: it is the only one of the three that lives outside the context window and can be read back in a new session. Compaction and a bigger window only manage the current session's context; neither persists anything.",
+      "accepted": [
+        "A memory file, because only saved storage survives a session; compaction and a larger window act on the current context alone.",
+        "The memory file - compaction summarizes within a session and a bigger window just holds more of the current session; next week's session starts empty either way."
+      ],
+      "rationale": "Full credit needs the choice (memory file, or other saved storage) plus the reason: compaction and window size operate within one session, and only text persisted outside the window can be read back next week. Choosing the bigger window shows the misconception M3 or M7."
+    },
+    {
+      "id": "q5",
+      "answer": 4500,
+      "tolerance": 0,
+      "rationale": "Call 1 sends 1,000 input tokens; call 2 sends the history plus 500, so 1,500; call 3 sends 2,000. Total: 1,000 + 1,500 + 2,000 = 4,500. Answering 3,000 treats each call as sending only its new 1,000, which misses that the whole history is re-sent every time."
+    }
+  ]
+}

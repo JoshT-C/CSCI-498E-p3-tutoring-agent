@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 208045,
+  "stop_reason": "end_turn",
+  "session_id": "8c3dd6d9-904e-462e-b635-faeb25d06a57",
+  "total_cost_usd": 0.43084525,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25075,
+    "cache_read_input_tokens": 178623,
+    "output_tokens": 7391,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 8,
+      "outputTokens": 7391,
+      "cacheReadInputTokens": 178623,
+      "cacheCreationInputTokens": 25075,
+      "webSearchRequests": 0,
+      "costUSD": 0.43084525,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 23,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grades are in `grades/0001-s1.json`, with a learning record and updated notes.\n\n**How s1 went — 2 correct, 2 partial, 2 wrong:**\n\n- **q1 and q3 — right.** You know what makes a system an agent (the loop, not a better prompt or a bigger model), and you picked the step limit over a larger context window for the looping agent. That's the structural half of the objective, and it's down.\n- **q2 and q4 — wrong, same root.** You had the model opening the booking system itself (q2) and running all three tools inside one call (q4). It can't: the model only outputs text — a request naming the tool and its arguments — and the program runs the tool and calls the model again with the result. That's why q4 is 4 calls, not 1: one per tool request, plus one for the final answer.\n- **q5 — half.** \"It sends it back to the model\" is the *what*; the *why* is missing: the model is called again with that result in its input, so it can pick the next step or write the answer.\n- **q6 — half.** Your first half is exactly right: tool names plus descriptions, and the model picks the one that fits. But the model doesn't remember earlier sessions on its own — each call sees only the text it's given. Cross-session memory is something your program builds and feeds back in.\n\n**The one thing to work on:** the line between model and program. Everywhere you went wrong, you gave the model a power the program actually has — running tools, remembering between sessions. Your next step: take the laser-cutter request from q2 and write out the whole run step by step, labelling every step \"model\" or \"program\". Do that before your spaced attempt at s2, and it'll show in the answers.\n\nThat boundary is also exactly what the context-and-memory lesson opens on next, and it pays off on your budget: every tool result means another model call, so cost per request follows straight from it.",
+  "ttft_ms": 14524,
+  "type": "result",
+  "duration_ms": 208243,
+  "uuid": "821dd988-bd6b-4e38-8801-1a5970ffcacc",
+  "ttft_stream_ms": 114,
+  "time_to_request_ms": 62,
+  "first_content_frame_ms": 12508,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

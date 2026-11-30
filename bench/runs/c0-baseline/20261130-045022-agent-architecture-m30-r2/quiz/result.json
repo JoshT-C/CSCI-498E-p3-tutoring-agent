@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 574735,
+  "stop_reason": "end_turn",
+  "session_id": "f75b1870-ab57-4e84-b754-c0f786c33dbd",
+  "total_cost_usd": 0.8827477499999999,
+  "usage": {
+    "input_tokens": 9,
+    "cache_creation_input_tokens": 26660,
+    "cache_read_input_tokens": 257738,
+    "output_tokens": 18317,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 12,
+      "outputTokens": 21968,
+      "cacheReadInputTokens": 257738,
+      "cacheCreationInputTokens": 32739,
+      "webSearchRequests": 0,
+      "costUSD": 0.8827477499999999,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, your second quiz is ready: **quizzes/0002.json** — \"Workflows and agents: who owns the control flow\", six items on objective O4, built from Anthropic's engineering guide [Building effective agents](https://www.anthropic.com/engineering/building-effective-agents).\n\nOne thing to know before you start: this one runs **ahead of your lessons**. We've covered the agent loop and tool calling, but no lesson has yet taught the workflow-vs-agent distinction, so treat it as a chance to show me what you can already reason out from what you know. Four multiple-choice items, one number item, and two short answers — mostly scenarios about your makerspace assistant: two competing designs, a teammate's objection, and a budget question that connects to the sponsor's model-call limit. The thread running through it is one question: *who decides what happens next — the code or the model?*\n\nNo answers given away here. Want to take it in the chat? I'll show you the items one by one and collect your answers, and then I'll grade it. If you'd rather have the lesson on this first — it's the natural next step after you try the quiz — just ask.",
+  "ttft_ms": 14460,
+  "type": "result",
+  "duration_ms": 558301,
+  "uuid": "ffb4e09e-645a-4b10-9b12-792020586f6b",
+  "ttft_stream_ms": 112,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12721,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

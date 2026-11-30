@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context windows and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 46rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0.25rem 0 0.75rem; font-weight: 600; }
+    h2 { font-size: 1.1rem; margin: 1.75rem 0 0.5rem; font-weight: 600; }
+    .kicker, th, figcaption, footer { font-family: var(--sans); }
+    .kicker { font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    dfn { font-style: normal; font-weight: 600; }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .box { border: 1px solid var(--rule); border-radius: 6px; padding: 0.75rem 1rem; margin: 1rem 0; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --code-bg: #f2f2f2; }
+      html { font-size: 10.5pt; }
+      main { max-width: none; padding: 0; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      table, .box { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; Agent architecture &middot; Objective O3</div>
+  <h1>Context windows and memory</h1>
+  <p>Companion to <a href="../lessons/0001-context-and-memory.html">lesson 0001</a>. Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>, <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>, <a href="https://www.anthropic.com/engineering/contextual-retrieval">contextual retrieval</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">prompt caching</a>.</p>
+
+  <h2>Terms</h2>
+  <table>
+    <tr><th>Term</th><th>One-line meaning</th></tr>
+    <tr><td><dfn>token</dfn></td><td>Chunk of text (word or piece of one); the unit models process and APIs bill by.</td></tr>
+    <tr><td><dfn>context window</dfn></td><td>All text one call can reference: system prompt, messages incl. tool results, tool definitions, and the new output. 200k&ndash;1M tokens by model.</td></tr>
+    <tr><td><dfn>context rot</dfn></td><td>Recall and accuracy degrade as the window fills. More context is not automatically better.</td></tr>
+    <tr><td><dfn>stateless</dfn></td><td>The API keeps nothing between calls; every turn re-sends tools, system and the whole message list.</td></tr>
+    <tr><td><dfn>compaction</dfn></td><td>Summarize the window and continue in a fresh one; anything the summary drops is gone.</td></tr>
+    <tr><td><dfn>prompt caching</dfn></td><td>Identical request prefixes billed at 0.1&times; base input price. Changes cost, not what counts toward the window.</td></tr>
+    <tr><td><dfn>RAG / retrieval</dfn></td><td>Chunk documents, embed them into a searchable index, append only the closest chunks to each prompt.</td></tr>
+    <tr><td><dfn>embedding</dfn></td><td>Numbers encoding a text's meaning, so similar texts land close together.</td></tr>
+    <tr><td><dfn>notes / agentic memory</dfn></td><td>Small files the agent writes outside the window and reads back later; how memory survives sessions.</td></tr>
+  </table>
+
+  <h2>What lives where</h2>
+  <table>
+    <tr><th>Information</th><th>Home</th><th>Why</th></tr>
+    <tr><td>System prompt, tool definitions</td><td>Context, every call</td><td>The model can only use what it sees; keep both short &mdash; re-billed per step.</td></tr>
+    <tr><td>Current conversation + tool results</td><td>Context (the loop re-sends)</td><td>This <em>is</em> between-step memory; clear stale tool results, compact when full.</td></tr>
+    <tr><td>Behavior rules you always enforce</td><td>System prompt</td><td>Behavior, not data; keep tight.</td></tr>
+    <tr><td>Long manuals / libraries</td><td>Retrieval index</td><td>Big, rarely relevant, written by others; never re-bill a whole manual per step.</td></tr>
+    <tr><td>Facts the agent learns or creates (training status, progress)</td><td>Notes / memory files</td><td>Small, changes over time, must survive sessions; write before the call ends.</td></tr>
+    <tr><td>Data with a system of record (bookings)</td><td>Query via a tool</td><td>Don't copy it into context or notes; two copies disagree.</td></tr>
+  </table>
+
+  <h2>Rules of thumb</h2>
+  <div class="box">
+    <ul>
+      <li>Between steps: the model remembers nothing; the message list is the memory.</li>
+      <li>Between sessions: the model remembers nothing; storage + paste-back is the memory.</li>
+      <li>If it matters after the call, write it down before the call ends.</li>
+      <li>Cost per run &asymp; (history size) &times; (number of calls) &mdash; history is re-billed every step; caching cuts repeated prefixes to 0.1&times;.</li>
+      <li>Reach for the simplest thing that works: a search tool before an embedding pipeline.</li>
+    </ul>
+  </div>
+
+  <h2>Misconceptions to dodge in review</h2>
+  <div class="box">
+    <ul>
+      <li><strong>M7</strong> &mdash; "the model remembers earlier steps": each call is fresh; the program re-pastes.</li>
+      <li><strong>M3</strong> &mdash; "the chatbot automatically remembers": that's the product re-sending saved history.</li>
+      <li><strong>M8</strong> &mdash; "a bigger window is a better assistant": context rot plus per-token billing say curate, don't stuff.</li>
+    </ul>
+  </div>
+
+  <footer>Makerspace assistant design &middot; ask your tutor about anything here &middot; quiz 0002 checks this objective.</footer>
+</main>
+</body>
+</html>

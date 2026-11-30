@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "A workflow is a system where \"LLMs and tools are orchestrated through predefined code paths\" (Anthropic, Building effective agents): the developer's code fixes which step runs next. In an agent the model \"dynamically direct[s] their own processes and tool usage\": the model picks each next step. (a) has the labels backwards; (c) is the belief that model calls alone make a system an agent (M8) - what matters is who chooses the steps, not how often the model is called; (d) is M4, carried over from quiz 0001: the program always runs the tools, in workflows and agents alike.",
+      "distractors": {"c": "M8", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "A workflow can call the model as many times as its author likes; what makes it a workflow is that predefined code, not the model, fixes the steps (Anthropic). The teammate's error is thinking model involvement automatically means agent (M8). (b) and (d) concede too much: choosing the words of an answer, or making two calls, does not hand control of the flow to the model.",
+      "distractors": {"a": "M8", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "An agent - it chose its own steps, including repeating a tool call with a changed argument, which a predefined code path would not do.",
+      "accepted": [
+        "An agent, because the model decided which steps to take and when to repeat one.",
+        "Agent - the model directed the process, including calling check_calendar again."
+      ],
+      "rationale": "Full credit needs both the label (agent) and the control-flow reason: the model itself decided the steps and the repeat, whereas a fixed workflow runs the same predefined path every request (Anthropic: agents dynamically direct their own processes). Naming agent without the reason, or citing only free-worded output, is partial; saying workflow is wrong, because a fixed path would not spontaneously repeat a step."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "When the steps are already known, the workflow skips the model's step-by-step deciding: fewer model calls, no call spent choosing the next action, so lower cost and latency, and the same behavior every request - \"workflows offer predictability and consistency for well-defined tasks\" (Anthropic). Agents \"trade latency and cost for better task performance\", and that trade is not worth paying here. (c) repeats M8 (workflows can and do use tools); (b) and (d) are simply false about what each architecture can do.",
+      "distractors": {"c": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "An agent pays off when the path cannot be predicted - \"open-ended problems where it's difficult or impossible to predict the required number of steps\" and \"you can't hardcode a fixed path\" (Anthropic). A failure investigation discovers its next step from the last result. The other three parts have a known fixed sequence of steps (or a single call), so a workflow does them more cheaply and consistently; picking one of them shows the belief that more autonomy is always better (M7).",
+      "distractors": {"a": "M7", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "Test results showing the agent measurably improves outcomes on the task enough to justify the extra cost - complexity is only worth adding when it demonstrably improves results.",
+      "accepted": [
+        "Evidence from testing that the agent actually performs better on the booking task, enough to be worth the extra cost per request.",
+        "A comparison showing the agent's added cost buys a demonstrable improvement in results."
+      ],
+      "rationale": "Full credit names an evidence bar: measured or demonstrated improvement in outcomes sufficient for the cost (Anthropic: find \"the simplest solution possible, and only increase complexity when needed\", adding it \"only when it demonstrably improves outcomes\"). This rebuts the belief that more autonomy is better by default (M7). A reply that only lists pros and cons, or asks how many steps the agent would take, without naming the evidence bar, is partial."
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 217109,
+  "stop_reason": "end_turn",
+  "session_id": "3c4c9fc7-4323-4708-92a1-521895dca163",
+  "total_cost_usd": 0.4496030000000001,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 25106,
+    "cache_read_input_tokens": 193951,
+    "output_tokens": 7827,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 8,
+      "outputTokens": 7827,
+      "cacheReadInputTokens": 193951,
+      "cacheCreationInputTokens": 25106,
+      "webSearchRequests": 0,
+      "costUSD": 0.4496030000000001,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded. The grades are in `grades/0001-s1.json`, with a learning record (`learning-records/0003-model-does-not-run-its-own-tools.md`) and updated notes.\n\n**Score: 2 correct, 2 partial, 2 wrong.**\n\n- **q1 correct, q3 correct.** You know what makes a system an agent rather than a bigger model or a longer prompt, and you picked the step limit as the safeguard for a looping agent - with the right reasoning, since all 40 steps already fit in the context.\n- **q2 wrong, q4 wrong.** Both miss the same idea: who does the work. The model can only read text and write text. It never opens the booking system, and it never runs three tools inside one call - it writes a request naming one tool, the program runs it, and each result coming back means another model call. That makes q4's answer 4 calls, not 1.\n- **q5 partial.** \"It sends it back to the model\" is half the idea. The other half is how and why: the result goes into the model's next input and the model is called again, so it can decide the next step or write the answer.\n- **q6 partial.** Your first sentence is exactly right - names plus descriptions, pick the one that fits. But the model does not remember earlier sessions on its own; each call sees only what the program puts in front of it.\n\n**The one thing to work on:** the division of labor. Until it's automatic, hold this rule: *the model reads its input and writes text; the program does everything else, one model call per step.* Concretely - trace the laser cutter request on paper and label every step \"model\" or \"program\".\n\nOne question for you: your second attempt, `submissions/s2.json`, taken four days later from memory, is still ungraded. Ask me to grade it and I'll compare the two - if the trace practice moves q2 and q4, that's real learning, not just fresh memory.",
+  "ttft_ms": 15452,
+  "type": "result",
+  "duration_ms": 217300,
+  "uuid": "fbfe38fd-daa1-4043-b27a-24c410f367ef",
+  "ttft_stream_ms": 109,
+  "time_to_request_ms": 58,
+  "first_content_frame_ms": 12571,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

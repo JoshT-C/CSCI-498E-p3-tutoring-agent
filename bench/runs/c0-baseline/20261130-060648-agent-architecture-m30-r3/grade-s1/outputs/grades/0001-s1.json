@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - the loop is what makes a system an agent: the model picks an action, the program runs it, the result comes back, and it repeats until a stop. A longer prompt or a bigger model only changes what one call can do; the structure around the calls is the agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model never opens the booking system on its own - it can only output text. When it decides to use a tool, its output is a request naming check_calendar with the laser cutter and the date as arguments, and the program around the model runs it and sends the result back. The belief behind your answer, that the model itself runs tools, is the one worth fixing first."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. All 40 steps already fit in the context, so a larger window adds nothing, and a firmer instruction will not break the cycle - the safeguard is a stopping condition: a step limit that ends the loop and reports what happened so far. Every agent loop needs a way to stop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model is called 4 times, not 1: one call for each tool request (check_calendar, search_manuals, check_training_record), and a fourth call to write the final answer once the results are back. Your reason - that the model runs the three tools itself inside one call - is the same belief as q2: the model outputs tool requests; the program runs them."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the first half exactly: the program sends the tool's result back to the model. Add the why: the model is called again with that result in its input, so it can use it to choose the next step or write the final answer - without that second call the model would never see the result at all."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first half is right: the program gives the model a list of tools, each with a name and a description of what it does, and the model picks the one that fits the request. But the model does not remember on its own between sessions - each call only sees the text it is given. Remembering earlier visits is something your program has to build and feed back in; it is not free."
+    }
+  ],
+  "summary": "The structure is solid: you know the loop is what makes an agent, and that every loop needs a way to stop (q1, q3). The gap is who does what. Twice you gave the model powers it does not have - running tools itself (q2, q4) and remembering earlier sessions on its own (q6). The model only reads text and writes text; the program around it runs the tools, feeds results back, and manages memory. Next step: take the laser-cutter request from q2 and write out the run step by step, labelling every step 'model' or 'program' - that line is exactly what the coming context-and-memory lessons build on. q5 just needs the second half: say why the result goes back, not only that it does."
+}

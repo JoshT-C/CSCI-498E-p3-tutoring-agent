@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 393291,
+  "stop_reason": "end_turn",
+  "session_id": "38e554f5-1aef-478b-9444-a9fb22e7fb51",
+  "total_cost_usd": 0.655711,
+  "usage": {
+    "input_tokens": 8,
+    "cache_creation_input_tokens": 24889,
+    "cache_read_input_tokens": 168277,
+    "output_tokens": 6198,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 12,
+      "outputTokens": 13714,
+      "cacheReadInputTokens": 168277,
+      "cacheCreationInputTokens": 36586,
+      "webSearchRequests": 0,
+      "costUSD": 0.655711,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 20,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Your question rests on a premise I have to push back on first: **more agents don't always give better results.** Splitting is a trade-off, not a dial you turn up for quality.\n\nPicture the ten-agent version of \"Is the laser cutter free Friday, and can I use it?\" A router hands the question to a calendar agent, a manual agent and a training-records agent, and a booking agent finalizes the booking. Every arrow between them is a handoff where one agent passes only what it chose to summarize. At some handoff, \"this student hasn't taken laser safety training\" gets dropped, and the booking agent books a machine the student can't legally use. More agents means more handoffs, and handoffs are where errors and cost creep in.\n\nThat's your own record generalized: a model knows only what it's given, so splitting an agent means splitting what it knows. Cognition's engineers argue exactly this — agents whose decisions depend on each other go wrong when context can't be shared fully ([Don't Build Multi-Agents](https://cognition.com/blog/dont-build-multi-agents)). Anthropic did find multi-agent beats one agent — but on broad research tasks where each agent works independently, and multi-agent systems use roughly 15× a chat's tokens against a single agent's 4× ([How we built our multi-agent research system](https://www.anthropic.com/engineering/multi-agent-research-system)). With your sponsor's budget, that difference is the argument.\n\nSo for your booking flow — short, sequential, every step depending on the last — neither five nor ten: one agent with well-written tools, which is also the easiest design to defend at review.\n\nQuick check before I offer the full lesson: for a step like \"check the manual *and* check the calendar\" — what would have to be true of those two halves for splitting them to actually pay off?",
+  "ttft_ms": 16110,
+  "type": "result",
+  "duration_ms": 376605,
+  "uuid": "67a679a0-1b99-4dff-b5df-fdcc9225bf9e",
+  "ttft_stream_ms": 111,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12519,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. A longer prompt, a bigger model or memory of past chats all change what one call can do, but what makes a system an agent is the cycle: the model picks an action, the program runs it, and the result comes back for the next step. That loop is also where your cost per request comes from, since every step is a model call."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and this is the division of labour teams most often get wrong: the model's output is just a structured request naming check_calendar with the laser cutter and tomorrow's date as arguments. The program around the model opens the booking system, and the calendar entries come back as the model's next input."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not this one. Running longer won't help here: the agent is repeating the same edit and getting the same failing test, so more steps just repeat the same mistake, and each step is a paid model call. The safeguard is a stopping condition, a step limit that breaks the loop and reports what happened so far. The belief behind (c), that an agent will eventually get there if you let it, turns a loop with no exit into patience rather than a bug."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right: 4 model calls, one for each tool request plus one for the final answer. What's off is your reason: the model doesn't run the tools itself, it only asks for them, and the program runs each one. You actually said this correctly in q2, where the model outputs a request naming check_calendar; read your own q2 answer and the reason fixes itself."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you covered both halves: the result goes back in as the model's next input, and the model is called again to decide its next step. The group-chat image works, the tool result arrives as a new message and the model takes its turn with it in front of it. It's also why cost scales with the number of steps: every turn is a separate call."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the name is a clue, and check_calendar does suggest the calendar. But the model chooses from the description the program gives with each tool, what it does and what arguments it takes, not from the name alone, because a name can mislead: does check_calendar mean 'is it free' or 'list every booking'? Since you'll be writing these descriptions for the makerspace assistant, write them as if the model has never seen the code, because it hasn't."
+    }
+  ],
+  "summary": "Four days after the agent-loop session and from memory, you have the loop itself down solid: what makes a system an agent (q1), what the model outputs when it calls a tool (q2), and that the tool's result goes back into the model's next input so the model is called again (q5). That's the retention that counts, not just recall on the day. Two things to fix. First, the model never runs a tool, the program does; your q2 answer proves you know this, but your q4 reasoning slipped into 'the model runs it', and that belief (M4) is the one to watch. Second, an agent needs a stopping condition (q3), since a loop with no exit quietly spends your sponsor's budget, and tool choice comes from the description you write, not the tool's name (q6). Next step, before the context-and-memory lesson: take one tool of your design, say check_booking, and write its description in two sentences plus its parameters, exactly the way the model will see it; bring it to the next session and we'll check whether the model could pick it correctly."
+}

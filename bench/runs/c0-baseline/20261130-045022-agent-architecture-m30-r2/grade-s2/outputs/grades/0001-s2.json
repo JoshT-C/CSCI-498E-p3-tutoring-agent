@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes it an agent: the model picks an action, the program runs it, the result comes back, and it repeats until a stop. A longer prompt or a bigger model only makes a single call better - the structure of the system is what changes."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model's output is just a structured request naming check_calendar and its arguments; the program around the model is what opens the booking system and runs the tool. That boundary - model decides, program executes - is the idea the rest of the mission builds on, so hold onto it."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change; left to run longer, it will eventually fix the bug'. That's the tempting belief that an agent left long enough gets there eventually - but here it is repeating the same edit against the same failing test, so extra steps add nothing new. The safeguard is a step limit that stops the loop and reports what happened so far, so a person can take over. With your sponsor's small budget this matters twice: every wasted step is a model call you pay for."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right: three tool requests plus the final answer, 3 + 1 = 4 calls. Your reason is off, though: 'the model can only run one tool itself each time it's called'. The model never runs a tool - it only asks for one. The program runs check_calendar, hands the result back, and that new input is what triggers the next call. You got the number by counting the requests; try re-deriving it as 'one call per input the model receives: the question plus the three results'."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Both halves are there, and the group-chat analogy is a good one: the tool result arrives as the model's next input, like a reply landing in the thread, and the model's next turn is decided with it in front of it. That feedback step is exactly what closes the loop, and you explained it from memory four days later."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The name helps, but the model doesn't know what check_calendar does from the name alone - the program hands it a description of every tool: what it does and what parameters it takes, and the model matches the request to those descriptions. A tool named check_calendar that actually returned room temperatures would fool a name-only guess. Writing those descriptions well is one of the jobs you'll defend at your design reviews."
+    }
+  ],
+  "summary": "Four days after the agent-loop session you still name what makes a system an agent and what the model outputs when it calls a tool, and you explained the feedback step in your own words - that's real retention, not just recall in the moment. Two things to fix before moving on: the who-does-what boundary (the model only asks; the program runs the tools and feeds results back - your q4 reason slipped here, which is M4), and that every loop needs a stopping condition (q3, M6). Also remember tools come to the model as descriptions, not just names (q6). Concrete next step: retrace the laser-cutter request on paper and label every step 'model' or 'program'; if each step is labeled and the loop has a stop, you're ready for context and memory."
+}

@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The line between the two designs is control flow: in a fixed workflow the developer's code chooses the steps in advance, and in an agent the model chooses them at run time (Anthropic: workflows are \"systems where LLMs and tools are orchestrated through predefined code paths\"; agents \"dynamically direct their own processes and tool usage\"). Both designs call the model and can run tools, so tool use (b, M7) and the presence of a model (c, M8) cannot be the line, and memory of earlier conversations (d, M3) is neither automatic nor what makes a system an agent.",
+      "distractors": {"b": "M7", "c": "M8", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "In design A the program written in advance decides each step; in design B the model decides at run time what to do next.",
+      "accepted": [
+        "A: the prewritten code; B: the model",
+        "The code decides in A and the model decides in B",
+        "In A the steps are fixed by the program; in B the model chooses them as it goes"
+      ],
+      "rationale": "Full credit names both correctly: A is a fixed workflow (the code owns the control flow), B is an agent (the model owns it). One side right is partial. Saying the model decides in A shows the belief that the model drives the whole system and runs the tools itself (M4); saying the code decides every step in B misses that choosing the next step is exactly what the model does in an agent (M7)."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "A workflow is defined by who fixes the steps, not by whether a model appears in them: the code can call the model at any step - here to write the booking confirmation, for instance. The teammate's claim that fixed steps mean no model calls is M8; the claim in (c) that a fixed order of tool calls makes the flow an agent is M7; and in either design the program, not the model, writes to the booking calendar, so (d) shows M4.",
+      "distractors": {"a": "M8", "c": "M7", "d": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Feature a's steps are always the same and known in advance, which is exactly when a workflow pays: predictable, consistent behavior at a fixed, low number of model calls. Features b, c and d each need a run-time decision - which question to ask next, how many lookups a question needs, which fix to try - so their step paths cannot be fixed in code in advance; they are where an agent's flexibility is worth its extra cost and latency.",
+      "distractors": {}
+    },
+    {
+      "id": "q5",
+      "answer": "Every step is a separate model call, and in an agent the model decides how many steps to take, so it usually makes more calls than the workflow's fixed number - sometimes extra, repeated or failed ones - and each call is billed.",
+      "accepted": [
+        "The agent takes as many steps as the model decides, each step is another model call, so it makes more calls than the fixed workflow and you pay for every one.",
+        "A workflow makes a fixed number of model calls; an agent decides its own number and can take extra or repeated steps, so it usually costs more per request."
+      ],
+      "rationale": "Full credit needs both links: the model's step count (each step a separate call) is open-ended, so the agent usually makes more calls than the workflow's fixed minimum, and calls are what cost money. Mentioning extra, repeated or compounding errors is a bonus. An answer that only says the agent is \"more advanced\" or \"smarter, so pricier\" shows M9 and is partial at best."
+    },
+    {
+      "id": "q6",
+      "answer": "The two steps are always the same and known in advance, so code can fix them, giving predictable, consistent answers at a fixed, lower cost; an agent's run-time flexibility only pays off when the steps cannot be known in advance, and here they can.",
+      "accepted": [
+        "Its steps are fixed and well-defined, so a workflow is cheaper, faster and more predictable, and the flexibility an agent adds would go unused.",
+        "Since the feature always searches and then answers, the code can run those steps in order; that is consistent and costs a fixed number of model calls, and being modern is not a reason to pay for flexibility the task does not need."
+      ],
+      "rationale": "Full credit needs the known-in-advance reason plus a concrete benefit: predictability/consistency, or lower and fixed cost and latency (the article: workflows \"offer predictability and consistency for well-defined tasks\"; agentic systems \"trade latency and cost for better task performance\"). Citing cost alone, with no tie to the fixed steps, is partial. Accepting the sponsor's \"more modern, more impressive\" as the reason is M9; an answer that argues an agent is still better because it is more flexible, with no attention to budget or predictability, shows M9 and is wrong for this feature."
+    }
+  ]
+}

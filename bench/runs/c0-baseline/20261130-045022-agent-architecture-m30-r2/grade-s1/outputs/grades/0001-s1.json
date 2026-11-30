@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. A longer prompt or a bigger model changes what one call can do; what makes a system an agent is the cycle - the model picks an action, the program runs it, the result comes back - repeated until something stops it. That structure is exactly what you are choosing when you design the makerspace assistant's loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model never opened the booking system - a model can only read text in and write text out. The right answer is c: its output is a structured request naming check_calendar with the laser cutter and the date as arguments, and the program around the model runs the tool and feeds the result back. The belief that the model reaches out and does things by itself is tempting because the chat interface makes it look that way, but it is the idea to watch - it shows up again in q4."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the reasoning matters: all 40 steps already fit in the context, so a bigger window changes nothing - an agent repeating itself with the same failing test needs a stopping condition, and a step limit that ends the loop and reports what happened is that. With your small model budget this is practical too: every extra step is money, so a limit protects both the outcome and the cost."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The model was called 4 times: once per input it receives - the question, then each of the three tool results - because each call either requests exactly one tool or writes the final answer. Your reason, \"it runs the 3 tools itself,\" is exactly the wrong belief: the model only writes a request naming one tool; the program runs that tool and calls the model again with the result. Three tool requests plus one final answer is 3 + 1 = 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the program does send the result back to the model. The missing half is the how and why: the result goes into the model's next input and the model is called again, so it can use the result to decide its next step or write the final answer. The model knows nothing until it is given it, so this feedback step is what lets the loop make progress."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the model is given the tools' names and descriptions and picks the one that fits the request - it never sees the tool's code. The last sentence is wrong: the model does not remember on its own which tools it picked in earlier sessions; each call sees only what the program puts in front of it. If your assistant should remember past choices between visits, your team has to build that memory explicitly - which is the next topic in your mission."
+    }
+  ],
+  "summary": "Your two clean wins, q1 and q3, show the loop's shape is solid: you can say what makes a system an agent and what safeguards a runaway loop. The misses all trace to one idea - who does the work. In q2 and q4 you put the model in the driver's seat, opening the booking system and running three tools inside one call, and in q6 you gave it memory between sessions that it does not have. The rule that fixes all three: the model only reads its input and writes text; the program does everything else, one model call per step. Next, trace the laser cutter request on paper and label each step 'model' or 'program' until the split is automatic - then re-take this quiz, because a spaced second attempt is already on file."
+}

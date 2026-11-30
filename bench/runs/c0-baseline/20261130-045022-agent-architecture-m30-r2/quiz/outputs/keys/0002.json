@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "An agent is a system where the model dynamically directs its own process: it chooses the tools, the number of steps and when to stop. In X the code fixes that path, so X is a workflow. Picking a reverses the distinction (M9); c rests on the belief that the model carries out the tools itself (M4); d defines an agent by how many model calls it makes, which neither design fixes.",
+      "distractors": {"a": "M9", "c": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "workflow",
+      "accepted": ["a workflow", "it is a workflow", "fixed workflow", "a fixed workflow"],
+      "rationale": "The order of the steps is fixed in the program; the model fills one step (turning the sentence into a machine name and a time) but never decides what runs next, so this is a workflow. Calling it an agent because the model is used at all shows M7: the category is set by who owns the control flow, not by whether a model appears.",
+      "distractors": {}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "A workflow is a system where LLMs and tools are orchestrated through predefined code paths: model calls can be steps inside it; what is fixed in advance is the path. Option a asserts exactly the misconception (M7) that a workflow has no model in it; b is the belief that a detailed prompt makes an agent (M1); c answers a cost question the teammate did not ask.",
+      "distractors": {"a": "M7", "b": "M1"}
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "The steps are known ahead of time, always run in the same order, and the team needs predictable, auditable behaviour: the case where a workflow's predictability and consistent cost beat an agent's flexibility. The other three are open-ended tasks whose next step depends on what just happened, which is where model-driven decision-making pays. Picking any of them shows M8, that more flexibility is always the better choice.",
+      "distractors": {"a": "M8", "b": "M8", "d": "M8"}
+    },
+    {
+      "id": "q5",
+      "answer": 225,
+      "tolerance": 0,
+      "rationale": "900 / 4 = 225. The point of the item is what the arithmetic shows: a workflow's cost per request is fixed, so its daily capacity is exact and predictable, while the agent version's is not (at its worst 11 calls a request, the same budget covers only 81 requests). An answer of 150 uses the agent's average, not the workflow.",
+      "distractors": {}
+    },
+    {
+      "id": "q6",
+      "answer": "Can the steps be fixed in advance?",
+      "accepted": [
+        "whether the steps can be fixed in advance",
+        "can the steps be known in advance",
+        "whether the steps can be known in advance",
+        "are the steps known ahead of time",
+        "whether the steps are known ahead of time",
+        "can the path be decided ahead of time",
+        "whether the path can be decided ahead of time"
+      ],
+      "rationale": "If the steps can be decided before doing the task, a fixed workflow gives predictable behaviour and a predictable cost; when they cannot be predicted because each step depends on the last, an agent's flexibility is worth its extra cost and variance. Any wording that asks whether the steps or the path can be settled in advance earns full credit."
+    }
+  ]
+}

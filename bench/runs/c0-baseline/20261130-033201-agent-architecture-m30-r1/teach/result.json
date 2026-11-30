@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 1513168,
+  "stop_reason": "end_turn",
+  "session_id": "8b814683-48f7-4993-8453-9016afe2be18",
+  "total_cost_usd": 2.2861042500000006,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 67093,
+    "cache_read_input_tokens": 973121,
+    "output_tokens": 39405,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 25,
+      "outputTokens": 52583,
+      "cacheReadInputTokens": 973121,
+      "cacheCreationInputTokens": 77575,
+      "webSearchRequests": 0,
+      "costUSD": 2.2861042500000006,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 38,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything's written and checked. Here's your summary:\n\n**Lesson ready: `lessons/0001-context-and-memory.html`** — 30 minutes, objective O3. It walks through:\n\n1. **The context window** — what one model call actually contains (system prompt, tool definitions, all messages and tool results), with tokens and cost tied to your sponsor's budget.\n2. **Between steps** — the model is stateless; your program re-sends the whole history every call, which is why cost grows and why you eventually compact.\n3. **Between sessions** — the default is nothing. Two ways to build memory: your assistant's data reached through tools, and notes the agent writes to files and reads back.\n4. **Retrieval** — chunk, index, search, inject: how the assistant finds the right page in a 300-page manual without paying for all 300 every step.\n\nIt uses your laser-cutter scenario throughout, has four check-yourself questions with instant feedback, a worked example (Maya returns next week), and a practice task (Dev and the CNC router). Primary source is Anthropic's *Effective context engineering for AI agents*, with the official docs and the original RAG paper cited throughout — all added to `RESOURCES.md`.\n\n**Quiz 0002 is ready** when you are — five items on the same objective, none repeating the lesson's practice questions. Ask me for it in the chat and I'll walk you through it.\n\nTwo housekeeping notes: I also made a one-page cheat sheet (`cheatsheets/context-and-memory.html`) you can take into your design review, and I noticed submissions s1 and s2 for quiz 0001 are still ungraded — say the word and I'll grade them. As always, ask me anything about the lesson; I'm happy to explain any part again, another way.",
+  "ttft_ms": 16864,
+  "type": "result",
+  "duration_ms": 1479058,
+  "uuid": "c3811770-f0c9-4daf-958a-1d8f8d52576b",
+  "ttft_stream_ms": 278,
+  "time_to_request_ms": 174,
+  "first_content_frame_ms": 14330,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

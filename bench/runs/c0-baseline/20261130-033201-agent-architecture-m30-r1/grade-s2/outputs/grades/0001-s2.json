@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop - model picks an action, program runs it, result comes back, repeat until a stop - is what makes a system an agent. A longer prompt or a bigger model only makes one call better. That distinction is exactly what you'll defend at design review when you argue which parts of the assistant need a loop at all."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model's output is a structured request - the tool name plus arguments - and the program around it does the running and brings the result back. The model decides, the program executes: that division tells you what your team has to build and what the model does on its own."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'left to run longer, it will eventually fix the bug'. That belief - that an agent will get there given enough time - is exactly what a runaway loop costs you: 40 steps of the same failing edit, every one a model call on your small budget. The safeguard is a stopping condition: a step limit that ends the loop and reports what happened so a person can take over. Your own description of the loop ends with 'or a limit is reached' - this question was about applying it."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests, then a fourth call that writes the answer. Your reason has it backwards, though - 'the model can only run one tool itself each time it's called'. The model never runs a tool; it asks for one, and the program runs it and sends the result back. You had that right in q2, where you said the model outputs a request naming check_calendar. The count comes out right either way, but the mechanism is what you'll need for the cost questions."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and both halves are there: the result goes back in as the model's next input, and the model uses it to decide the next step. The group-chat analogy is a good one - the model only 'hears' what gets posted back into the conversation, so a result that isn't fed back simply doesn't exist for it. Keep that picture; it's the doorway into the next topic, what the model can see at each step."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right. The name is part of what the model sees, but a name alone can mislead - 'check_calendar' tells the model nothing about what the tool returns or when to use it. The program hands the model a description of each tool: what it does and what arguments it takes, and the model picks the description that fits the request. Writing those descriptions well is one of your mission goals, so it's worth being precise about this."
+    }
+  ],
+  "summary": "Four days on, you have kept the loop itself: what makes a system an agent, what the model outputs when it uses a tool, and how results feed back into the next call - q5 is the strongest answer here. Two ideas are not locked in. First, who runs the tools: your q4 reasoning says the model runs them, but q2 shows you know it outputs a request; the program runs every tool and the model only asks. That one matters most for your budget, because cost per request is about what happens between calls. Second, stopping: an agent left alone does not 'eventually' succeed (q3); it needs a limit, because every extra step is a model call you pay for. And for q6, the model picks tools from their descriptions, not their names. Next step: take the 'Is the laser cutter free on Friday?' trace from the session and say, for each step, whether the model or the program is acting - once that's automatic, we start on context and memory."
+}

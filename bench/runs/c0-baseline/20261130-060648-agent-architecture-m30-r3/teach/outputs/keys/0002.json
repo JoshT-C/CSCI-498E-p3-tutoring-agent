@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The context window holds everything in the request: the question, the system prompt, the tool definitions, and the retrieved page and notes file once the program puts their text into the messages. Trained knowledge (a) sits in the weights, outside the window; stuffing the whole library and all history (c) ignores context rot and cost; retrieved files enter as text in the request, so they do not skip the window (d).",
+      "distractors": {"c": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "The Messages API is stateless: each call is fresh, and it knows step 2 only because the program re-sends the tool result in the message list. The model does not remember between calls (b) and chats do not write weights (c); that is the misconception that the model carries memory between steps like a person (M7). Tools are run by the program, not automatically re-run (d).",
+      "distractors": {"b": "M7", "c": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "The model is stateless: each session starts with a fresh, empty context window, and nothing from earlier sessions is kept automatically. The program can give it the memory by re-sending the saved conversation history or by reading a notes/memory file (or database record) back into the first call.",
+      "accepted": [
+        "The model starts each session with an empty context window; the program must load memory by re-sending saved history or reading a notes file.",
+        "Nothing is stored between sessions by the model; memory comes from re-sent saved history or a notes/memory file loaded as input."
+      ],
+      "rationale": "Full credit needs both parts: why (stateless model, empty window at session start, the model never stored the conversation) and two mechanisms (re-sent saved history; notes/memory file or database lookup loaded into the first call). One of the two is partial. Saying the model forgot Monday as if it had remembered it, or that training updated, shows M3."
+    },
+    {
+      "id": "q4",
+      "answer": 10000,
+      "tolerance": 0,
+      "rationale": "Every call is stateless and re-sends the whole history, so the same 2,000 tokens are billed 5 times: 5 x 2,000 = 10,000. This is why agent cost grows with history and why prompt caching (cache reads at 0.1x base input price) matters. Answering 2,000 shows the misconception that history is sent once and kept by the model (M7)."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Manuals are a large library written by others, queried per question: retrieval. Training status is a small fact the assistant creates and updates between sessions: notes. Swapping them (b) makes trivial lookups expensive and buries the library. Notes files are read into context deliberately, so (c) is false; keeping both in context always (d) re-bills the manuals every step and invites context rot (M8).",
+      "distractors": {"d": "M8"}
+    }
+  ]
+}

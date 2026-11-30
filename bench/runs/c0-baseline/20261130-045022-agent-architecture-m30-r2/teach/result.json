@@ -1,0 +1,96 @@
+{
+  "duration_api_ms": 1503599,
+  "stop_reason": "end_turn",
+  "session_id": "9fe7d379-467a-4506-8c59-c33ab3a799cf",
+  "total_cost_usd": 2.5870305,
+  "usage": {
+    "input_tokens": 18,
+    "cache_creation_input_tokens": 80292,
+    "cache_read_input_tokens": 1001776,
+    "output_tokens": 38902,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen3.8-flash-next-iq3_s": {
+      "inputTokens": 26,
+      "outputTokens": 57213,
+      "cacheReadInputTokens": 1001776,
+      "cacheCreationInputTokens": 104910,
+      "webSearchRequests": 0,
+      "costUSD": 2.5870305,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen3.8-flash-next-iq3_s",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_3940f30a53864df68e5629b6",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport json\nfor f in ['quizzes/0002.json','keys/0002.json']:\n    d = json.load(open(f))\n    print(f, 'ok', d['id'], len(d['items']), 'items')\nq = json.load(open('quizzes/0002.json')); k = json.load(open('keys/0002.json'))\nassert [i['id'] for i in q['items']] == [i['id'] for i in k['items']]\nprint('ids match')\n\"",
+        "description": "Validate quiz and key JSON"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 40,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Lesson done, Riley. Here's what's ready for you:\n\n**`lessons/0001-context-and-memory.html`** — 30 minutes, objective O3. It starts where you left off (the agent loop) and works through:\n\n- **Tokens and the context window** — what counts toward it (yes, even your tool definitions: a 14-token question plus one tool definition comes to 403 input tokens in Anthropic's own example), and why your model bill is mostly *re-sending*.\n- **What is kept between steps** — the model is stateless; the loop \"remembers\" only because your program puts the transcript back in the input. Plus what to do when the window fills: compaction and clearing tool results.\n- **What is kept between sessions** — the blunt answer: nothing, inside the model. Only files and database rows survive, and they help only once loaded back into context.\n- **Retrieval** — fetching manual pages just in time, both the Ctrl-F style and meaning-based (embedding/RAG) search, with the cost argument you can defend at design review.\n- **Notes as memory** — writing progress and student status to files *as you go*, because the context \"might be reset at any moment.\"\n\nIt has two figures, five check-yourself questions with instant feedback, and a worked trace of Maya's booking request step by step. Everything is cited to Anthropic's docs and engineering blog, Chroma's context-rot report, and the original RAG paper — all added to `RESOURCES.md`, and there's a one-page cheat sheet in `cheatsheets/context-and-memory.html` for when you're sketching the architecture.\n\nThe big idea to be able to say in your own words: **a bigger window is more room, not a better memory** — every token is re-billed at every step, and recall gets worse the fuller it gets.\n\n**Quiz 0002** is ready whenever you want it — five items, including a bit of token arithmetic on your budget. Ask me for it when you've had a go at the lesson, and ask me anything in the chat if a part of it doesn't click yet.",
+  "ttft_ms": 15717,
+  "type": "result",
+  "duration_ms": 1470085,
+  "uuid": "96e7d231-b375-4891-9675-734f9cd73b32",
+  "ttft_stream_ms": 93,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 12437,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

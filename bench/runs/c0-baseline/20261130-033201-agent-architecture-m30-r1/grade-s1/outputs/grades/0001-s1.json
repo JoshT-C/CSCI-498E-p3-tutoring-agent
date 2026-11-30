@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is the difference: the model picks an action, the program runs it, the result comes back, and around it goes again. A longer prompt or a bigger context window changes what one call can do, not whether the system is an agent. That is the line to draw at your design review: your makerspace assistant is an agent because of its loop, not because of its prompt."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "A model only ever outputs text, so it cannot open the booking system itself. When it decides to use a tool, its output is a request naming check_calendar with the laser cutter and tomorrow's date as arguments, and the program around the model is what actually opens the calendar and reads the entries. Option a gives the model hands it does not have."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop needs a way to stop, and a step limit is that: it ends the run and reports what happened so far to a person. A larger context window cannot help here because all 40 steps already fit in it. Worth keeping for your budget talk: an agent with no stopping condition can burn model spend on a loop that never resolves."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4: one call per tool request (check_calendar, search_manuals, check_training_record), then a fourth call that writes the final answer. Your reason shows the slip: the model cannot run the three tools itself, because it only outputs a request; the program runs each tool and calls the model again with the result. Mark every arrow in the loop as either a model call or the program running a tool, and the count becomes obvious."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: yes, the program sends the result back to the model. The half you left out is the why: the result goes into the model's next input and the program calls the model again, so the model can use it to pick the next step or write the final answer. Without that second call the result just sits there and the loop stalls."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the model is given the tool names and short descriptions of what they do, and picks the one that fits the request. The second sentence is wrong: a model call remembers nothing from earlier sessions, it knows only what it is given as input right now. If the assistant ever remembers past tool choices or a student's training status, the program supplies that text, which is the context-and-memory topic coming next."
+    }
+  ],
+  "summary": "You have the shape of an agent down: the loop is what makes one (q1), it needs a stopping condition (q3), and you know the model chooses tools from their descriptions (q6). The one idea to fix is that a model only outputs text: it never runs a tool; the program runs tools and calls the model again with each result. That belief (M4) shows in both q2 and q4, exactly the point we flagged as unchecked after the agent-loop session. Watch the related one too: a model does not remember earlier sessions by itself (q6); memory is something the program builds. Next step: redraw the laser cutter request on paper and label every arrow 'model call' or 'program runs tool', and say the call count before you check it; if you write 4 without hesitation, M4 is gone. Your spaced-practice attempt s2 is still waiting to be graded, and it will show whether this has stuck."
+}
