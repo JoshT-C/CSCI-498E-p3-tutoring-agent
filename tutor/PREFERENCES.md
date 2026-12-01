@@ -9,26 +9,20 @@ The question under each heading is there to get you started; delete it when you 
 
 ## How I like things explained
 
-<!-- Big picture first, or a concrete example first? Analogies, diagrams, math, code, stories? -->
-Start with a concrete example, then give the general idea.
-Define each new term the first time it appears.
+I prefer to have items explained to me directly and clearly, heursitics help me the most in my understanding and working through practice problems and enforcing actual retention.
 
 ## Examples I relate to
 
-<!-- Your major, your hobbies, your job, sports, games, cooking: whatever makes an example click for you. -->
-Everyday situations, and simple engineering examples.
+Devops Practices, Anything related to the French Horn or Musicianship, Skiing.
 
 ## How long and how dense
 
-<!-- Short and dense, or roomy with more worked examples? Bullet points or paragraphs? -->
-Short paragraphs in plain language, one idea at a time, with a worked example for anything new.
+Tackle one core aspect of a topic at a time, break items down into parts to ensure that recall and understanding of the topic is explained, then after test recall in a longer question / quiz.
 
 ## How I like feedback
 
-<!-- Blunt or gentle? Just the fix, or the reasoning too? How much praise? -->
-Tell me plainly what was right and what was wrong, why, and what to do next.
+Tell me plainly what was right and what was wrong, why, and what to do next, if I am learning don't immedieately give me the answer, only if I directly ask for the solution
 
 ## How I like to be talked to
 
-<!-- Casual or formal? Questions back to make me think, or straight answers? -->
-Friendly and direct, without filler or flattery.
+Direct and Friendly in conversational tone, honest and accurate in their assertions about work.
