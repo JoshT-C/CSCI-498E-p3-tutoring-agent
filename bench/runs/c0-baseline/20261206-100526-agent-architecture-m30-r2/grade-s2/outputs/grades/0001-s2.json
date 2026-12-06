@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an agent is the loop itself — the model picks actions, they are run, and the results come back, repeated until it stops. A longer prompt or a bigger model changes what one call can do, not the structure of the system. That is the sentence to lead with at your design review."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the model outputs a request naming check_calendar with the laser cutter and tomorrow's date as arguments — it never touches the booking system itself. Keeping 'the model requests, the program acts' straight is the distinction everything else builds on."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "The safeguard is b: a step limit that stops the loop and reports what happened so far. It is tempting to think a stuck agent will eventually get there, but nothing in the loop changes — the same steps in, the same edit out — so step 41 repeats step 40. The limit ends the run and hands the problem back to a person, and it is also what protects your small model budget from a runaway."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right: three tool requests plus one final answer is four model calls. Your reason has a slip, though: the model does not run the tools itself — it only asks for them, and the program runs each one and sends the result back. Every call ends with either one request or the final answer, which is why the total equals the number of inputs the model receives: the question plus the three results."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the group-chat analogy is exactly the right picture: the result is added to what the model sees on its next turn, so it can choose its next step or write the answer. One consequence worth noticing: that next input carries the whole history so far, so every step costs more than the last — that is the context and cost idea coming next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the model does pick from what the program tells it about each tool, but the name alone is not enough — a name can mislead, and 'check_calendar' does not say what arguments the tool takes. The program supplies the full description: the name, what the tool does, and the parameters, like check_calendar(machine, date). The model matches the request against those descriptions — and writing that description is one of your design-review tasks."
+    }
+  ],
+  "summary": "A strong spaced-practice attempt: four days later you still know what makes a system an agent (q1), that the model's output when it wants a tool is a request, not an action (q2), and how the result flows back into the loop (q5, with a good group-chat analogy). Two things to work on: every loop needs a stopping condition — after 40 identical failed steps, more steps change nothing (q3). And the program, not the model, runs the tools: your q4 count was right but its reason still says the model 'runs' them, and q6 leaned on the tool's name instead of its full description. Next step: trace one makerspace request on paper, naming at each step whether the model or the program is acting, before we start the context-and-memory lesson."
+}

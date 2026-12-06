@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A workflow and an agent can both be built from the same language model and the same tools. What is the difference between them?",
+      "options": [
+        {"id": "a", "text": "In a workflow, the code decides the order of the steps; in an agent, the model decides what to do next"},
+        {"id": "b", "text": "A workflow can call tools, but an agent can only generate text for the user to read"},
+        {"id": "c", "text": "A workflow makes fewer model calls, while an agent keeps calling the model until it succeeds"},
+        {"id": "d", "text": "A workflow uses several language models working together, while an agent uses exactly one language model"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Four designs for the makerspace assistant are below. Which one is an agent rather than a workflow?",
+      "options": [
+        {"id": "a", "text": "A booking flow where the program always checks the calendar, then the training record, then books the slot"},
+        {"id": "b", "text": "A router that classifies each request and sends it to a different prompt: manuals, bookings or training"},
+        {"id": "c", "text": "A troubleshooting helper that keeps choosing its own next check until it finds the cause of a fault"},
+        {"id": "d", "text": "A summary flow that summarizes a manual page, then has a second model check the summary for errors"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks your makerspace assistant, \"Is the laser cutter free tomorrow at 3 pm?\" The program looks up the booking calendar, then asks the model to phrase an answer from what it found. The steps are always these two, in this order. Should this be a fixed workflow or an agent, and why?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At a design review, a teammate says: \"Let's make every part of the assistant an agent. Agents are more capable, so they must be better.\" Which response is best supported?",
+      "options": [
+        {"id": "a", "text": "The teammate is right: the more capable system should win, so use agents everywhere even though they cost more per task"},
+        {"id": "b", "text": "Agents are more capable, but they cost more and can compound errors, so use a fixed workflow where the steps are known in advance"},
+        {"id": "c", "text": "Agents and workflows cost the same per task, so the choice should be made only on which is easier to write and test"},
+        {"id": "d", "text": "Agents can compound errors, so they should never be used for any task the assistant has to handle"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A fixed workflow is simpler and cheaper than an agent. In one or two sentences: what kind of task is worth building as an agent anyway?"
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A teammate looks at a flow that always calls the model once to rewrite a student's question more clearly, then once to answer the rewritten question. The teammate says: \"Two model calls, so this is an agent.\" In one or two sentences, is the teammate right, and why?"
+    }
+  ]
+}

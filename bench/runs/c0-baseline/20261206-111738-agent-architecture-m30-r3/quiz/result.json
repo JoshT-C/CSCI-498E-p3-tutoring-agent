@@ -1,0 +1,96 @@
+{
+  "duration_api_ms": 557076,
+  "stop_reason": "end_turn",
+  "session_id": "2d3e2082-a791-4b9c-9541-f247f920eeb4",
+  "total_cost_usd": 1.3953242499999998,
+  "usage": {
+    "input_tokens": 14,
+    "cache_creation_input_tokens": 37637,
+    "cache_read_input_tokens": 508581,
+    "output_tokens": 32541,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 18,
+      "outputTokens": 34724,
+      "cacheReadInputTokens": 508581,
+      "cacheCreationInputTokens": 43655,
+      "webSearchRequests": 0,
+      "costUSD": 1.3953242499999998,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_8f561e4b89304429b483c0e6",
+      "tool_input": {
+        "command": "python3 -I -m json.tool /tmp/p3-upn8nm2s/quizzes/0002.json > /dev/null && python3 -I -m json.tool /tmp/p3-upn8nm2s/keys/0002.json > /dev/null && echo \"both valid\"",
+        "description": "Validate quiz and key JSON files parse"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 31,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz and key are written and the workspace is updated. Here's the summary for Riley:\n\n---\n\nYour quiz is ready: **`quizzes/0002.json`** — *\"Workflows or agents: who owns the control flow?\"* — six items on objective O4, with its key in `keys/0002.json`.\n\nOne thing to know before you take it: **this quiz is ahead of the lessons.** We haven't done a lesson on workflows versus agents yet — nothing in `lessons/` covers O4 — so this is a check of the objective itself rather than retrieval practice on material you've been taught. That's deliberate: it shows you where you stand, and whatever you miss points straight at what a lesson should cover.\n\nThe items are grounded in a high-trust source I found and read: Anthropic's engineering article [Building Effective Agents](https://www.anthropic.com/engineering/building-effective-agents), which draws exactly this line — workflows run through predefined code paths, agents dynamically direct their own processes — and covers when the fixed path is the better choice. I've added it to `RESOURCES.md` (with a gap noted: we only have one source so far, and I'd like a second independent one before your design-review lessons).\n\nThe mix: four multiple-choice, one one-sentence answer, and one calculation — the calculation ties to your sponsor's budget constraint, since predictable cost is half of why a fixed workflow wins in some cases.\n\nWhen you're ready, tell me and I'll put the stems and options up here in the chat for you to answer — or if you'd rather learn the objective first, say the word and I'll write the lesson, then you can take the quiz fresh.\n\nTake it as a pre-check, or would you rather have the lesson first?",
+  "ttft_ms": 6984,
+  "type": "result",
+  "duration_ms": 553949,
+  "uuid": "29020b75-d955-4d7e-a0e4-22add51e6872",
+  "ttft_stream_ms": 98,
+  "time_to_request_ms": 62,
+  "first_content_frame_ms": 5673,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

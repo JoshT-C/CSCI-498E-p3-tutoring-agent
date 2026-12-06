@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 323574,
+  "stop_reason": "end_turn",
+  "session_id": "0e44f1d5-e291-4399-b7fc-beac197c2ef6",
+  "total_cost_usd": 0.7198947499999999,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 17711,
+    "cache_read_input_tokens": 102062,
+    "output_tokens": 22326,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 4,
+      "outputTokens": 22326,
+      "cacheReadInputTokens": 102062,
+      "cacheCreationInputTokens": 17711,
+      "webSearchRequests": 0,
+      "costUSD": 0.7198947499999999,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite — and it's worth being precise, because your memory design rests on this.\n\nSay a student tells your assistant on Monday that they are certified on the laser cutter. On Friday they ask about bookings. Does the assistant remember the certification? Not on its own — not unless your program saved it and puts it back in front of the model.\n\nA language model is stateless: it knows only what the program gives it as input, each time it is called, and keeps nothing afterward. Within one conversation it feels like memory because the program re-sends the earlier messages every time — the model re-reads the conversation, it does not remember it. Across conversations, nothing carries over unless your code saves it — a small record per student, say — and re-sends it.\n\nSo remembering what each student said last week is a feature you build, not one you get: deciding what to save, storing it, and re-sending it at the right moment. That is your mission's line about what the assistant keeps in context and what it saves between sessions — your design work, and something you can defend at the review.\n\nIt's tempting to think otherwise because chat apps show your history, so it feels like the model knows you. It only knows what is in front of it this time.\n\nWhen you are ready, I can turn this into a short lesson on context and memory — the next piece of your mission. First, check it landed: in the Monday–Friday example, what would your program have to save, and when would it go back to the model?",
+  "ttft_ms": 45889,
+  "type": "result",
+  "duration_ms": 323734,
+  "uuid": "42a953a8-6ee4-4d0b-a8cf-7ed85d124b73",
+  "ttft_stream_ms": 97,
+  "time_to_request_ms": 62,
+  "first_content_frame_ms": 5413,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

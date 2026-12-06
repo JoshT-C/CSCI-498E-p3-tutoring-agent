@@ -1,0 +1,42 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "A workflow is defined by where its control flow lives: the steps are fixed in a predefined code path, and the model is called only where the code says so (Anthropic, 'Building effective agents': workflows are 'systems where LLMs and tools are orchestrated through predefined code paths'). Option a describes an agent — the model directing its own process — so picking a shows the reversed-control-flow misconception. Splitting the work among several models (b) is a multi-agent design, not the workflow/agent line, and one prompt with no tools (c) is a single model call, which is neither."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The program fixes every step and their order — extract, check the calendar, write the confirmation — and the model is called only at the points the code chooses: a predefined code path (the prompt-chaining pattern in 'Building effective agents'). Choosing a shows the misconception that calling the model more than once makes a system an agent; c shows the belief that the model being involved means it is in control. d classifies correctly but for a false reason: a workflow can call tools — the calendar check is one — as long as the code orchestrates them."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "The weekly report always runs the same steps into the same output, so its path can be written out in advance: fixed workflows 'offer predictability and consistency for well-defined tasks'. The other three jobs each need the next step to follow from what was just found or asked — each check decides what to check next, the student's questions decide the course, the cause and fix differ every time — which is the open-ended case agents are for ('difficult or impossible to predict the required number of steps'). Picking any of them shows the belief that agents are the better default for every job."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "In a workflow the program decides the steps, so the number of model calls is fixed and predictable; an agent decides its own steps and keeps going until it judges the task done, so its calls — and its cost — are open-ended ('agentic systems often trade latency and cost for better task performance'). Choosing b or d shows the belief that cost comes from the model's size or from running several models at once; c is wrong because a workflow is built around a language model, not without one."
+    },
+    {
+      "id": "q5",
+      "answer": "They are known in advance.",
+      "accepted": [
+        "They can be written out in advance.",
+        "They are fixed and predictable.",
+        "You can list them before the job runs.",
+        "They are the same every time.",
+        "They do not depend on what earlier steps find."
+      ],
+      "rationale": "Full credit needs the idea that the steps can be fixed before the job runs — a well-defined task whose steps are known or predictable, which is exactly when a fixed workflow's 'predictability and consistency' wins. Answering only 'it is cheaper' or 'it is simpler' without the known-steps idea is partial. Saying a workflow is better always, or 'when the model is not good enough', is wrong."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "This is the routing pattern, which 'Building effective agents' lists as a workflow: the model classifies the input, and the program runs one of the follow-up paths already written out in code. What makes a system an agent is the model directing its own process — deciding steps the code never wrote — not making any decision at all, so a and b are wrong; c is the overcorrection that a workflow's model may never choose, which routing itself disproves."
+    }
+  ]
+}

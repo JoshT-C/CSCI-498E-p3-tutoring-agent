@@ -1,0 +1,149 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context and memory: one-page reference</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 1.7rem; margin: 0.25rem 0 0.75rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; font-family: var(--sans); }
+    .kicker { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .box { border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1.25rem 0; border: 1px solid var(--rule); }
+    .box.rule { background: var(--accent-soft); border: none; }
+    .label { display: block; font-family: var(--sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 1rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    ol, ul { padding-left: 1.3rem; margin: 0.5rem 0; }
+    li { margin-bottom: 0.35rem; }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    dt { font-weight: 600; margin-top: 0.6rem; }
+    dd { margin: 0 0 0.25rem 0; color: var(--text); }
+    footer { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11pt; }
+      main { max-width: none; padding: 0; }
+      .box, table { break-inside: avoid; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from lesson 0001</div>
+  <h1>Context and memory: one-page reference</h1>
+
+  <div class="box rule">
+    <span class="label">The one rule</span>
+    <p style="margin:0">The model sees only the request you send, and only during that call. The context window is <strong>working memory</strong>: it is resent &mdash; and paid for &mdash; on every call, and it is empty at the start of every session. Anything that must outlive a call or a session has to live in your program's storage and be injected back in.</p>
+  </div>
+
+  <h2>Three homes for information</h2>
+  <table>
+    <thead>
+      <tr><th>Home</th><th>Holds</th><th>Lifetime</th><th>Cost</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Context window</td>
+        <td>Everything the model reads now: system prompt, tool descriptions, history, tool results, injected records</td>
+        <td>One request; the session's history persists only while it is resent</td>
+        <td>Tokens, billed on every call</td>
+      </tr>
+      <tr>
+        <td>Retrieval (manuals, indexes)</td>
+        <td>Large reference text, searched at question time</td>
+        <td>Stays in storage; enters the window only when retrieved</td>
+        <td>The search, plus only the retrieved tokens</td>
+      </tr>
+      <tr>
+        <td>Notes and records (files, database)</td>
+        <td>Facts and state that must outlive the session</td>
+        <td>Persist until updated or deleted</td>
+        <td>Storage; tokens only when injected</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Design one request</h2>
+  <ol>
+    <li><strong>List the facts</strong> needed to answer (identity, records, availability, rules).</li>
+    <li><strong>Give each fact a home:</strong> window if always relevant and small; retrieval if large reference text; a stored record if it must outlive the session.</li>
+    <li><strong>Build the window:</strong> system prompt, tool descriptions, injected records (a few lines, not whole histories), the message. Keep it tight &mdash; more context is not automatically better.</li>
+    <li><strong>Predict the loop and the cost:</strong> how many model calls, and how many tokens each one resends. Inject now versus fetch on demand is a budget decision.</li>
+  </ol>
+
+  <h2>When the window fills</h2>
+  <ul>
+    <li><strong>Compact:</strong> summarize older turns and continue from the summary.</li>
+    <li><strong>Clear:</strong> drop old tool results &mdash; the lightest-touch form of compaction.</li>
+    <li><strong>Stop:</strong> a step limit ends a looping run and reports what happened.</li>
+    <li>The model never prunes its own input; every fix is a program decision made before the next call.</li>
+  </ul>
+
+  <h2>Terms</h2>
+  <dl>
+    <dt>Context window</dt>
+    <dd>All the text the model can reference when generating a response: its working memory, not its training knowledge.</dd>
+    <dt>Token</dt>
+    <dd>The chunks of text messages are cut into; the unit the window is measured in and the unit calls are billed in.</dd>
+    <dt>Context rot</dt>
+    <dd>The degradation of accuracy and recall as the amount of text in the window grows.</dd>
+    <dt>Compaction</dt>
+    <dd>Replacing older conversation with a summary so the conversation can continue past the window limit.</dd>
+    <dt>Retrieval</dt>
+    <dd>Searching storage at question time and putting only the relevant text into the window.</dd>
+    <dt>Notes as memory</dt>
+    <dd>Writing state outside the window (files, records) and reading it back when needed; storage alone is not memory until it is injected.</dd>
+  </dl>
+
+  <footer>
+    <p>From <a href="../lessons/0001-context-and-memory.html">lesson 0001: Context and memory</a>. Sources:
+    <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>,
+    <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering</a>,
+    <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>,
+    <a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Token counting</a>,
+    <a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents</a>.</p>
+  </footer>
+</main>
+</body>
+</html>

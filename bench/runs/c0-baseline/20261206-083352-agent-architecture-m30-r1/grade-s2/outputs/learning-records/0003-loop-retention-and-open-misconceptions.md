@@ -1,0 +1,6 @@
+# Loop mechanics held from memory; who runs the tools and stopping conditions are still open
+
+From memory four days after the agent-loop session, Riley held the loop's mechanics (quiz 0001, submission s2): an agent is a loop; the model outputs a request when it wants a tool — which they missed on the first attempt; a tool result comes back as the model's next input; and each step is a separate model call (4 calls for 3 tools plus the final answer). Still open: M4 leaks into explanations — q4's reason says the model "runs" each tool even though q2 was answered correctly — M6 (a stuck agent gets there eventually) surfaced on q3, which Riley answered correctly on the day of the session, and tool selection by description faded from memory to "by name".
+
+**Evidence:** Quiz 0001, submission s2 (spaced attempt), compared with submission s1 from the day of the session.
+**Implications:** Before or alongside context and memory, have Riley trace one request through the loop naming who acts at each step (model requests, program runs) and what stops the loop; M4 and M6 are the ids to watch for in future answers.

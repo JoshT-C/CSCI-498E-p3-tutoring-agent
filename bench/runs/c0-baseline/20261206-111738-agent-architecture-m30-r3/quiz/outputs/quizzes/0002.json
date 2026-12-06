@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows or agents: who owns the control flow?",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which statement correctly describes the difference between a fixed workflow and an agent, in a system that uses a language model and tools?",
+      "options": [
+        {"id": "a", "text": "In a workflow, the model decides the order of steps; in an agent, the program's code decides the next step"},
+        {"id": "b", "text": "A workflow is ordinary automation with no language model in it; an agent is one that has one"},
+        {"id": "c", "text": "In a workflow, the code fixes the order of steps in advance; in an agent, the model decides the next step each turn"},
+        {"id": "d", "text": "A workflow runs automatically on a schedule; an agent runs only when a person asks it something"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Two designs for the makerspace assistant's booking feature. Design A: the program runs check_calendar, then book_slot, then sends a confirmation, in that fixed order. Design B: the model gets the request and the two tools, and at each step decides which tool to call next, or when to finish. Which statement about the two designs is correct?",
+      "options": [
+        {"id": "a", "text": "A is a workflow because its code fixes the order of steps; B is an agent because its model decides each next step"},
+        {"id": "b", "text": "Both are agents, because both of them use tools to act in the booking system"},
+        {"id": "c", "text": "Both are workflows, because a booking always ends the same way however it is reached"},
+        {"id": "d", "text": "A is a workflow; B is not really an agent, because it has no memory of earlier requests"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence: how can you tell whether an LLM-based system is a fixed workflow or an agent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which kind of request is the best fit for a fixed workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "One where you cannot know in advance how many steps it will take or which tools it needs"},
+        {"id": "b", "text": "One whose steps are always the same and in the same order, so the path can be written down in advance"},
+        {"id": "c", "text": "One where the model must try several approaches and learn from each result before answering"},
+        {"id": "d", "text": "One whose path through the tools changes with every student's wording and situation"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small. A teammate says: \"Let's make the booking feature an agent - agents are more capable.\" Which is the strongest reason a fixed workflow might be the better choice for booking requests?",
+      "options": [
+        {"id": "a", "text": "The workflow runs on a smaller, cheaper model than the agent would use"},
+        {"id": "b", "text": "The workflow needs no tools at all, so it never pays for tool calls"},
+        {"id": "c", "text": "The workflow cannot make mistakes, because nothing ever has to be decided"},
+        {"id": "d", "text": "The workflow makes the same number of model calls for every request, so its cost is predictable"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "The team builds a fixed booking workflow with four steps, and each step is exactly one model call. Next week, 30 students each send one booking request, and the workflow handles every request end to end. How many model calls does the workflow make in total?",
+      "unit": "model calls"
+    }
+  ]
+}

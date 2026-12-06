@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "Every step is a fresh call, and the program resends the whole kept context: the system prompt, the tool definitions, the question, the tool request and the result. The input of each call is all previous history plus the new result (Anthropic docs, Context windows). Option (d) shows the misconception that the model keeps notes or memory of its own between calls (M7); options (b) and (c) assume the program dropped parts of the history, which nothing in the run requires.",
+      "distractors": {"d": "M7"}
+    },
+    {
+      "id": "q2",
+      "answer": 960,
+      "tolerance": 0,
+      "rationale": "Call 3's input is the whole pile: 400 (system prompt, sent with every call) + 50 (question) + 30 + 200 (call 1's request and result) + 30 + 250 (call 2's request and result) = 960 tokens. Answering 900 forgets the two 30-token tool requests the program also appends; answering 560 forgets that the system prompt is re-sent at every call."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Memory between sessions lives in the program's storage — a database row or a note — and reaches the model only as tokens in a later call. Options (a) and (d) show the misconception that the model remembers or learns on its own (M7); option (c) shows the misconception that the context window keeps everything (M8): the window holds one call's pile and does not persist.",
+      "distractors": {"a": "M7", "c": "M8", "d": "M7"}
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Retrieval stores the manual outside the model and pays only for the few pages a question needs. Option (a) shows the misconception that the model's training data supplies specific documents about the current world (M9): it never saw the manual, so it can only guess plausibly. Option (b) is stuffing: 100,000-plus tokens at every step of every run, plus context rot (M8). Option (c) shows M7: the model keeps nothing between runs, so it cannot recall pages it 'read' before.",
+      "distractors": {"a": "M9", "b": "M8", "c": "M7"}
+    },
+    {
+      "id": "q5",
+      "answer": "The window is finite and filling it costs tokens and lowers recall; notes live outside the window, persist, and can be read back when needed.",
+      "accepted": [
+        "The context window is limited and expensive, and a full context lowers accuracy; notes are stored outside and re-read later",
+        "Keeping everything in the window costs more and makes the model less accurate; notes persist outside the window and can be re-read"
+      ],
+      "rationale": "Full credit needs both halves: why the window alone is not enough (finite; costly; recall drops as the pile grows — context rot) and why notes work (persist outside the window; read back later; survive trimming or a session end). An answer giving only one half is partial. Saying the model saves the notes on its own is wrong (M7): the program or the agent writes them through tools."
+    }
+  ]
+}

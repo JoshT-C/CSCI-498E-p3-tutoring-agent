@@ -1,0 +1,50 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "a",
+      "rationale": "The line between the two is who owns the control flow. In a workflow the programmer's code fixes the order of the steps and the model only fills in the work inside each step; in an agent the model dynamically decides its next step and which tool to use, and the code merely runs it. Both can use the same model and tools, so the parts do not differ (this rules out b and d). B claims an agent cannot use tools, the misconception that agents only generate text (M9). C claims the difference is the number of model calls, the misconception that more calls or looping until success makes something an agent (M7); a workflow can make many calls and an agent has stopping conditions. D claims the difference is the number of language models (M12); a workflow can use one model and an agent can use several.",
+      "distractors": {"b": "M9", "c": "M7", "d": "M12"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "An agent is a system where the model dynamically directs its own process, so the troubleshooting helper (c) fits: the model keeps choosing its next check based on what the last check revealed, so the model owns the control flow. The other three are workflows because the code fixes the order of the steps and the model only does the language work inside them: a always checks calendar, then training record, then books; b classifies then routes; d summarizes then checks. Choosing a, b or d shows the misconception that a multi-step system which calls the model is an agent (M7).",
+      "distractors": {"a": "M7", "b": "M7", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "A fixed workflow: the two steps are always the same and known in advance, so the code can own them; the model only phrases the answer and decides nothing about the order.",
+      "accepted": [
+        "A workflow: the order never changes and is known ahead, so the program runs it; the model just words the answer.",
+        "Fixed workflow: the steps are fixed and predictable, so code can run them without the model choosing what happens next."
+      ],
+      "rationale": "Full credit needs both the pick (workflow) and the reason (the steps are fixed and known in advance, so the code can own them and the model only does the language work inside a step). Picking agent is wrong. Saying workflow with no reason is partial. The task is well-defined with nothing for the model to decide, so a workflow gives predictability and consistency at lower cost."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The best-supported response names the real trade-off: agents trade cost and predictability for capability, and autonomy brings the risk of compounding errors, so for well-defined tasks whose steps are known in advance a fixed workflow is the simpler, more predictable, cheaper choice. A shows the misconception that the more capable system should always win, so agents everywhere (M8). C is wrong because agents generally cost more per task, not the same (M10). D over-corrects: compounding errors is a reason to use agents carefully with guardrails and stopping conditions, not a reason to never use them (M11).",
+      "distractors": {"a": "M8", "c": "M10", "d": "M11"}
+    },
+    {
+      "id": "q5",
+      "answer": "An open-ended task whose steps cannot be written in code in advance, because the model has to decide the next step as it goes and the number of steps is not predictable.",
+      "accepted": [
+        "A task where you cannot know the steps ahead of time, so the model must decide what to do next as it works.",
+        "An open-ended problem where the number of steps is hard to predict, like diagnosing a fault where each check depends on the last."
+      ],
+      "rationale": "Full credit: the task is open-ended and the sequence of steps cannot be fixed in code ahead of time, because how many steps there are depends on what each step reveals, so the model must own the control flow. Saying open-ended, or giving an example like diagnosing a fault, is good. Saying only a task that needs many steps, without the unpredictability, is partial or wrong, because a long fixed sequence is still a workflow."
+    },
+    {
+      "id": "q6",
+      "answer": "No: the number of model calls does not decide it. Here the code decides the order, rewrite first then answer, and the model only does the language work inside each step, so this is a workflow.",
+      "accepted": [
+        "No: the number of calls does not decide it. The code decides the order, so it is a workflow even though the model is called twice.",
+        "No: it is still a workflow, because the code decides when each model call happens; the model is not choosing the steps."
+      ],
+      "rationale": "Full credit needs no plus the reason that what makes a system a workflow or an agent is who owns the control flow, not how many model calls it makes. Answering yes shows the misconception that the number of calls decides (M7)."
+    }
+  ]
+}

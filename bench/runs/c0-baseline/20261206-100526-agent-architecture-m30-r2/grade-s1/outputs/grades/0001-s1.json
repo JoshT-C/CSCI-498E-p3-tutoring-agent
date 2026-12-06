@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. An agent is defined by its loop: the model picks an action, the program runs it, the result comes back, and this repeats until it stops. A longer prompt or a bigger model changes what one call can do, not the structure of the system, which is why the other options don't make an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model read the booking system on its own, but the model never touches it. When the model decides to use a tool, its entire output is a request — 'call check_calendar with the laser cutter and tomorrow's date' — and your program runs the tool and sends the result back. It is tempting to think the model does the work because from the user's side the tool seems to just happen, but the model only writes text; running the tool is always your code's job."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right — when the agent repeats the same failing edit, more steps add nothing, so the safeguard is a stopping condition: a step limit that ends the loop and reports what happened to a person. This also protects your sponsor's budget, since every step is a model call you pay for."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4, not 1. Each model call ends with either one tool request or the final answer, so three tool requests plus the final answer take four calls; the three tool runs are done by the program and are not model calls. Your 1 treated the model as running all three tools inside one call — the same belief as q2: the model only asks, the program does."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You got the what right: the program sends the tool's result back to the model. What was missing is the why — the model cannot see the result until the program adds it to the model's next input and calls the model again, and that is how the model decides its next step or writes its final answer. Full credit needs both halves: what happens, and why it keeps the loop turning."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is right: the model is given each tool's name and a description of what it does, and it picks the one that fits the request. But the model does not remember anything on its own between sessions — every call starts fresh with only what the program puts into its input. Remembering which tools or answers worked for a student before is something your program has to build and feed back in; that is exactly the next topic in your mission."
+    }
+  ],
+  "summary": "You have the agent loop's structure down: you know what makes an agent an agent and when it must be stopped, and you know the model picks tools from their descriptions. One belief got in the way on two items: that the model itself does the work. It never runs a tool — it only outputs a request, the program runs the tool, and every step is a separate model call. Concrete next step: trace one two-tool run of the makerspace assistant on paper, labelling every step 'model call' or 'program runs tool', and say out loud what the program does with each result — that is the 'why' half you left out of q5."
+}

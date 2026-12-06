@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A workflow and an agent are both systems built around a language model. What makes a system a workflow rather than an agent?",
+      "options": [
+        {"id": "a", "text": "Its steps are chosen by the model as it runs, from the tools it is given, one after another."},
+        {"id": "b", "text": "Its work is split among several language models, with each model handling one part of the task."},
+        {"id": "c", "text": "Its whole task is given to the model in a single prompt, and no tools are involved."},
+        {"id": "d", "text": "Its steps are fixed in the program's code, and the model is called only where the code says so."}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches this design for the booking part of the makerspace assistant: the program takes a student's request, calls the model once to pull out the machine and the time, checks the calendar itself with those values, and if the slot is free calls the model once more to write the confirmation message. Is this design a workflow or an agent?",
+      "options": [
+        {"id": "a", "text": "An agent, because the model is called more than once during a single request."},
+        {"id": "b", "text": "A workflow, because the program fixes the order of the steps and the model only fills in values."},
+        {"id": "c", "text": "An agent, because the model reads the request, so it must be deciding what happens."},
+        {"id": "d", "text": "A workflow, because a system only counts as a workflow if it never calls any tools."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team must pick a design for each job below. For which job is a fixed workflow the better choice?",
+      "options": [
+        {"id": "a", "text": "Finding the cause of a booking error, where each check you run decides what to check next."},
+        {"id": "b", "text": "Walking a student through a machine they have never used, changing course with every question they ask."},
+        {"id": "c", "text": "A weekly report that always pulls the same three numbers from the booking log into the same template."},
+        {"id": "d", "text": "Solving a machine problem a student reports, when the cause and the fix are different every time."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your sponsor's model budget is small. Why is a fixed workflow usually cheaper than an agent for the same job?",
+      "options": [
+        {"id": "a", "text": "The program makes a predictable number of model calls, while an agent keeps calling until it decides it is done."},
+        {"id": "b", "text": "A workflow runs a cheaper, smaller language model, while an agent always needs the largest model available."},
+        {"id": "c", "text": "A workflow needs no language model at all, so the job never pays any model costs."},
+        {"id": "d", "text": "An agent costs more because it runs several language models at the same time on every request."}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team is deciding which parts of the makerspace assistant to build as fixed workflows. In one sentence: what must be true about a job's steps for a fixed workflow to be the better choice than an agent?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team adds a routing step to the booking system: the model reads each incoming request and picks which of three follow-up sequences to run — booking, manual question, or training check — and each of those sequences is written out in the program's code exactly as it runs. Is the whole system now an agent?",
+      "options": [
+        {"id": "a", "text": "Yes, because the model is now making a real decision about what the system does next."},
+        {"id": "b", "text": "Yes, because the system can now behave in more than one way, depending on the request."},
+        {"id": "c", "text": "No, because in a workflow the model may never choose between different paths."},
+        {"id": "d", "text": "No, it is still a workflow, because every possible path was written out in the code in advance."}
+      ]
+    }
+  ]
+}

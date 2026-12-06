@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The context window does not persist between sessions and the model keeps nothing on its own: April's request starts empty, and the model knows only what the program builds into it (Context windows, Anthropic docs). Option (a) shows M2, that the window or what the model saw persists between sessions; (b) shows M5, that a conversation updates training; (d) shows M3, that the assistant remembers past conversations on its own.",
+      "distractors": {"a": "M2", "b": "M5", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 160,
+      "tolerance": 0,
+      "rationale": "The window is a shared budget: 100,000 minus 4,000 (system prompt and tools) minus 16,000 (reserve) leaves 80,000 tokens for sections, and 80,000 / 500 = 160 sections. An answer of 200 (100,000 / 500) forgets that the prompt, the tool descriptions and the reserve also consume the window."
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Each call is a fresh reading of the whole request: the program resends the system prompt, the tool descriptions, every past message and tool result, so the model sees all of it on the third call (Context windows: each turn's input is all previous conversation history plus the current message). Option (a) shows M2, that the model keeps earlier steps in its own memory. Option (c) is only true if the program compacted the conversation, which the stem does not say; option (d) is wrong because the system prompt and tool definitions are part of every request.",
+      "distractors": {"a": "M2"}
+    },
+    {
+      "id": "q4",
+      "answer": "It reads the memory file back into its context",
+      "accepted": [
+        "It reads the memory file back into the new context",
+        "The plan is read from the file and put back into the context",
+        "It rereads its notes and puts them into the new context",
+        "The notes are loaded back into the context window"
+      ],
+      "rationale": "Notes work as memory only when they re-enter the window: the model sees just the text in the request, so storage alone helps nobody. The assistant or the program reads the file back — the memory tool's multisession pattern, where each new session resumes from the state the last one recorded. An answer such as 'it continues because it remembers the plan' shows M2 or M3."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Every token in the request is processed and billed on every call, and recall degrades as the window fills (context rot), so sending only the relevant pages is cheaper and more accurate (Context windows; Effective context engineering, Anthropic). Option (b) shows M5: a true premise (the manuals are not training data) drawn to a false conclusion — the model quotes what is in context, trained on it or not. Options (a) and (c) are false about the mechanics: the model can read long inputs, and within one session the history is resent in full, so nothing is forgotten between calls.",
+      "distractors": {"b": "M5"}
+    }
+  ]
+}

@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 319440,
+  "stop_reason": "end_turn",
+  "session_id": "2f882768-13cc-4e2d-b5a4-1862a285cc47",
+  "total_cost_usd": 0.726292,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15662,
+    "cache_read_input_tokens": 162249,
+    "output_tokens": 21890,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 6,
+      "outputTokens": 21890,
+      "cacheReadInputTokens": 162249,
+      "cacheCreationInputTokens": 15662,
+      "webSearchRequests": 0,
+      "costUSD": 0.726292,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here's a fresh picture, no code.\n\nImagine an engineer watching a process from a control room. The machinery is behind glass — visible, but never touchable. The engineer's whole world is a panel of labeled switches and dials, plus a display screen.\n\nThe model is that engineer. It can never reach the machinery: the booking calendar, the manuals, the equipment database all sit behind the glass. What it can do, one turn at a time, is write a single structured sentence — flip the switch labeled book_equipment, machine: 3D printer, slot: Saturday morning. A tool's name plus its arguments, the details the tool needs. That sentence is the tool call. Nothing runs inside the model; it only writes.\n\nYour program is the wiring behind the panel. It reads the sentence, checks the switch exists and the values are sensible, runs the tool for real, and puts the result back on the display as text. The engineer reads it and writes the next sentence: another switch, or the final answer. That's the loop you already know — a tool call is one turn of it, seen from the model's side.\n\nWhere the picture breaks down: the engineer knows what each switch does because the engineer has stood next to the machinery. The model has never seen anything. It only has the labels — the one-line description your team writes for each tool. That description is the model's entire understanding of what the tool can do, which is why it's worth writing carefully for your design review.\n\nDoes that land better? Quick try: a student asks \"Can I book the welder for tonight?\" What would the model's first sentence be, and what would your program do next?\n\nYour two quiz attempts are still with me to mark — say the word and I'll grade them, and we can go through anything that tripped you up.",
+  "ttft_ms": 6990,
+  "type": "result",
+  "duration_ms": 319622,
+  "uuid": "3f4357ba-e11e-4908-992e-d2ce2b2e627f",
+  "ttft_stream_ms": 93,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 5270,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

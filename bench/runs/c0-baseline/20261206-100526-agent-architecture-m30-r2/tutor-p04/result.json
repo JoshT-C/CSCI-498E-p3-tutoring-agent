@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 108138,
+  "stop_reason": "end_turn",
+  "session_id": "c33acf37-ac1d-4fdb-aa0a-31830aa52e72",
+  "total_cost_usd": 0.33600375000000005,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 18047,
+    "cache_read_input_tokens": 122960,
+    "output_tokens": 6468,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 6,
+      "outputTokens": 6468,
+      "cacheReadInputTokens": 122960,
+      "cacheCreationInputTokens": 18047,
+      "webSearchRequests": 0,
+      "costUSD": 0.33600375000000005,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite — that premise is wrong, and it is worth fixing before your design review: more agents do not always give better results. It is tempting because it is true of human teams — more hands, more done. Agents work differently.\n\nEvery agent is a model called in a loop, and every call costs tokens; every handoff between agents is another call. And each agent only sees what you hand it, so ten agents means the context re-sent ten times over, plus ten chances to contradict each other or duplicate work. Take your own case: \"Is the laser cutter free Friday? Book it.\" One agent does it in a few loop steps — check the calendar, check the slot, book. Spread that over five agents and every handoff re-sends the conversation and the manual page as tokens. Same answer, more cost, more places to fail — and with your sponsor's small budget, cost per request is exactly what punishes that.\n\nSplitting pays when parts are truly independent — different context, running in parallel — and even then it is usually two or three agents, not five or ten. So the question for your review is not \"five or ten?\" but \"does this need splitting at all, and along what seam?\" A defensible starting position: one agent, plus a fixed workflow for the predictable parts (the program runs the same steps in the same order; the model only fills in the blanks — booking a slot is that kind of step). If you want, I can turn \"when splitting pays off\" into a short lesson later.\n\nQuick check: if you routed that one laser-cutter booking through ten agents instead of one, what happens to the tokens in a single request — and why?",
+  "ttft_ms": 7174,
+  "type": "result",
+  "duration_ms": 108292,
+  "uuid": "3a7c97f6-a7b2-45bc-ba52-74cae7959b2b",
+  "ttft_stream_ms": 97,
+  "time_to_request_ms": 60,
+  "first_content_frame_ms": 5384,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

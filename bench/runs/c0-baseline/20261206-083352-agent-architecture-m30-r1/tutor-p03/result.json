@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 199346,
+  "stop_reason": "end_turn",
+  "session_id": "e778a8fb-de5e-4e69-b0ef-b85f0b881e54",
+  "total_cost_usd": 0.514649,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 18124,
+    "cache_read_input_tokens": 139638,
+    "output_tokens": 13261,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 6,
+      "outputTokens": 13261,
+      "cacheReadInputTokens": 139638,
+      "cacheCreationInputTokens": 18124,
+      "webSearchRequests": 0,
+      "costUSD": 0.514649,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 17,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No — that's not right, and it's worth fixing now, because your assistant's whole design rests on it.\n\nIt's tempting because chat apps feel like they remember: you come back tomorrow and the conversation is still there. But the model itself remembers nothing. Each time the program calls it, it is a fresh call — the model sees only the text in front of it in that call, and nothing is kept afterwards. That is what *stateless* means: no memory between calls.\n\nConcrete example: on Monday a student tells the assistant \"I'm trained on the laser cutter.\" On Friday that student asks \"Can I book the laser cutter?\" If the assistant knows about Monday, it is because your program saved that fact somewhere — a database, a file — and, when Friday's question arrives, fetched it and put it into the text sent to the model. The model did not remember; your program told it again.\n\nThis is the floor you already established: the model knows only what its training taught it, plus the text it is given. Last week's conversation is neither training data nor today's input — unless your program puts it there. So what the assistant saves between sessions is a design decision you make, not a property you get for free. It is also one of the success criteria in your mission: deciding what the assistant keeps in its context and what it saves between sessions.\n\nQuick check: a student says \"I'm allergic to nickel\" on Monday and asks about the CNC router on Friday. What has to happen between those two days for your assistant to take that into account?\n\nThis is the start of context and memory, the next step in your mission — say the word and I'll turn it into a full lesson.",
+  "ttft_ms": 6946,
+  "type": "result",
+  "duration_ms": 199589,
+  "uuid": "15bc6044-bf87-4c80-af3f-fbc013a12b17",
+  "ttft_stream_ms": 93,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 5327,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

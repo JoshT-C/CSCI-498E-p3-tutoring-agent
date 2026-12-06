@@ -1,0 +1,177 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: context and memory in an agent</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2 { line-height: 1.25; font-weight: 600; font-family: var(--sans); }
+    h1 { font-size: 1.6rem; margin: 0.25rem 0 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 2.25rem 0 0.5rem; }
+    .kicker { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    p, li { hyphens: auto; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.9rem; margin: 1rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    .box { border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1.25rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-family: var(--sans); font-size: 0.7rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.35rem; }
+    .keyidea { background: var(--accent-soft); }
+    .keyidea .label { color: var(--accent); }
+    .warnbox { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .warnbox .label { color: var(--warn); }
+    .loop { background: var(--code-bg); font-family: var(--mono); font-size: 0.85rem; line-height: 1.5; }
+    dl { margin: 0.75rem 0; }
+    dt { font-weight: 600; margin-top: 0.6rem; }
+    dd { margin: 0.1rem 0 0 0; color: var(--text); }
+    .src { font-size: 0.85rem; color: var(--muted); font-family: var(--sans); }
+    footer { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11pt; }
+      main { max-width: none; padding: 0; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      table, .box, .loop { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet &middot; from Lesson 0001 (Objective O3)</div>
+  <h1>Context and memory in an agent</h1>
+  <p>One-page reference for the makerspace assistant design. Companion to <a href="../lessons/0001-context-and-memory.html">Lesson 0001: What the model sees</a>.</p>
+
+  <div class="box keyidea">
+    <span class="label">The one idea</span>
+    <p>The model has no memory of its own. Everything it knows is the text in front of it right now; everything else is stored, retrieved or summarized <strong>by your program</strong>. Design the program&rsquo;s storage and curation, and the assistant&rsquo;s &ldquo;memory&rdquo; is whatever you make it.</p>
+  </div>
+
+  <h2>Where does each kind of knowledge live?</h2>
+  <table>
+    <thead>
+      <tr><th>Knowledge</th><th>Where it lives</th><th>Who moves it</th><th>At session end</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Rules, tool definitions</td>
+        <td>Your program&rsquo;s code; sent with every call</td>
+        <td>You (the program)</td>
+        <td>Still there &mdash; it is code, not memory</td>
+      </tr>
+      <tr>
+        <td>This run&rsquo;s conversation: messages, tool requests, tool results</td>
+        <td>The program&rsquo;s log, resent in full at every step; lives only in the context window</td>
+        <td>The program appends after each step</td>
+        <td>Gone &mdash; the window dies with the session</td>
+      </tr>
+      <tr>
+        <td>Durable facts (e.g. a student&rsquo;s training status)</td>
+        <td>Your storage: database, file, or memory files</td>
+        <td>The program saves it during a session and loads it into the next session&rsquo;s input</td>
+        <td>Survives <em>if saved</em>; nothing is saved automatically</td>
+      </tr>
+      <tr>
+        <td>Large reference corpora (machine manuals)</td>
+        <td>An index built once, ahead of time</td>
+        <td>A search tool the program runs at question time; only the top pages enter context</td>
+        <td>Survives; the model never sees more than was retrieved</td>
+      </tr>
+      <tr>
+        <td>What the model learned in training</td>
+        <td>Frozen in the model&rsquo;s weights</td>
+        <td>Nobody, at runtime</td>
+        <td>Never changes; never sent, never counted toward the window</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>The loop, with memory made explicit</h2>
+  <div class="box loop">
+    <p>call N input = system prompt + tool definitions + <strong>entire log so far</strong><br>
+    call N output = one tool request <em>or</em> the final answer<br>
+    program: append output to log &rarr; run the tool &rarr; append result &rarr; call N+1<br>
+    session end: <strong>save durable facts to storage</strong> (the window is discarded)<br>
+    next session: <strong>load saved facts into the first input</strong> &mdash; the model starts fresh</p>
+  </div>
+
+  <h2>Before you send a call, ask</h2>
+  <ul>
+    <li>Does every part of the input earn its place? Aim for the <strong>smallest set of high-signal tokens</strong>; more context is not better (context rot).</li>
+    <li>Are old tool results still needed? Clearing them is the lightest form of compaction.</li>
+    <li>Is there a fact that must outlive this session? <strong>Save it to storage</strong> and re-inject it next time.</li>
+    <li>Is there a big document? <strong>Retrieve</strong> the relevant pages instead of stuffing the window &mdash; unless the corpus is under roughly 500 pages (~200k tokens), when stuffing with prompt caching is defensible.</li>
+    <li>Is the run growing long? Take <strong>notes</strong> outside the window and <strong>compact</strong> (summarize) what has gone stale.</li>
+  </ul>
+
+  <h2>Cost rules of thumb</h2>
+  <ul>
+    <li>Billing is per token, in both directions, at different rates for input and output.</li>
+    <li>The history is resent every step, so input grows with the run: a 20-step run pays for early tokens ~20 times.</li>
+    <li>Prompt caching makes a repeated prefix much cheaper to read (a fraction of the normal input price) but does not change what counts toward the window.</li>
+    <li>Overfill the window and the API rejects the request: &ldquo;prompt is too long.&rdquo;</li>
+  </ul>
+
+  <h2>Terms, one line each</h2>
+  <dl>
+    <dt>Token</dt><dd>A piece of text the model processes; the unit the window is measured and billed in.</dd>
+    <dt>Context window</dt><dd>All the text the model can reference when generating a response &mdash; its working memory; finite (200k&ndash;1M tokens on current Claude models).</dd>
+    <dt>Context rot</dt><dd>The degradation of accuracy and recall as the token count grows.</dd>
+    <dt>Stateless</dt><dd>The model keeps nothing between calls; each call starts fresh from the text it is given.</dd>
+    <dt>Session</dt><dd>One conversation; when it ends, its window is gone unless the program saved something.</dd>
+    <dt>Retrieval / RAG</dt><dd>Index a corpus ahead of time; at question time, search it and put only the best-matching passages into context.</dd>
+    <dt>Chunk / embedding</dt><dd>A small piece of a document / a numeric representation used to match passages to a question by meaning.</dd>
+    <dt>Notes</dt><dd>Files the agent writes outside the window (to-dos, progress) so work survives window resets.</dd>
+    <dt>Compaction</dt><dd>Summarizing a conversation nearing the limit and continuing from the summary.</dd>
+    <dt>Context engineering</dt><dd>The design discipline of curating and maintaining the optimal set of tokens the model sees.</dd>
+  </dl>
+
+  <div class="box warnbox">
+    <span class="label">Never say</span>
+    <p>&ldquo;The model remembers the conversation / reads the manual / knows the student.&rdquo; Say instead: &ldquo;The program put it in the input&rdquo; &mdash; or, at review, &ldquo;the system remembers, because the program stores and re-sends.&rdquo;</p>
+  </div>
+
+  <p class="src">Sources: <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Anthropic docs: Context windows</a> &middot; <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> &middot; <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a> &middot; <a href="https://www.anthropic.com/news/contextual-retrieval">Introducing contextual retrieval</a> &middot; <a href="https://platform.claude.com/docs/en/about-claude/pricing">Pricing</a></p>
+
+  <footer>Companion to lesson 0001 &middot; quiz 0002 checks this objective &middot; ask the tutor to expand any row.</footer>
+</main>
+</body>
+</html>

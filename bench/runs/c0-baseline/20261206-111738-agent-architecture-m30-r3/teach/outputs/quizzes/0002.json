@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory for the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant talks with a student in March, and again in April, as two separate sessions. Which of these is true of the April session?",
+      "options": [
+        {"id": "a", "text": "The model recalls March because its context window is kept open between sessions"},
+        {"id": "b", "text": "The model recalls March because every conversation updates the model's training"},
+        {"id": "c", "text": "April starts with an empty window; the model knows only what the program puts into it"},
+        {"id": "d", "text": "The model recalls March automatically, the way a person remembers a prior meeting"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your assistant's system prompt and tool descriptions take 4,000 tokens. Each manual section you retrieve takes 500 tokens. The model's context window is 100,000 tokens, and you want to keep 16,000 tokens free for the answer and later tool results. How many manual sections can you fit in one request?",
+      "unit": "sections"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In the middle of one session, the model has asked for two tools and received two results. On the third call, what does the model receive as input?",
+      "options": [
+        {"id": "a", "text": "Only the second tool's result, because the model keeps the earlier steps in its own memory"},
+        {"id": "b", "text": "The system prompt, both earlier exchanges, both tool results, and the whole conversation so far"},
+        {"id": "c", "text": "A summary the model wrote of the session so far, in place of the full history"},
+        {"id": "d", "text": "The two tool results and the original question, but not the system prompt or tool descriptions"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Mid-task, the assistant's context is reset: the conversation hit the limit and the program started fresh. Before the reset, the assistant had written its plan to a memory file. In one sentence, what must happen for the assistant to continue from that plan?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Why does the assistant search the manuals for relevant pages instead of including all 300 pages in every request?",
+      "options": [
+        {"id": "a", "text": "The model can only read a few pages per call, so long documents must be split"},
+        {"id": "b", "text": "The manuals are not part of the model's training data, so it cannot quote them"},
+        {"id": "c", "text": "The model forgets the manuals between calls in one session, so they must be resent"},
+        {"id": "d", "text": "Every token is billed on every call, and recall drops as the window fills, so fewer pages win"}
+      ]
+    }
+  ]
+}

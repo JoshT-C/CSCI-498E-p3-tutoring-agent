@@ -1,0 +1,156 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Context and memory: one-page reference</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 18px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.55; }
+    main { max-width: 42rem; margin: 0 auto; padding: 2.5rem 1.25rem 3rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 1.7rem; margin: 0.25rem 0 0.5rem; }
+    h2 { font-size: 1.15rem; margin: 2rem 0 0.5rem; font-family: var(--sans); }
+    .kicker { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1rem; color: var(--muted); margin-top: 0; }
+    ol.rules { padding-left: 1.3rem; }
+    ol.rules li { margin-bottom: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.88rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.55rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    ul { padding-left: 1.2rem; }
+    li { margin-bottom: 0.3rem; }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 6px; padding: 0.75rem 1rem; margin: 0.75rem 0; font-size: 0.92rem; }
+    .misconception strong { color: var(--warn); }
+    code { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; padding: 0.1em 0.3em; }
+    footer.closing { margin-top: 2.5rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.85rem; color: var(--muted); }
+    @media (max-width: 32rem) { html { font-size: 16px; } h1 { font-size: 1.45rem; } }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --code-bg: #f2f2f2; }
+      html { font-size: 10.5pt; }
+      main { max-width: none; padding: 0; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      table, .misconception { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <header>
+    <div class="kicker">Cheat sheet &middot; from lesson 0001</div>
+    <h1>Context and memory: one-page reference</h1>
+    <p class="lead">For the makerspace assistant's design review. Full lesson: <a href="../lessons/0001-context-and-memory.html">Context and memory</a>.</p>
+  </header>
+
+  <h2>The five rules</h2>
+  <ol class="rules">
+    <li><strong>The context window is everything the model sees on one call:</strong> system prompt, tool definitions, every message and tool result, retrieved documents, and the reply being written. All counted in tokens, all paid for.</li>
+    <li><strong>Every step is a fresh call.</strong> The model keeps nothing between calls; the program resends the whole pile, so the pile &mdash; and the cost &mdash; grow as a run lengthens.</li>
+    <li><strong>Nothing crosses between sessions automatically.</strong> Memory between visits is what the program stores (database rows, notes) and sends again.</li>
+    <li><strong>The model never learns from conversations.</strong> A chat changes your storage, not the model's weights.</li>
+    <li><strong>Bigger is not better.</strong> Recall drops as the pile grows (context rot) and you pay per token. The goal is the smallest set of high-signal tokens that gets the job done.</li>
+  </ol>
+
+  <h2>Where memory lives</h2>
+  <table>
+    <thead>
+      <tr><th>Store</th><th>Lifetime</th><th>Holds</th><th>How it reaches the model</th></tr>
+    </thead>
+    <tbody>
+      <tr>
+        <td>Context window</td>
+        <td>one call</td>
+        <td>system prompt, tools, conversation, retrieved pages</td>
+        <td>the program sends it; resent in full at every step</td>
+      </tr>
+      <tr>
+        <td>Notes / files</td>
+        <td>within (or across) a task</td>
+        <td>to-dos, findings, plan state</td>
+        <td>the agent re-reads them through tools</td>
+      </tr>
+      <tr>
+        <td>Database / records</td>
+        <td>between sessions</td>
+        <td>training status, booking history</td>
+        <td>the program reads and injects them, or a tool returns them</td>
+      </tr>
+      <tr>
+        <td>Document store (retrieval)</td>
+        <td>as long as the documents last</td>
+        <td>chunks of the manuals</td>
+        <td>a search tool fetches the matching pages per question</td>
+      </tr>
+    </tbody>
+  </table>
+
+  <h2>Design checklist for the assistant</h2>
+  <ul>
+    <li><strong>In every call:</strong> system prompt, tool definitions, the current question.</li>
+    <li><strong>Fetch during the run:</strong> the student's training record (tool), matching manual pages (search) &mdash; not the whole manual.</li>
+    <li><strong>Save after the run:</strong> a short note about the visit (what was asked, what was offered) so the next session can re-send it.</li>
+    <li><strong>Limits:</strong> a step limit on the loop; on long runs, clear old tool results or compact (summarize and continue).</li>
+  </ul>
+
+  <h2>Cost levers</h2>
+  <ul>
+    <li>Retrieve a few pages instead of stuffing the whole manual into every call.</li>
+    <li>Clear old tool results; compact long conversations into a summary.</li>
+    <li>Keep the system prompt and tool set lean; every token is paid at every step.</li>
+    <li>Prompt caching changes what you <em>pay</em> for repeated prefixes, not whether they count.</li>
+  </ul>
+
+  <h2>Misconceptions to watch for</h2>
+  <div class="misconception"><strong>M7 &mdash; &ldquo;The model remembers or learns on its own.&rdquo;</strong> Each call is fresh; only the program's storage persists, and only text in the call exists for the model.</div>
+  <div class="misconception"><strong>M8 &mdash; &ldquo;Bigger context is better; the window keeps everything.&rdquo;</strong> The window is fixed and per-call; a bigger, noisier pile lowers recall and costs more.</div>
+  <div class="misconception"><strong>M9 &mdash; &ldquo;Training data supplies our documents.&rdquo;</strong> The model never saw your manuals or records; without retrieval it guesses plausibly.</div>
+
+  <h2>Sources</h2>
+  <ul>
+    <li><a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a> (Anthropic Engineering)</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a> (Claude Platform docs)</li>
+    <li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Token counting</a> (Claude Platform docs)</li>
+    <li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents</a> (Lilian Weng)</li>
+  </ul>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask in the chat; quiz 0002 checks what stuck from lesson 0001.</p>
+  </footer>
+</main>
+</body>
+</html>

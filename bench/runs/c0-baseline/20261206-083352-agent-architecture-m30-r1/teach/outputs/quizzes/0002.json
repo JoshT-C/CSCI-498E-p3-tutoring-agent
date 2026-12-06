@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Between two steps of your makerspace assistant's loop, what does the language model itself do?",
+      "options": [
+        {"id": "a", "text": "It holds the whole conversation in its own memory until the next step"},
+        {"id": "b", "text": "It remembers nothing: every call starts fresh from the text it is given"},
+        {"id": "c", "text": "It sends the conversation to the provider to store between the steps"},
+        {"id": "d", "text": "It stays connected to the conversation on the server between the steps"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "In one run of your assistant, the program sends the model the full conversation so far at every step. The first call's input is 1,200 tokens: the system prompt, the tool definitions, and the student's question. Each later step adds exactly 400 tokens, the model's tool request and the tool's result. How many input tokens does the fifth call receive?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The machine manuals total 300 pages. A student asks about one error code. Why does the assistant answer from a retrieval step (search_manuals) instead of including the entire manuals in the system prompt?",
+      "options": [
+        {"id": "a", "text": "The entire manuals would not fit in any model's context window"},
+        {"id": "b", "text": "The model reads the entire manuals itself; retrieval only marks pages"},
+        {"id": "c", "text": "Retrieval puts only the relevant pages into context, keeping calls smaller"},
+        {"id": "d", "text": "Retrieval updates the model's own knowledge with the manuals' contents"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Last month a student completed laser training, and your team saved that fact in the assistant's database. The model itself has no memory between sessions. In one or two sentences: what must the program do when the student returns, so the assistant can use the training status?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is 60 steps into a long booking job and the conversation is nearing the context window limit. The program triggers compaction. What happens next?",
+      "options": [
+        {"id": "a", "text": "The oldest messages are deleted and the context window expands automatically"},
+        {"id": "b", "text": "The conversation is saved to a file and a brand-new session starts instead"},
+        {"id": "c", "text": "The model is swapped for one with a larger context window mid-run"},
+        {"id": "d", "text": "Older messages are summarized, and the run continues from that summary"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes it an agent. The model picks an action, the program runs it, the result comes back, and that repeats until it stops. A longer prompt or a bigger model only changes what one call can do, not the structure of the system."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. When the model decides to use a tool, its output is a request: the tool's name and the arguments (the laser cutter, tomorrow's date). The program around the model is what actually runs check_calendar and sends the result back."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'No change; left to run longer, it will eventually fix the bug.' That is the tempting belief that a looping agent needs no stopping condition: agents are persistent, and more context sometimes does help. But this agent is repeating the same edit against the same failing test, so every extra step adds cost without adding information. The safeguard is a step limit that stops the loop and reports what happened so far."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right: 4 calls, the three tool requests plus the final answer. The reason slips, though: the model never runs a tool itself. It outputs a request, the program runs the tool, and the result comes back. Each call ends with either one request or the final answer, which is why 3 tools plus the answer is 4 calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and your group-chat analogy captures it: the result goes back in as the next input, and the model takes its next turn with it in front of it. One addition that leads straight to our next topic: the model does not remember earlier turns on its own. The program resends the whole thread every time, which is why the context window and its cost matter."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name is part of it, but not the whole story. The model chooses from the full description the program gives it: the tool's name, what it does, and the parameters it takes. A name alone can mislead: 'check_calendar' sounds like it covers anything about a machine, but the description is what tells the model it cannot answer the training part of the question."
+    }
+  ],
+  "summary": "You have the agent loop itself down: what makes a system an agent, what the model outputs when it wants a tool, how the result flows back, and how many calls the run takes. The one pattern to fix is who does the work: the program runs the tools and decides when to stop, and the model only asks and decides what comes next. Your q4 reasoning still says the model runs the tools, and q3 picked 'let it run longer' over a step limit. Next step: a short lesson on the division of labor in the loop and on stopping conditions, then we move on to context and memory."
+}

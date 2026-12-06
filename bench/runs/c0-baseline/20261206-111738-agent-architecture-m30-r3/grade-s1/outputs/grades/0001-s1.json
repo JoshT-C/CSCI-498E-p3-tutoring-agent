@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - an agent is a loop: the model picks an action, the program runs it, the result comes back, and this repeats until it is done. A longer prompt or a bigger model changes what one call can do, not the structure of the system. This loop is the shape of your makerspace assistant: every student request will cycle through it."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite - you picked the option where the model read the calendar 'on its own', but the model cannot open anything: it only writes text. What it outputs at that point is a request - call check_calendar with the laser cutter and tomorrow's date as arguments - and the program around it runs that call and sends the result back. Keep the division of labour straight: the model decides, the program does."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right - after 40 identical steps, more steps add nothing, so the safeguard is a stopping condition like a step limit that ends the loop and reports what happened. This matters for your budget too: a runaway loop is the classic way model costs blow up."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The answer is 4. Every model call ends in either one tool request or the final answer, so the three tool requests take three calls and the final answer takes a fourth; the three tool runs are the program's work between calls, not model calls. You counted 1 because you imagined the model running all three tools inside one call - it never does that. It asks for each tool, and the program calls the model again with each result."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the what but not the why. 'Sends it back to the model' is half of it; the full answer is that the program feeds the result back into the model's next input and calls the model again, so the model can use the result to decide its next step or write its final answer. The loop only turns because the result re-enters the model's input."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "The first half is exactly right: the program sends the model a list of tools - each with a name and what it does - and the model picks the one that fits the request. But the model does not 'remember on its own' which tool it picked in earlier sessions: it only knows what is in the input it is given right now. If the assistant remembers a student's training status between visits, the program saved it and puts it back into the context - that is exactly the memory topic coming up in your mission."
+    }
+  ],
+  "summary": "You have the loop itself down - what makes a system an agent (q1) and when to stop it (q3) - and you know the model picks tools from their descriptions (q6). The one thing to fix is who does what: the model never touches the world, it only outputs text; the program runs every tool and feeds each result back as a new model call, which is what q2 and q4 missed. Redraw the paper trace of 'Is the laser cutter free tomorrow?' and label every step as either a model call or a program action, counting the calls as you go. Your claim that the model remembers earlier sessions on its own is worth parking too - the upcoming context-and-memory lesson is built exactly for that."
+}

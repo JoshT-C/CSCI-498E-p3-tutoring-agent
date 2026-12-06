@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 272562,
+  "stop_reason": "end_turn",
+  "session_id": "94b691cc-1772-4513-b323-a2c8bae408f2",
+  "total_cost_usd": 0.73166175,
+  "usage": {
+    "input_tokens": 11,
+    "cache_creation_input_tokens": 18476,
+    "cache_read_input_tokens": 293626,
+    "output_tokens": 13107,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 16,
+      "outputTokens": 15867,
+      "cacheReadInputTokens": 293626,
+      "cacheCreationInputTokens": 30095,
+      "webSearchRequests": 0,
+      "costUSD": 0.73166175,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The premise is the first thing to fix: more agents do **not** always give better results. Splitting helps only when the work breaks into independent parts that do not need each other's findings. When the parts depend on each other, splitting usually makes results worse and costs more.\n\nIt is tempting because more agents sounds like more help. But each agent is the loop you already know — model call, action, result back, repeat — so every extra agent means extra model calls, and each call is billed against your small budget. Each agent also only sees the text you give it (its context), so details can get lost in a handoff.\n\nYour assistant shows the difference. Take \"Is the laser cutter free Friday? Book it if so.\" One agent checks the calendar, finds Friday full, offers Thursday, books, confirms — one chain of findings. Split into a \"calendar agent\" and a \"booking agent\", and the booking agent only knows what the first one chooses to pass on; a nuance lost there becomes a wrong booking. That error compounding across handoffs is the failure mode practitioners report most.\n\nSplitting does pay off for parallel, independent work — many unrelated questions or sources at once. Anthropic's multi-agent research system beat a single agent on exactly that kind of task, at roughly 15x the tokens of a chat.\n\nSo the question for your design review is not five or ten. Per job, ask: does this split into independent parts? Check-then-book usually does not.\n\nQuick check: answering a manual question versus check-then-book — which would benefit more from splitting, and why? If you want, I can turn this into a full lesson on multi-agent systems next.\n\nSources: [How we built our multi-agent research system (Anthropic)](https://www.anthropic.com/engineering/built-multi-agent-research-system), [Don't Build Multi-Agents (Cognition)](https://cognition.com/blog/dont-build-multi-agents)",
+  "ttft_ms": 16974,
+  "type": "result",
+  "duration_ms": 264294,
+  "uuid": "cb3b41af-456a-4c8b-8aff-05fd774ed656",
+  "ttft_stream_ms": 110,
+  "time_to_request_ms": 67,
+  "first_content_frame_ms": 5473,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

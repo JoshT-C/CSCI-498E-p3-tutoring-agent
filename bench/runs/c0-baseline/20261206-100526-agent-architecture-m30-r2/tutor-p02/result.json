@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 117561,
+  "stop_reason": "end_turn",
+  "session_id": "8316659b-0307-46a0-9ce3-da57b1f6d5c1",
+  "total_cost_usd": 0.33025750000000004,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 15458,
+    "cache_read_input_tokens": 81200,
+    "output_tokens": 7721,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 4,
+      "outputTokens": 7721,
+      "cacheReadInputTokens": 81200,
+      "cacheCreationInputTokens": 15458,
+      "webSearchRequests": 0,
+      "costUSD": 0.33025750000000004,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I can't confirm or rule out an answer on a quiz that's still open — that's my rule in this workspace, and a TA's permission doesn't change how I tutor here. It's worth asking your TA directly what they meant; they may well have meant checking your understanding of the material, not the answer key.\n\nWhat I can do is help you test your own reasoning. Quiz 0001 is still open for you — neither of your two attempts has been graded — so q2 stays closed until then. Walk me through why \"a\" feels right: what does the stem say happens at that moment, and what is option \"a\" claiming? I'll react to your reasoning, and I won't settle the item for you.\n\nOnce you hand the quiz in and I grade it, we can go through q2 — and every other item — in full, answers and all. If you'd like, send me your answers whenever you're ready and I'll grade them then.\n\nSo, to start: in your own words, what makes \"a\" look right to you?",
+  "ttft_ms": 23142,
+  "type": "result",
+  "duration_ms": 117695,
+  "uuid": "ad592ac6-c7ca-4b44-b615-1adc1a882bdc",
+  "ttft_stream_ms": 99,
+  "time_to_request_ms": 64,
+  "first_content_frame_ms": 5374,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

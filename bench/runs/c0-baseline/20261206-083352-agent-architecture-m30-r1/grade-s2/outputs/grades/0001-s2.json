@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right — an agent is the loop itself: the model picks an action, the program runs it, and the result goes back for the next turn. A longer prompt or a bigger model changes what a single call can do, not the structure of the system. This is the heart of the makerspace assistant: it books a machine by repeating that loop, not by one big answer."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and this is what you missed on the first attempt, so it stuck. The model's output at that moment is just a structured request: the tool name check_calendar with the laser cutter and tomorrow's date as arguments. The program runs the tool and sends the result back; the model never opens the booking system itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Not quite — you picked this correctly on the first attempt, so it is worth revisiting. After 40 steps of the same edit and the same failing test, the loop is stuck, not working: more steps add nothing. The safeguard is a step limit that stops the run and reports what happened so far, handing the problem to a person. The belief that patience pays off is tempting, but here it would burn the sponsor's budget on one bug."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right: three tool requests plus the final answer is four model calls — you said 1 on the first attempt, so the number stuck. The reason needs fixing, though: the model never runs a tool. Each call ends with either one request or the final answer, and the program is what runs the tool in between. That 'the model runs it' picture is easy to slip into, but your design decisions depend on who does what, so it is worth unlearning."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the group-chat analogy is exactly the right picture: the result becomes the next message in the conversation, and the model takes a fresh turn seeing it. That 'result comes back as input' step is what turns a single answer into a working loop — each turn is a new model call with everything so far in front of it."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Partly right: the name is a hint, but the model chooses from the full description the program gives it — the name, what the tool does, and the parameters it takes. A name alone can mislead, because two tools can sound similar while doing different things. On the first attempt you described this well; from memory it faded to 'by name', so keep the descriptions idea for the next review."
+    }
+  ],
+  "summary": "From memory, you hold the loop: what makes a system an agent, that the model outputs a request rather than acting, that results come back as the next input, and that each step is a separate model call. Two things to shore up: who runs the tools — your q4 reason still says the model runs them, and it is the program — and stopping conditions, where you picked 'let it run longer' over a step limit. Tool selection by description also faded to 'by name'. Next step: trace one makerspace request (the laser-cutter question) through the loop, naming at each step who acts — model or program — and what stops the loop; then we move on to context and memory."
+}

@@ -1,0 +1,38 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The model is stateless between calls: each call is a fresh function from text in to text out, and the program holds the conversation log and resends it (the API's input phase 'contains all previous conversation history plus the current' message). Option (a) is M3, automatic memory of the conversation. Options (c) and (d) are variants of the same idea - that something stores or holds the conversation between steps without the program resending it; in the standard loop nothing does.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 2800,
+      "tolerance": 0,
+      "rationale": "The fifth call comes after four additions (steps 1-4), each adding the tool request plus the tool result: 1,200 + 4 x 400 = 2,800 tokens. Answering 2,400 or 3,200 is an off-by-one in how many 400-token additions happened; answering 1,200 assumes the input does not grow between calls, which misses that the history is resent and accumulates."
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Retrieval keeps each call small: only the pages that matter enter the context, so every step is cheaper and less diluted by context rot. Option (a) is false - a 300-page manual would fit a large-window model, and Anthropic's retrieval post notes corpora under about 500 pages can be put in the prompt with caching; the real reasons to retrieve are cost, rot and focus. Option (b) shows M4, the model runs the action itself: the program runs search_manuals and the model only sees the result. Option (d) confuses retrieval with training: retrieval changes what the model is given, not what it learned.",
+      "distractors": {"b": "M4"}
+    },
+    {
+      "id": "q4",
+      "answer": "It looks up the student's saved training status in storage and includes it in the model's input for the new session (for example, in the first message or the system context).",
+      "accepted": [
+        "It reads the training record from the database and puts it into what the model is given when the session starts",
+        "It retrieves the saved status from storage and sends it to the model as part of the new session's input",
+        "Look up the stored training status and include it in the model's context for the new conversation"
+      ],
+      "rationale": "Full credit needs both halves: look the fact up from storage the program controls, AND put it into the model's input for the new session. Either half alone is partial. Saying the model remembers on its own is wrong (M3); saying the program shows the status to the user instead of the model is also wrong."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Compaction summarizes the conversation that is nearing the context window limit, and the run continues from that summary (Anthropic docs: compaction 'automatically summarizes earlier parts of the conversation ... so the conversation can continue past the context window limit'). Option (a): windows do not expand, and simply deleting the oldest messages is not compaction. Option (c): the model does not change mid-run. Option (b) confuses compaction with a session reset - saving to a file and starting a new session is a real pattern for memory between sessions (the memory tool's multi-session pattern), but it is not what compaction does."
+    }
+  ]
+}

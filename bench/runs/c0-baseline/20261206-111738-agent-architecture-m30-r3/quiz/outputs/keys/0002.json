@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who owns the control flow: a workflow orchestrates its LLMs and tools through a predefined code path, so the code fixes the order of steps; an agent's model dynamically directs its own process, deciding the next step each turn. The reversal (a) swaps the two; (b) is wrong because a workflow can contain language-model calls - the code, not the absence of a model, is what makes it a workflow; (d) is wrong because scheduling or autonomy is not what separates the two.",
+      "distractors": {"a": "M7", "b": "M8", "d": "M9"}
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Design A's order of steps is fixed by its code, so the code owns the control flow: a workflow. Design B's model decides which tool to call next or when to finish, so the model owns the control flow: an agent. Using tools (b) or finishing the booking (c) does not decide the question, and an agent needs no memory of earlier requests (d, M3).",
+      "distractors": {"b": "M10", "c": "M11", "d": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "By who decides what happens next: the program's code, or the model",
+      "accepted": [
+        "By who decides the next step: the code or the model",
+        "By whether the code or the model decides the next step",
+        "Look at who owns the control flow: the fixed code or the model",
+        "Check who decides each next step - the predefined code or the model",
+        "By who decides the next step, the program or the model"
+      ],
+      "rationale": "The one question that separates the two is who owns the control flow: in a workflow the steps are a predefined code path, so the code decides what happens next; in an agent the model dynamically decides its own next step. An answer that names tools, cost, scheduling or memory instead misses the distinction and shows the misconceptions this quiz targets (M7-M11)."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "A fixed workflow fits a task whose steps are always the same and in the same order, so the path can be written down in advance. The other three describe open-ended tasks where the number of steps, the approaches or the path cannot be predicted in advance, and those need the model to decide - an agent. Picking any of them shows M13: believing a fixed workflow can serve tasks whose steps cannot be predicted.",
+      "distractors": {"a": "M13", "c": "M13", "d": "M13"}
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Because the code path is fixed, every request makes the same number of model calls, so the cost per request is known in advance - the strongest reason a workflow fits a small budget, where an agent trades cost and predictability for flexibility. A workflow does not require a smaller model (a) or the absence of tools (b), and its model can still produce wrong text (c).",
+      "distractors": {"a": "M12", "b": "M12", "c": "M14"}
+    },
+    {
+      "id": "q6",
+      "answer": 120,
+      "tolerance": 0,
+      "rationale": "A fixed workflow runs the same four steps for every request, so each request costs exactly four model calls: 30 x 4 = 120. This predictability is what makes a workflow easy to budget. Answering 4 shows the request count was dropped; answering 30 shows one call per request was assumed."
+    }
+  ]
+}

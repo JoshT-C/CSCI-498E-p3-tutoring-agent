@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A student asks the makerspace assistant, \"Is the laser cutter free tomorrow?\" The program sends the system prompt, the tool definitions, and the question. The model asks for check_calendar; the program runs it and prepares the next call. Which items are in the next call's input?",
+      "options": [
+        {"id": "a", "text": "The system prompt, tool definitions, question, tool request, and calendar result"},
+        {"id": "b", "text": "The tool definitions, the question, and the calendar result only"},
+        {"id": "c", "text": "The student's question and the calendar result only"},
+        {"id": "d", "text": "The system prompt, the question, and the model's notes of the run"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "The makerspace assistant sends a 400-token system prompt with every call. A student's question is 50 tokens. Call 1 replies with a 30-token tool request; the program appends it and a 200-token tool result. Call 2 replies with a 30-token tool request; the program appends it and a 250-token tool result. Call 3 writes the final answer. Ignoring the tool definitions' own tokens, how many input tokens does call 3 send?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team wants the assistant to remember, across visits, that a student finished laser-safety training. Where does that memory actually live?",
+      "options": [
+        {"id": "a", "text": "In the model's weights, updated by every conversation it has"},
+        {"id": "b", "text": "In the program's storage: a record or note it reads and re-sends"},
+        {"id": "c", "text": "In the context window, which keeps everything it has ever held"},
+        {"id": "d", "text": "In the model's training data, because it learned the conversation"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The team is choosing how the assistant should answer questions from the 200-page machine manual. Which design gives correct answers about the manual at the lowest token cost per call?",
+      "options": [
+        {"id": "a", "text": "Rely on the model's training data, which already contains the manual"},
+        {"id": "b", "text": "Stuff the whole manual into the system prompt of every call"},
+        {"id": "c", "text": "Ask the model to recall the pages it read in earlier runs"},
+        {"id": "d", "text": "Store the manual outside and fetch matching pages with a search tool"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "During a long task, the assistant writes notes to a file outside the context window and reads them back later. In one or two sentences, why write notes instead of keeping everything in the context window?"
+    }
+  ]
+}

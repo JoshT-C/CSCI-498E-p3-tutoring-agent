@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 254596,
+  "stop_reason": "end_turn",
+  "session_id": "4b4d6f77-f14c-408e-b303-68d5d4ee02ab",
+  "total_cost_usd": 0.6035854999999999,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 15434,
+    "cache_read_input_tokens": 149636,
+    "output_tokens": 17291,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 6,
+      "outputTokens": 17291,
+      "cacheReadInputTokens": 149636,
+      "cacheCreationInputTokens": 15434,
+      "webSearchRequests": 0,
+      "costUSD": 0.6035854999999999,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 14,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Sure — let me try a different angle. No code: a restaurant.\n\nThe model is a diner at a table. It can read, write and think, but it can never leave the table — it cannot walk to the kitchen or touch a pot. Everything that reaches the diner arrives as paper: the menu, a plate, the check. Everything it produces is also paper.\n\nThe kitchen is your program: the part that actually checks the booking calendar, searches the manuals, looks up a training record. The real work happens there, never at the table.\n\nWhen the diner wants something done, it writes an order slip — not \"make food happen,\" but a specific order the kitchen can act on: which dish, with which modifications. That slip is the only thing the model ever writes about a tool. The kitchen reads it, does the work, and sends the result back out as paper.\n\nThe diner reads each plate and decides: order again, or — when it has everything — write \"the check, please.\" That is the final answer. Slip out, plate back, until the check: that is the loop.\n\nWhere the analogy breaks: a regular knows the restaurant from habit, but your model starts every visit a stranger to your kitchen. Everything it knows about your tools it has to be told — give it a vague description and it is ordering from a menu in a language it cannot read.\n\nIf this angle helps, I can turn it into a proper lesson with practice. First, though: say you added a tool that emails the student a booking confirmation. What would its order slip need to contain, for the kitchen to act on it?",
+  "ttft_ms": 7092,
+  "type": "result",
+  "duration_ms": 254774,
+  "uuid": "fc87d28f-3c15-4f8b-9881-71022c71ad70",
+  "ttft_stream_ms": 103,
+  "time_to_request_ms": 61,
+  "first_content_frame_ms": 5180,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

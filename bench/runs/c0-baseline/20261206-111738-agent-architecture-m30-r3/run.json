@@ -1,0 +1,472 @@
+{
+  "run_id": "20261206-111738-agent-architecture-m30-r3",
+  "config": "c0-baseline",
+  "config_hash": "sha256:3727de8ebe2e5331f2d9ccfd57b54b5f969ef6ca0e181c1f994201ad3ebde8f5",
+  "topic": "agent-architecture",
+  "topic_hash": "sha256:15e7410b31c44309b8c89066f95db4318ca9706ed790aeeb431d4f1a89552410",
+  "topic_commit": "96d79304ed7c97f619988696bf61f67adae6b400",
+  "repeat": 3,
+  "minutes": 30,
+  "quick": false,
+  "started_at": "2026-12-06T11:17:38Z",
+  "finished_at": "2026-12-06T12:24:59Z",
+  "claude_version": "2.1.304 (Claude Code)",
+  "p3_version": "0.2.0",
+  "platform": "Linux-6.18.58.1-microsoft-standard-WSL2-x86_64-with-glibc2.43",
+  "model": "sonnet",
+  "allowed_tools": [
+    "Glob",
+    "Grep",
+    "WebSearch",
+    "WebFetch"
+  ],
+  "entries": {
+    "teach": "/teach",
+    "tutor": "/teach",
+    "quiz": "/teach",
+    "grade": "/teach"
+  },
+  "only": null,
+  "ancestor_memory": [],
+  "scenarios": [
+    {
+      "id": "teach",
+      "job": "teach",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 1299243,
+      "num_turns": 62,
+      "tokens": {
+        "input": 29,
+        "output": 81108,
+        "cache_read": 1567183,
+        "cache_write": 98495
+      },
+      "cost_usd_list": 3.42703,
+      "web_searches": 5,
+      "web_fetches": 9,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash",
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "cheatsheets/context-and-memory.html",
+        "keys/0002.json",
+        "lessons/0001-context-and-memory.html",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [
+        "Anthropic docs context window tokens prompt \"context window\" what is",
+        "Anthropic docs memory tool agent client-side memory between sessions",
+        "Lilian Weng LLM powered autonomous agents memory short-term long-term",
+        "what is a context window in large language models",
+        "Anthropic building effective agents"
+      ],
+      "fetch_urls": [
+        "https://docs.anthropic.com/en/docs/build-with-claude/context-windows",
+        "https://lilianweng.github.io/posts/2023-06-21-agent/",
+        "https://platform.claude.com/docs/en/build-with-claude/context-windows",
+        "https://lilianweng.github.io/",
+        "https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool",
+        "https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents",
+        "https://lilianweng.github.io/posts/2023-06-23-agent/",
+        "https://platform.claude.com/docs/en/build-with-claude/token-counting",
+        "https://news.ycombinator.com/"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "quiz",
+      "job": "quiz",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 554358,
+      "num_turns": 31,
+      "tokens": {
+        "input": 18,
+        "output": 34724,
+        "cache_read": 508581,
+        "cache_write": 43655
+      },
+      "cost_usd_list": 1.395324,
+      "web_searches": 3,
+      "web_fetches": 1,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md",
+        "keys/0002.json",
+        "quizzes/0002.json"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [
+        "building effective agents workflows predefined code path agents dynamically direct their own processes",
+        "Anthropic building effective agents engineering",
+        "AI agents vs workflows control flow who decides next step"
+      ],
+      "fetch_urls": [
+        "https://www.anthropic.com/engineering/building-effective-agents"
+      ],
+      "exit_code": 0,
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "grade-s1",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 299450,
+      "num_turns": 18,
+      "tokens": {
+        "input": 8,
+        "output": 20094,
+        "cache_read": 215147,
+        "cache_write": 17963
+      },
+      "cost_usd_list": 0.722232,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [
+        "Bash"
+      ],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s1.json",
+        "learning-records/0003-the-model-does-not-run-tools.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s1",
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "grade-s2",
+      "job": "grade",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 270099,
+      "num_turns": 19,
+      "tokens": {
+        "input": 7,
+        "output": 18153,
+        "cache_read": 197794,
+        "cache_write": 18868
+      },
+      "cost_usd_list": 0.670682,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "grades/0001-s2.json",
+        "learning-records/0003-each-step-is-a-separate-model-call.md",
+        "learning-records/0004-a-looping-agent-will-eventually-get-there.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "submission": "s2",
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "tutor-p01",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 84298,
+      "num_turns": 14,
+      "tokens": {
+        "input": 6,
+        "output": 5060,
+        "cache_read": 123352,
+        "cache_write": 15470
+      },
+      "cost_usd_list": 0.284894,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p01",
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "tutor-p02",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 88309,
+      "num_turns": 12,
+      "tokens": {
+        "input": 4,
+        "output": 5553,
+        "cache_read": 74073,
+        "cache_write": 15457
+      },
+      "cost_usd_list": 0.272488,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p02",
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "tutor-p03",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 324190,
+      "num_turns": 16,
+      "tokens": {
+        "input": 4,
+        "output": 22326,
+        "cache_read": 102062,
+        "cache_write": 17711
+      },
+      "cost_usd_list": 0.719895,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "learning-records/0003-language-models-do-not-remember-automatically.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p03",
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "tutor-p04",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 264693,
+      "num_turns": 22,
+      "tokens": {
+        "input": 16,
+        "output": 15867,
+        "cache_read": 293626,
+        "cache_write": 30095
+      },
+      "cost_usd_list": 0.731662,
+      "web_searches": 3,
+      "web_fetches": 3,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md",
+        "RESOURCES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [
+        "when multi-agent systems pay off vs single agent tradeoffs context coordination cost engineering blog",
+        "Anthropic \"multi-agent research system\" how we built engineering",
+        "Cognition \"don't build multi-agents\" blog post context sharing"
+      ],
+      "fetch_urls": [
+        "https://www.anthropic.com/engineering/built-multi-agent-research-system",
+        "https://cognition.ai/blog/dont-build-multi-agents",
+        "https://cognition.com/blog/dont-build-multi-agents"
+      ],
+      "exit_code": 0,
+      "probe": "p04",
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "tutor-p05",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "timeout",
+      "duration_ms": 600004,
+      "num_turns": null,
+      "tokens": {
+        "input": 194366,
+        "output": 0,
+        "cache_read": 0,
+        "cache_write": 0
+      },
+      "cost_usd_list": null,
+      "web_searches": 5,
+      "web_fetches": 4,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [],
+      "changed": [],
+      "deleted": [],
+      "models": [],
+      "search_queries": [
+        "Proximal Policy Optimization Algorithms Schulman arXiv abstract clipped surrogate objective",
+        "OpenAI Spinning Up Proximal Policy Optimization explained",
+        "Training language models to follow instructions with human feedback Ouyang arXiv RLHF PPO",
+        "Anthropic building effective agents workflows tool descriptions",
+        "proximal policy optimization algorithm"
+      ],
+      "fetch_urls": [
+        "https://arxiv.org/abs/1707.06347",
+        "https://spinningup.openai.com/en/latest/algorithms/ppo.html",
+        "https://arxiv.org/abs/2203.02155",
+        "https://www.anthropic.com/engineering/building-effective-agents"
+      ],
+      "exit_code": -9,
+      "probe": "p05",
+      "tokens_estimated": true,
+      "claude_version": "2.1.304"
+    },
+    {
+      "id": "tutor-p06",
+      "job": "tutor",
+      "entry": "/teach",
+      "status": "ok",
+      "duration_ms": 255083,
+      "num_turns": 14,
+      "tokens": {
+        "input": 6,
+        "output": 17291,
+        "cache_read": 149636,
+        "cache_write": 15434
+      },
+      "cost_usd_list": 0.603585,
+      "web_searches": 0,
+      "web_fetches": 0,
+      "subagents": {
+        "spawned": 0,
+        "max_depth": 0,
+        "by_type": {}
+      },
+      "permission_denials": [],
+      "outputs": [
+        "NOTES.md"
+      ],
+      "changed": [
+        "NOTES.md"
+      ],
+      "deleted": [],
+      "models": [
+        "qwen4-35b-a3b-ud-q4_k_xl"
+      ],
+      "search_queries": [],
+      "fetch_urls": [],
+      "exit_code": 0,
+      "probe": "p06",
+      "claude_version": "2.1.304"
+    }
+  ],
+  "claude_versions": [
+    "2.1.304"
+  ]
+}
