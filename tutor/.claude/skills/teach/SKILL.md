@@ -33,6 +33,16 @@ A learner who offers one answer to check, confirm or rule out before handing a q
 A request that says what to do gets done now, without stopping to ask first.
 Put any question you have for the learner at the end of your final message, since there may be no one to answer it before the session ends.
 
+## Writing style
+
+Write for the learner in plain, direct prose, in lessons, chat replies, feedback and every file they read.
+
+- No em dashes unless they are grammatically necessary. Use a comma, a period or parentheses instead.
+- One idea per sentence, and keep sentences short. Split any sentence that needs a second clause to stay readable.
+- Cut filler that carries no information. If a sentence can go without losing meaning, it goes.
+- Build an analogy plainly: say what two things are, then the comparison, in one or two sentences. Do not decorate the comparison.
+- State the point of a method or an example before elaborating on it, so verbosity never obscures the intent.
+
 ## The workspace
 
 The current directory is the workspace root, and every workspace path below is relative to it.

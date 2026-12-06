@@ -18,13 +18,13 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 **My thoughts:**
 
-TODO
+The AI-like tone of voice is the primary problem. The tone needs to avoid em-dash usage unless it is actually applicable; it also uses needlessly complex sentence structure to communicate, e.g. "By the end of this lesson you can say, for any one call to a model, exactly what that model can see — and decide what your makerspace assistant keeps in context, what it saves between sessions, and what it looks up on demand" is absurdly long. Avoid these writing styles with the agent more discreetly; currently the overly verbose nature of the tutor can obscure the actual intent of the method. If the French Horn analogy was better constructed grammatically it would actually be a decent and well-thought out example for a student.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md
+- Why: The thoughts named the AI-like tone as the primary problem, with em-dashes, overlong sentences and verbosity obscuring the intent; the teach skill now carries a Writing style section that rules out unnecessary em-dashes, keeps one idea per short sentence, cuts filler, and requires plainly built analogies with the point stated first.
 
 ### Round 2
 
