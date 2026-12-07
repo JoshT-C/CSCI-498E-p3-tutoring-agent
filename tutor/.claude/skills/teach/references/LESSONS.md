@@ -26,11 +26,12 @@ When no length is asked for, use the one `PREFERENCES.md` implies, or 15 minutes
   | Part | Words |
   |---|---|
   | Opening: the win, why it matters for the mission, a warm-up recall question | 300 |
-  | Four to six sections, each one idea: explanation, example, practice check | 600 to 800 each |
+  | Six to ten sections, each one idea: explanation, example, practice check | 300 to 500 each |
   | A worked example, then a practice task the learner does with the steps faded | 600 |
   | Summary, a prompt to explain it in their own words, where to go next | 300 |
 
 - Write each section to its budget; you cannot count words exactly, so the plan is how you hit the length.
+- Keep every section to two to four minutes of reading, roughly 300 to 500 words: one idea, one example, one check. A section that grows past that must split. The reader should be able to stop at any section boundary and have completed one idea.
 - If the objective is too big for the time, teach its core well and say what the next lesson will cover.
   If it is too small, add worked examples and practice, never padding.
 - A long lesson keeps the short-section discipline: working memory is small at every length.
@@ -75,6 +76,12 @@ Keep the template's look and change the content, not the system.
 - Use a table for a comparison, and a code block for code.
 - Never load an image from the web; draw it, or describe it and link to the page that shows it.
 
+## Interactive elements
+
+The lesson is an artifact the learner can touch, not only scroll. Every lesson contains at least one genuinely interactive element beyond the reveal-on-click answers and practice checks: a diagram whose parts respond to a click and show what each part does, a walkthrough that steps through a process one animated step at a time, or a small exercise the learner manipulates and gets feedback from. Where a section teaches a process or a structure, give that section its own interactive element rather than saving the only one for the end.
+
+Build these with inline scripts and inline SVG only, so the file stays self-contained as `FORMATS.md` requires. Everything inside `<script>` is excluded from the length estimate, so interactivity costs no word budget. Keep each element simple enough to verify before you finish: click every part, step the walkthrough to the end, and confirm the feedback is right.
+
 ## Sources and citations
 
 - Find sources with web search and read them before you rely on them.
@@ -104,6 +111,7 @@ Check the lesson once against this list, and fix anything that fails:
 
 - `<meta name="p3-minutes">` holds the requested minutes and `<meta name="p3-objective">` the objective id.
 - No stylesheet, script, font or image comes from the web.
+- Every interactive element works: each clickable part responds and each walkthrough steps to the end with correct feedback.
 - The length is near the budget, judging by your section plan.
 - Every external link came from this session's search results or fetched pages.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.

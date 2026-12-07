@@ -14,7 +14,7 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** Completed
 
 **My thoughts:**
 
@@ -28,17 +28,17 @@ The AI-like tone of voice is the primary problem. The tone needs to avoid em-das
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261206-082709-agent-architecture-m30-r1, a teach-only quick run
 
 **My thoughts:**
 
-TODO
+Currently on this second round the review agent looks cleaner, but still struggles to split items into digestible parts, having a full lesson in a Single HTML file achieves little more than a standard text-book, instead it would be much more impactful to have this system remain interactive in its conversations with a student, or ensure that if a single artifact is build that the artifact remains engaging and interactive in its design (Eg: Visual charts a student can click on or a live animated walkthrough of a topic etc..)
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/references/LESSONS.md
+- Why: The thoughts found the lesson cleaner but still textbook-like, with sections too long to be digestible and nothing in the single HTML artifact to click or step through; the lesson guide now caps sections at two to four minutes and requires every lesson to carry at least one genuinely interactive element, built inline so the file stays self-contained.
 
 ## Major review
 
