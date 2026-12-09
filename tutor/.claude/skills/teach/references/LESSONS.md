@@ -73,6 +73,7 @@ Keep the template's look and change the content, not the system.
   Most lessons need two to four.
 - Draw them as inline SVG: a `viewBox`, the labels as text inside the figure, colors from the template's CSS variables or `currentColor` so they work in dark mode, a `<title>`, and a `<figcaption>` that says what to notice.
 - Keep labels legible on a phone, where a figure shrinks to the screen's width: a `viewBox` about 640 units wide with labels of 18 units or more, or a vertical layout when there are many parts.
+- Size every box to its longest line, not just its main label; the muted sublabel is often the wider one. Estimate a line at about half its font size per character and add padding on both sides, so a 150-unit box holds only about 20 characters at size 14. Text that touches or crosses a border reads as a rendering bug.
 - Use a table for a comparison, and a code block for code.
 - Never load an image from the web; draw it, or describe it and link to the page that shows it.
 
@@ -112,6 +113,7 @@ Check the lesson once against this list, and fix anything that fails:
 - `<meta name="p3-minutes">` holds the requested minutes and `<meta name="p3-objective">` the objective id.
 - No stylesheet, script, font or image comes from the web.
 - Every interactive element works: each clickable part responds and each walkthrough steps to the end with correct feedback.
+- Every figure box holds its text: each box's longest line, label or sublabel, fits inside the border with padding.
 - The length is near the budget, judging by your section plan.
 - Every external link came from this session's search results or fetched pages.
 - The practice questions are not the quiz items, and the lesson gives away no quiz answer.

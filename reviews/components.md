@@ -23,7 +23,7 @@ An example of a finished entry:
 
 - Kind: skill
 - Step added: c1-skills
-- With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with) for the writing-style rewrite; Round 2 (without) and Round 3 (with) for the interactive-design rewrite; Round 3 (without) and Round 4 (with) for the descriptive-headings-and-exceptions rewrite
+- With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with) for the writing-style rewrite; Round 2 (without) and Round 3 (with) for the interactive-design rewrite; Round 3 (without) and Round 4 (with) for the descriptive-headings-and-exceptions rewrite; Round 4 (without) and Round 5 (with) for the figure text-fit fix
 - Purpose: TODO
 - Review: TODO
 - Kept in final: TODO

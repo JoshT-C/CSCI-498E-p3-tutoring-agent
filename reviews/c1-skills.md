@@ -58,6 +58,20 @@ Another instance of this is shown here "Between sessions: nothing is kept unless
 - Files: tutor/.claude/skills/teach/SKILL.md
 - Why: The thoughts found the visual style cleaner but the AI-like tone still obvious in bombastic advertising-style section headings that flatten nuance and hide exceptions and edge cases; the writing-style rules now require descriptive headings, explicit exception callouts with concrete examples, and precise mechanism language instead of absolutes about what other parties do.
 
+### Round 4
+
+**Run:** bench/runs/_live/20261209-032609-agent-architecture-m30-r1, a teach-only quick run
+
+**My thoughts:**
+
+This round is notably better, it reads closer to an actually professionally written learners textbook rather than a product pitch. The only remaining issues lie in some UI cleanup, (some boxes overlap with text in some rare instances)
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/references/LESSONS.md
+- Why: The thoughts, with a screenshot, found figure boxes overlapping their text, and in the run's Figure 2 the 150-unit middle boxes are no wider than their longest lines, so the figure guide now sizes every box to its longest line with padding and the finish checklist verifies no text crosses a border.
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO
