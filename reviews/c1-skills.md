@@ -74,108 +74,110 @@ This round is notably better, it reads closer to an actually professionally writ
 
 ## Major review
 
-**Run:** bench/runs/c1-skills/TODO
+**Run:** 20261209-072921-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO
+bench/runs/c1-skills/20261209-072921-agent-architecture-m30-r1
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4
 
-TODO
+The models representation of token calls and system prompts hold unrealistic estimations for the tokens a tool call would actually take, while their description of how these tool calls occur are broadly accurate there are many "smaller details" that get lost or abstracted. It feels like the model is applying the 80/20 rule to its lessons, which in a quick-fire lesson designed to give a student a baseline-understanding is quite effective, in terms of building the deep 
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 2
 
-TODO
+In order to education to be effective it must have an objective concern for what "truth" is, a fundamental limitaiton of large language models is the fact that in their current form are largely stochastic. While ngram embedding "facts" tables exist this tutoring stack realistically needs a form of deterministic engine to ensure that studentds receive accurate information. This is especially important when considering that a tutoring agent will be instructing people unfamiliar with the subject, and a mistake at this early stage could embed deeply incorrect fundamental understandings of a topic.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+Overall the model is strongly aligned with the goal of teaching the end user, it properly constructs a lesson and quiz in a way that is currently interactive and digestible with the writing style tweaks made. I would push however to have ensure alignment with instructor driven learning outcomes with deterministic worked-throug answer sheets to ensure that the mdoel has a stronger basis in aligning with what the educator / student driving this model would be attempting to achieve.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+Overall this model has impresssed be, especially considering I am running this system fully locally on my own hardware and being able to integrate this local stack into enterprise solutions like Claude Code, some of the accuracy measures the model is currently missing on may become less prevalent with stronger models, though I still stand by that determinstic checks externally evaluated would improve the overall quality of this tutoring system the most.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 2
 
-TODO
+This quiz is difficult for me to rate the difficulty on as I am already very familiar with the subject being measured, I would rank this as a relatively easier quiz that I might target, but if I were in the shoes of a new student trying to understand a new topic, I believe the quiz could gain a rating closer to 8/10 in terms of applying an appropriate difficulty.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 3
 
-TODO
+Some questions fail to create questions that actually test recall rather than taking a "spot the difference" approach to MCQ questions. For many of the MCQ questions provided the model tends to group 3 answers into one easily discernable category while having the correct answer stand out in a way that a person without knowledge of the subject could identify. There also is some lack of appropriate nuance / restriction on ensuring that there is "one correct answer" rather than "this answer is technically right but this one is better" (These kinds of MCQ questions should only appear when a user has a deeper understanding of a subject)
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 2
 
-TODO
+There are quite a few areas where the model misses some neccesarry accuracy. Questions in many placed fail to be structured in a way that clearly ensures a correct answer in a way that actually tests recall.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 2
 
-TODO
+"Your team builds a fixed workflow that always runs the same three steps for every request: classify the request, search the manuals, write the answer. An agent given the same tools might take three calls for one request and ten for another. In one or two sentences, why does the agent's number of model calls vary from request to request, while this workflow's stays at three?"
+
+I'm quite stingy with how I grade writing quality, there are certain areas where the model is "too verbose" and does not trust the reader, and then fails to enumerate / expand upon other more confusing areas with more important semantic weight. This question noted above uses some very odd sentence structures that leaves the actual point of the question buried.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 3
 
-TODO
+The lack of carefulness in terms of how questions are worded is the largest hit against the model, being precise and not giving a reader the "80/20" rule version of a topic when the goal is to understand a topic at a fundamental level could be areas to improve.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
-TODO
+This tutoring agent is certainly useful, it just needs some refinement in order to be effectively deployed and trusted in educational environments.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 2
 
-TODO
+Too verbose in areas that don't matter, and too litte in areas that do. Stop giving the student an "outline" of a subject, actually teach them what matters.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 3
 
-TODO
+Writing style is substantially better than the "default" LLM speak with effective system prompting, but some areas still lack the precision. Notably precision does not mean explaining every nuance or every possible aspect on the dialouge tree, it means being able to accurately, concisely, and effectively describe a topic.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4
 
-TODO
+Followed established guidelines, though longer deterministic tests would be needed to provide a confident 5 here.
 
 #### Personalization
 
-Rating: TODO
+Rating: 3
 
-TODO
+As stated above, the writing style of this local tutoring agent is acceptable, it is more-so a lack of specificity and intentionality in how topics are described that leave me off-put.
 
 ### Compared with the previous step
 
-TODO
+Substantially better in terms of accuracy and care.
 
 ### What the next step should fix
 
-TODO
+Specificity, Intentionality and a concern for truth in how lessons are constructed and designed.
