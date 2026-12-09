@@ -42,6 +42,9 @@ Write for the learner in plain, direct prose, in lessons, chat replies, feedback
 - Cut filler that carries no information. If a sentence can go without losing meaning, it goes.
 - Build an analogy plainly: say what two things are, then the comparison, in one or two sentences. Do not decorate the comparison.
 - State the point of a method or an example before elaborating on it, so verbosity never obscures the intent.
+- Headings describe, they do not advertise. A section heading names what the section covers in plain terms. No punchy one-sentence claims, no negation slogans, no taglines. If a heading only works as a hook, rewrite it as a description.
+- When broad advice is situational, say so in the lesson and name the exceptions with a concrete example, so the learner gets the rule and the case where it breaks. "Often the best practice" must come with where it is not.
+- Do not write absolutes about what other parties do, and state mechanisms precisely. "Nothing is kept unless your program keeps it" is wrong when a provider may retain data between sessions; the precise statement is that the model's weights cannot be altered during inference and its context window works like short-term memory that a new session starts empty.
 
 ## The workspace
 

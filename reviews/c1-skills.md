@@ -40,6 +40,24 @@ Currently on this second round the review agent looks cleaner, but still struggl
 - Files: tutor/.claude/skills/teach/references/LESSONS.md
 - Why: The thoughts found the lesson cleaner but still textbook-like, with sections too long to be digestible and nothing in the single HTML artifact to click or step through; the lesson guide now caps sections at two to four minutes and requires every lesson to carry at least one genuinely interactive element, built inline so the file stays self-contained.
 
+### Round 3
+
+**Run:** bench/runs/_live/20261207-003614-agent-architecture-m30-r1, a teach-only quick run
+
+**My thoughts:**
+
+The visual style is cleaner with an easier to follow lecture style than the first iteration. However the AI-Like tone is still present and obvious. Section headers start with overly bombastic single sentence punchy articles Ex: "A fuller window is not a better window"
+
+This is important because it fails to capture important nuance when this kind of "advertisement writing" is utilized in an educational context. While it is true in most cases that a fuller windows is in fact not a better window and should be avoided, there are cases when filling a context window may be necessary for larger codebases and completely writing off filling up a context window for recall may result in degraded performance due to continual compaction, rather than just context rot and recall degrade. A large Language model that has a large context window and fills it up, depending on the situation, may outperform another model who just compacted to keep their context window small. That being said, this is highly situational, and the broad advice the model gives still stands (and is correct), and you should clear and start new sessions often and this style also helps avoid confusion in terms of what is "often the best" but there should be an explicit call out to when there are specific exceptions and provide an example of those instances.
+
+Another instance of this is shown here "Between sessions: nothing is kept unless your program keeps it" The main problem here is "your program" between sessions an API provider may keep information, a better way to word this is the fact that the "permanent weights" of a large language model cannot be altered during inference, and the context window in which a model operates functions like "working memory" (like short-term memory).
+
+**What changed:**
+
+- Kind: modified skill
+- Files: tutor/.claude/skills/teach/SKILL.md
+- Why: The thoughts found the visual style cleaner but the AI-like tone still obvious in bombastic advertising-style section headings that flatten nuance and hide exceptions and edge cases; the writing-style rules now require descriptive headings, explicit exception callouts with concrete examples, and precise mechanism language instead of absolutes about what other parties do.
+
 ## Major review
 
 **Run:** bench/runs/c1-skills/TODO
