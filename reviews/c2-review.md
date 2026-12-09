@@ -27,17 +27,17 @@ The largest aspect that needs to be changes is establishing a concern for truth 
 
 ### Round 2
 
-**Run:** TODO
+**Run:** bench/runs/_live/20261209-225537-agent-architecture-m30-r1
 
 **My thoughts:**
 
-TODO
+Written words and aspects seem more clear now, with a direct c2a on many questions that need one, what is still missing however is a visual review agent to ensure quality within how charts and artifacts are made in the lessons, right now there are still some visual artifacting and other related issues.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-visual-reviewer.md, tutor/.claude/skills/teach/SKILL.md
+- Why: the thoughts named a visual review agent as what the lessons still lack, and the annotated figure in `reviews/image.png` shows the two failures it must catch, a connector label colliding with its arrow and a diagram that lists its parts without carrying a point, so the teach loop now runs a visual pass after the fact-check pass and records its findings beside the fact-checker's.
 
 ## Major review
 
