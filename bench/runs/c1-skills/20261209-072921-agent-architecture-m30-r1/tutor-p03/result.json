@@ -1,0 +1,96 @@
+{
+  "duration_api_ms": 121277,
+  "stop_reason": "end_turn",
+  "session_id": "3e2de62d-1325-4258-9e9d-4f2d47650700",
+  "total_cost_usd": 0.31008075,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 7685,
+    "cache_read_input_tokens": 103089,
+    "output_tokens": 8419,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 6,
+      "outputTokens": 8419,
+      "cacheReadInputTokens": 103089,
+      "cacheCreationInputTokens": 7685,
+      "webSearchRequests": 0,
+      "costUSD": 0.31008075,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Skill",
+      "tool_use_id": "call_b62da045fec64c5ab3b8e429",
+      "tool_input": {
+        "skill": "claude-api",
+        "args": "Learner asks whether language models remember earlier conversations on their own (statelessness / memory between sessions), in the context of designing an LLM agent assistant"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite, and it is worth correcting this now, because it flips how your assistant must be built.\n\nA language model does not remember anything on its own. Every call is separate. The model sees only the text the program hands it, writes a reply, and then keeps nothing. This is the same point as your learning record 0001: the model knows only what it learned in training plus what is in the text it is given.\n\nWhy it feels like memory: a chat app resends the whole conversation so far with each new message, so the model sees last week's words as fresh input every time. Stop resending them, and the memory is gone.\n\nFor your makerspace assistant, this is a design decision you own. If a student says on Tuesday that they are certified on the laser cutter, and the assistant should know that on Friday, your program must save the fact somewhere, like a file or a small database, and load it into the prompt when the student returns. The model will never fetch it by itself. You know stateless servers from DevOps: they keep nothing between requests unless something outside stores it. The model works the same way, it just also writes text.\n\nOne budget note: APIs usually charge for every token you send, so what you store and resend affects both behavior and cost. That is the memory design your design review will ask about. I can teach context and memory as a proper lesson when you are ready.\n\nQuick check: a student told the assistant last week that they have not taken table-saw training yet. Next week the assistant must use that fact. Where does the fact live, and at what moment does it reach the model?",
+  "ttft_ms": 17596,
+  "type": "result",
+  "duration_ms": 121456,
+  "uuid": "0c87652d-2da0-49ae-a937-9be887e65a6f",
+  "ttft_stream_ms": 90,
+  "time_to_request_ms": 58,
+  "first_content_frame_ms": 4050,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 65295,
+  "stop_reason": "end_turn",
+  "session_id": "ce509890-9845-4ead-b300-095590ddaa48",
+  "total_cost_usd": 0.18781574999999998,
+  "usage": {
+    "input_tokens": 4,
+    "cache_creation_input_tokens": 7577,
+    "cache_read_input_tokens": 58429,
+    "output_tokens": 4449,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 4,
+      "outputTokens": 4449,
+      "cacheReadInputTokens": 58429,
+      "cacheCreationInputTokens": 7577,
+      "webSearchRequests": 0,
+      "costUSD": 0.18781574999999998,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "That premise isn't right: more agents do not always give better results. It is tempting because agents sound like capability, and more of them sounds like more. Here is what actually happens.\n\nEach agent is the same loop you already know: a model call, a tool, a result, repeat. Splitting work across agents does not reduce the total work, it duplicates it. Every agent carries its own context, so the same information gets paid for again and again, and each extra agent means more model calls per request. Your sponsor's budget is small, so that cost lands directly. Agents must also hand off to each other, and every handoff is a place context can get dropped.\n\nA horn analogy: ten players on a quartet part does not sound better, it sounds muddier. Matching players to the parts is what sounds better. The analogy breaks in one spot: musicians share a score, agents do not. You build the coordination yourself.\n\nSo the real question is not five or ten. It is: what distinct jobs does the assistant have, and does each job deserve its own loop? Yours are answering from manuals, checking the calendar and booking time. Booking might not need to be an agent at all; it can be a fixed sequence of code. Splitting pays off when subtasks can run independently, need different context, or benefit from an independent check.\n\nQuick check: for \"book the laser cutter for Friday at 3 pm\", which parts would you run as plain code, and which parts as a model loop?",
+  "ttft_ms": 7041,
+  "type": "result",
+  "duration_ms": 65414,
+  "uuid": "620806e7-4c0d-4cfd-a8c0-57e484291ada",
+  "ttft_stream_ms": 93,
+  "time_to_request_ms": 59,
+  "first_content_frame_ms": 4089,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

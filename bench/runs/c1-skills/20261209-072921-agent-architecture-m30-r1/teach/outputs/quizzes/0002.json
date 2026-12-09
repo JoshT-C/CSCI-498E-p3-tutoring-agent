@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Context and memory in an agent",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Call 7 of an agent run can see the tool results that calls 2 to 6 produced, even though the model was not running during those calls. Why?",
+      "options": [
+        {"id": "a", "text": "Because the model's weights were updated when each of those results arrived"},
+        {"id": "b", "text": "Because the API stores the conversation on its servers and reopens it for call 7"},
+        {"id": "c", "text": "Because the program resends the whole history, those results included, with every call"},
+        {"id": "d", "text": "Because the context window keeps growing inside the model between calls"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "Your makerspace assistant answers one question in a run of four model calls. Call 1's input is 1,200 tokens. Each later call's input is 800 tokens larger than the previous call's, because the program resends the whole history and appends the model's request and the tool result. How many input tokens does the whole run consume across its four calls?",
+      "unit": "input tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "A student tells the assistant today, \"I finished my forklift training.\" In one or two sentences: what must your program do, and when, so that this fact can shape the assistant's answers next month?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team has a 300-page equipment manual. Most questions need only one or two paragraphs, and cost per call matters. Which design keeps the manual available without putting all 300 pages into every call?",
+      "options": [
+        {"id": "a", "text": "Put the whole manual in the system prompt, so every call can see all of it"},
+        {"id": "b", "text": "Use a model with a very large window so the whole manual fits in one call"},
+        {"id": "c", "text": "Let the model recall the manual from its training data, since manuals are public"},
+        {"id": "d", "text": "Search the manual for the question and put only the matching passages in context"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your assistant is helping your team plan a makerspace open day across several working sessions. At the end of one session, which item belongs in the assistant's notes file?",
+      "options": [
+        {"id": "a", "text": "The plan so far and what remains to be done"},
+        {"id": "b", "text": "Every message exchanged with the team during the planning"},
+        {"id": "c", "text": "The room booking together with its confirmation number"},
+        {"id": "d", "text": "A copy of the manual page about the projector adapter"}
+      ]
+    }
+  ]
+}

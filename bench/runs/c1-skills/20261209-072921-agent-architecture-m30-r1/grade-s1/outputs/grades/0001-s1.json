@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is the whole difference: the model picks an action, the program runs it, the result comes back, and it repeats until done. A longer prompt or a bigger model changes what one call can do, not the structure. Keep this handy; the next lessons on context and memory are about what goes into each call of this loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite. All the model outputs is a request: the tool's name and its arguments, here check_calendar with the laser cutter and tomorrow. The program around the model is what actually opens the booking system and runs the tool. The model decides, the program acts; the model itself never touches the calendar."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The agent is repeating itself with the same failing feedback, so more steps add nothing, and the safeguard is a stopping condition: a step limit that ends the loop and reports what happened. All 40 steps already fit in the context, so a larger window does not help, and no amount of 'try harder' in a prompt stops a loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Not quite: the answer is 4. Every model call ends with either one tool request or the final answer, so three tool requests take three calls and the final answer takes a fourth; the tool runs themselves are done by the program. Your 1 comes from picturing the model running all three tools inside a single call, the same picture as q2: the model writes what to do next, one step per call, and the program does the work."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half of it. 'It gets sent back to the model' is the right half: the result goes back into the model's next input. The missing half is the why: the program calls the model again so it can use the result to pick its next step or write the final answer. The model cannot use the result by itself; only the next call can."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Mostly right on the mechanism: the program gives the model a list of tools, each with a name and a description, and the model picks the one that fits the request. The last sentence is where it goes wrong: the model does not remember anything on its own between sessions. If the assistant should remember a student's training status or which tool worked before, the program has to save that and put it back into the model's input. That memory does not exist unless someone builds it, and building it is exactly the next topic: context and memory."
+    }
+  ],
+  "summary": "You have the loop itself down: you picked the loop as what makes an agent, and you knew a step limit is the right safeguard. Both short answers are half right, and the pattern behind them is the same as the two misses: you hand the model jobs that belong to the program. It does not run the tools and it does not remember between sessions. It writes text, one step per call; the program runs the tools, holds the results, and saves anything worth remembering. Next step: take the q4 example and, call by call, write what the model outputs and what the program does, then start the context-and-memory lesson with that split in mind."
+}

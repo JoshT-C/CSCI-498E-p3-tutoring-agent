@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is the defining structure: the model picks actions, the program carries them out, and results come back for the next turn. A longer prompt or a bigger model changes what one call can do, but it does not make a loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. At that point the model's whole output is a request: the tool's name plus arguments (the laser cutter, tomorrow's date). The program then runs check_calendar and sends the result back. The model never opens the booking system itself."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'No change; left to run longer, it will eventually fix the bug.' That is tempting, because the agent does keep working, but an agent making the same edit against the same failing test is not making progress. Each extra step costs money and adds to the context. The safeguard is a stopping condition, like the step limit in option b: end the loop and report what happened so far."
+    },
+    {
+      "id": "q4",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: 4 calls. Your count treats each tool as its own call and the final answer as a fourth, which is exactly the structure of the loop. One sharpening: strictly, the model asks for each tool and the program runs it. Your wording says the model runs them 'itself', but the counting you did already assumes the program runs them, one per call."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you gave both halves: the result goes back in as part of the model's next input, and the reason is so the model can use it to pick its next step or write the answer. The group-chat comparison fits. Notice the consequence: every result stays in the input, which is exactly why the context window will matter next."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right. The name is part of what the model goes on, and matching the request to a tool is the right idea. But a name alone can mislead: check_calendar could mean booking or checking, so the model needs more to choose with confidence. The program sends each tool with more than its name. Can you name what else travels with it, and what the model does with that?"
+    }
+  ],
+  "summary": "Good spaced practice: 4 of 6 right. The loop itself is solid: what makes a system an agent (q1), that the model outputs a tool request and the program runs the tool (q2), the call count (q4, fixed since your first attempt said 1), and the full path of a tool result (q5). Two things to work on: the stopping condition in q3, which you had right the first time, so this is a recall gap; and q6, where you stopped at the tool's name. Before the context and memory lesson, re-derive why a step limit is the safeguard, and write a description for one of the assistant's tools."
+}

@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows versus agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A system uses a language model. What is the difference between running it as a fixed workflow and running it as an agent?",
+      "options": [
+        {"id": "a", "text": "The workflow gives each step a smaller, cheaper model, and the agent gives the whole task one larger model"},
+        {"id": "b", "text": "In the workflow, code fixes the order of steps ahead of time, and in the agent, the model picks the next step from what comes back"},
+        {"id": "c", "text": "The workflow contains no language model at all, and a system only counts as an agent when it contains one"},
+        {"id": "d", "text": "The workflow is for simple tasks and the agent is for complex ones, and otherwise the two structures are the same"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The team is choosing between a fixed workflow and an agent for two features of the makerspace assistant. Feature 1: when a booking is confirmed, send the student an email with the machine name, date and time. Feature 2: answer a question like \"I want to make a brass trumpet mouthpiece; what do I need to do?\" by searching the manuals and the training-records system for whatever comes up. Which feature is the better fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Feature 1: it is the simpler task, and simple tasks are always better as fixed workflows"},
+        {"id": "b", "text": "Feature 2: looking things up in the manuals is a fixed sequence of steps, so code can own the flow"},
+        {"id": "c", "text": "Neither: once a feature uses a language model, it should be an agent rather than a workflow"},
+        {"id": "d", "text": "Feature 1: its steps are known in advance, so code can decide each step instead of the model"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "In one sentence, what is the one question you can ask about any system to tell whether it is a fixed workflow or an agent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team's CI pipeline runs lint, then tests, then build, then deploy, always in that order, with fixed rules for retries. A teammate proposes replacing it with an agent that decides which steps to run and in what order for each change. What is the best reason to keep the pipeline as a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The steps and their order never change, so code can own the flow and skip the model, which is cheaper and more predictable"},
+        {"id": "b", "text": "In an agent, the model would have to run the lint and test tools itself, which a model cannot do"},
+        {"id": "c", "text": "An agent cannot be given fixed rules, such as retry limits, so it would ignore the pipeline's rules"},
+        {"id": "d", "text": "A fixed workflow is the only structure that can call more than one tool in a single run"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team builds a fixed workflow that always runs the same three steps for every request: classify the request, search the manuals, write the answer. An agent given the same tools might take three calls for one request and ten for another. In one or two sentences, why does the agent's number of model calls vary from request to request, while this workflow's stays at three?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At the design review, the team proposes making the whole makerspace assistant one agent: the model decides every step of every request. The sponsor's budget for model usage is small. What is the best response?",
+      "options": [
+        {"id": "a", "text": "Agree: an agent can handle any request, and the extra model calls are worth the flexibility"},
+        {"id": "b", "text": "Disagree completely: build every feature as a fixed workflow, because a workflow is always cheaper"},
+        {"id": "c", "text": "Split it: use fixed workflows for the parts whose steps are known in advance, and an agent only where the next step depends on what comes back"},
+        {"id": "d", "text": "Agree, but add a step limit to the agent, so its cost cannot grow without bound on any request"}
+      ]
+    }
+  ]
+}

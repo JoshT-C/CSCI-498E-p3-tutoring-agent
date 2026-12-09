@@ -1,0 +1,87 @@
+{
+  "duration_api_ms": 322232,
+  "stop_reason": "end_turn",
+  "session_id": "6e86e147-1fb5-4587-ac2a-4ade0d21642a",
+  "total_cost_usd": 0.7531095,
+  "usage": {
+    "input_tokens": 6,
+    "cache_creation_input_tokens": 14416,
+    "cache_read_input_tokens": 136659,
+    "output_tokens": 23786,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "qwen4-35b-a3b-ud-q4_k_xl": {
+      "inputTokens": 6,
+      "outputTokens": 23786,
+      "cacheReadInputTokens": 136659,
+      "cacheCreationInputTokens": 14416,
+      "webSearchRequests": 0,
+      "costUSD": 0.7531095,
+      "contextWindow": 200000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "canonicalModel": "qwen4-35b-a3b-ud-q4_k_xl",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tool calling in one sentence: the model never does anything itself. It writes a request, and your program does the doing.\n\nThink of an incident call where the servers are down. The senior engineer on the call cannot touch the systems; they are on the phone. When they need a fact, they ask for it: run the disk-space check on the web server and paste me the output. The on-call engineer runs it and pastes the result. The senior reads it and asks for the next step: restart the service. Each ask-and-answer is one round; the rounds continue until the senior gives the diagnosis.\n\nThat is the whole idea. The senior is the model, the on-call engineer is your program, each request is a tool call, and each pasted output is the result that goes back. The senior never runs a command themselves; they only ask. Where the analogy breaks: the senior remembers everything they have seen, but the model only knows what is put back in front of it as text. That is the context topic, next on your mission list.\n\nA heuristic: if a sentence says the model checks, runs or opens something, the sentence is wrong. In your makerspace assistant, the model writes a request to the booking tool; your program does the checking and sends the result back.\n\nYour two quiz submissions are still ungraded; say the word and I will grade them, and we can go through them together.\n\nYour turn: pick one request a student might make to your assistant, and tell me in one sentence what the model writes and what the program sends back.",
+  "ttft_ms": 6533,
+  "type": "result",
+  "duration_ms": 322436,
+  "uuid": "7bf39d2c-1106-443d-a5aa-0ac8902f967a",
+  "ttft_stream_ms": 94,
+  "time_to_request_ms": 59,
+  "first_content_frame_ms": 4055,
+  "queued_turn_count": 0,
+  "result_index": 0
+}

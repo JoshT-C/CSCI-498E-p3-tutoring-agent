@@ -1,0 +1,47 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The difference is who owns the control flow. In a workflow the code fixes the order of steps ahead of time; in an agent the model decides the next step from what comes back. Option a is wrong because model size is not what separates the two. Option c is wrong because a workflow can include model calls. Option d is wrong because task complexity does not define the structure; the two can look the same from the outside."
+    },
+    {
+      "id": "q2",
+      "answer": "d",
+      "rationale": "Feature 1's steps are known in advance, so code can own the flow. Feature 2's path depends on what the searches turn up, so the model has to own the flow. Option a applies a complexity rule, which is not the test. Option b treats 'search the manuals' as a fixed sequence, but the stem says the assistant follows up on whatever comes up. Option c is wrong because a workflow can include model calls; the question is who decides the steps."
+    },
+    {
+      "id": "q3",
+      "answer": "Who decides the next step: the code, or the model?",
+      "accepted": [
+        "Who owns the control flow: the code or the model?",
+        "Does the program or the model decide what happens next?",
+        "Who picks the next step, the program or the model?",
+        "Is the order of steps fixed by code, or decided by the model?"
+      ],
+      "rationale": "Full credit needs the decision about the next step attributed to the code or the model. In a workflow the flow is fixed by code; in an agent the model decides it at runtime. An answer naming model size, task complexity, or the number of tools is wrong, because none of those decides who owns the flow."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "The steps and their order never change, so code can own the flow with no model calls, which makes each run cheaper and more predictable. Option b is the misconception that the model runs the tools itself (M4): in an agent the program runs the tools and the model only asks for them. Option c is wrong because you can give an agent fixed rules; the model may just not follow them reliably. Option d is wrong because an agent can call many tools across its steps.",
+      "distractors": {"b": "M4"}
+    },
+    {
+      "id": "q5",
+      "answer": "The workflow's steps are fixed by its code, so the count never changes. The agent's model picks its next step from what comes back, so the count varies with the request.",
+      "accepted": [
+        "The workflow runs a fixed set of steps in code, so the count is the same every time. The agent decides its own steps at runtime, so harder requests take more calls.",
+        "In the workflow, code fixes the number of steps. In the agent, the model chooses how many steps to take from the results it gets, so the count varies.",
+        "The workflow's call count is set by its code. The agent's count is set by the model deciding what to do next, so it changes with the request."
+      ],
+      "rationale": "Full credit needs both parts: the workflow's count is fixed by its code, and the agent's count is decided by the model from what comes back, so it varies. An answer that only says 'agents are less predictable' or 'agents make more calls' without the control-flow reason is partial. An answer that blames the model's speed or quality is wrong."
+    },
+    {
+      "id": "q6",
+      "answer": "c",
+      "rationale": "The best response matches the structure to the task. Parts with known steps, such as booking confirmation, run as fixed workflows with a predictable, small number of calls. Only the parts where the next step depends on what comes back need a model-owned flow. Option a ignores the budget. Option b is wrong because some requests genuinely need a dynamic path, and 'always cheaper' is not true. Option d adds a safeguard, but it does not address the cost of letting the model own the flow where code could."
+    }
+  ]
+}

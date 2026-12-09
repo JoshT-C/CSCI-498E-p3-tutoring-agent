@@ -1,0 +1,35 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Each step is a separate, stateless call; the only thing connecting the steps is the history the program resends with every request, so call 7 contains the results of calls 2 to 6 because the program put them there. (a) is wrong because the model's weights do not change during inference. (b) is wrong because the API does not hold the conversation open for the client to reopen. (d) is wrong because nothing is kept inside the model between calls; the context window exists per request."
+    },
+    {
+      "id": "q2",
+      "answer": 9600,
+      "tolerance": 0,
+      "rationale": "1,200 + 2,000 + 2,800 + 3,600 = 9,600 input tokens. Every call resends the whole history, so every call is billed for its own full input. Answering 1,200 (first call only) or 3,600 (last call only) misses that all four calls are billed; that is why longer runs cost more even when the question has not changed."
+    },
+    {
+      "id": "q3",
+      "answer": "Save it to storage the program controls, and load it into the model's context when a later session needs it.",
+      "accepted": [
+        "Store it outside the model, in a database or a file, and put it into the context of the next session.",
+        "Save it in the program's own storage and reload it into context when the assistant next helps that student."
+      ],
+      "rationale": "Full credit needs both halves: saving the fact to storage the program controls (a database, a file, or a memory tool) and loading it back into the model's context on a later call. The model keeps nothing between sessions and its weights do not change during inference, so an answer that relies on the model remembering, or on retraining, is wrong; saving without reloading, or reloading without saving, is partial."
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Search returns the one or two paragraphs the question needs, so each call carries only a small, high-signal slice of the manual. (a) and (b) both put the whole manual into the call, which the stem excludes, and both pay the cost of context rot on top. (c) is wrong because the model's knowledge stops where its training data stops; a public manual is not guaranteed to be in training, and it cannot be recalled verbatim."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Notes hold distilled state for the next session: the plan and what remains. (b) is a transcript, and notes are not transcripts. (c) belongs to the booking system, the system of record; a note may point at the booking but should not duplicate it. (d) is retrievable: the manual still exists and the next session can fetch the page again, so saving a copy only adds a staleness risk."
+    }
+  ]
+}
