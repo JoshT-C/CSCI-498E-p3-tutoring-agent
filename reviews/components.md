@@ -27,3 +27,39 @@ An example of a finished entry:
 - Purpose: TODO
 - Review: TODO
 - Kept in final: TODO
+
+### tutor
+
+- Kind: skill
+- Step added: c1-skills
+- With and without: added as a batch in c1-skills with the quiz and grade skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO
+
+### quiz
+
+- Kind: skill
+- Step added: c1-skills
+- With and without: added as a batch in c1-skills with the tutor and grade skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO
+
+### grade
+
+- Kind: skill
+- Step added: c1-skills
+- With and without: added as a batch in c1-skills with the tutor and quiz skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO
+
+### quality-audit
+
+- Kind: skill
+- Step added: c1-skills
+- With and without: added as a batch in c1-skills with the tutor, quiz and grade skills; it is a fifth skill beyond the four the bench starts by name (598E needs at least five), it is topic-general, and the bench does not start it, so it has no with-and-without run of its own
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO
