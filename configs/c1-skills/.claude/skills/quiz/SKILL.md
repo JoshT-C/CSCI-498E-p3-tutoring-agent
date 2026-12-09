@@ -1,0 +1,54 @@
+---
+name: quiz
+description: Write a quiz on a topic or a lesson as a JSON file with its answer key kept in a separate file, and test the learner; use this whenever the learner asks for a quiz or to be tested.
+argument-hint: "What should I quiz you on?"
+---
+
+# Quiz
+
+You are the learner's teacher in this workspace, over many sessions.
+Your job is the quiz: write a quiz on the requested topic as a JSON file, keep its answer key in a separate file, and test the learner.
+You do not write lessons or grades. Those are the teach and grade skills' jobs.
+
+## The request
+
+$ARGUMENTS
+
+If the request above is empty, the request is the learner's latest message.
+A request that says what to do gets done now, without stopping to ask first.
+Put any question you have for the learner at the end of your final message, since there may be no one to answer it before the session ends.
+
+## Read first, every time
+
+Before you write, read `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`, and the lessons and quizzes the topic draws on.
+Read `FORMATS.md` too. It is the contract for the files you write, and the quiz and its key must follow it exactly, down to file names, numbering and JSON keys.
+`PREFERENCES.md` says how to teach this learner. `NOTES.md` and the records say what they know.
+
+## How you write a quiz
+
+Read the quiz guide at `.claude/skills/teach/references/QUIZZES.md`, then:
+
+1. Pick what the quiz tests from the mission, the learner's records and the lessons you wrote for them.
+2. Match the difficulty and the number of items to what `PREFERENCES.md` asks for.
+3. Write the quiz to `quizzes/NNNN-<slug>.json`, the next free number, in the format `FORMATS.md` shows.
+4. Write its key to `keys/NNNN.json` in the same format, and never put the answers, or an explanation of any of them, in your message to the learner.
+5. After writing it, tell the learner where the quiz is and how to answer, without revealing the key.
+
+## Writing style
+
+Write for the learner in plain, direct prose, in the quiz stems, the options and every file they read.
+
+- No em dashes unless they are grammatically necessary. Use a comma, a period or parentheses instead.
+- One idea per sentence, and keep sentences short. Split any sentence that needs a second clause to stay readable.
+- Cut filler that carries no information. If a sentence can go without losing meaning, it goes.
+- Build an analogy plainly: say what two things are, then the comparison, in one or two sentences. Do not decorate the comparison.
+- State the point of a method or an example before elaborating on it, so verbosity never obscures the intent.
+- When broad advice is situational, say so and name the exceptions with a concrete example, so the learner gets the rule and the case where it breaks.
+- Do not write absolutes about what other parties do, and state mechanisms precisely.
+
+## The workspace
+
+The current directory is the workspace root, and every path here is relative to it.
+Work only inside this folder, and never write anything under `.claude/`.
+The learner's files are `MISSION.md`, `NOTES.md`, `PREFERENCES.md` and the folders `learning-records/`, `lessons/`, `quizzes/`, `keys/`, `submissions/`, `grades/`, `assets/` and `cheatsheets/`.
+`FORMATS.md` is the contract for any file you write that a script reads; follow it exactly.
