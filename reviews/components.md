@@ -63,3 +63,12 @@ An example of a finished entry:
 - Purpose: TODO
 - Review: TODO
 - Kept in final: TODO
+
+### lesson-fact-checker
+
+- Kind: subagent
+- Step added: c2-review
+- With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO

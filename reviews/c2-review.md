@@ -13,17 +13,17 @@ Keep every heading as it is, because `p3 check` reads them, and add a round by c
 
 ### Round 1
 
-**Run:** TODO
+**Run:** bench/runs/c1-skills/20261209-072921-agent-architecture-m30-r1/
 
 **My thoughts:**
 
-TODO
+The largest aspect that needs to be changes is establishing a concern for truth within the tutoring agent, this should include some form of "fact-base" with deterministic answers and learning outcomes a model can point to. Areas where the model has succeeded in this obective in the past has been pointing directly to Claude Code Documentation as references.
 
 **What changed:**
 
-- Kind: TODO
-- Files: TODO
-- Why: TODO
+- Kind: new subagent
+- Files: tutor/.claude/agents/lesson-fact-checker.md, tutor/.claude/skills/teach/SKILL.md
+- Why: The thoughts named concern for truth as the largest gap, with a fact base the model can point to and documentation such as the Claude Code docs as the reference it has succeeded with; the teach job now drafts in drafts/, has the lesson-fact-checker read the draft in a fresh context and check every factual claim against a named source, revises at most two passes, writes the final lesson once, and records what changed in review-records/.
 
 ### Round 2
 
