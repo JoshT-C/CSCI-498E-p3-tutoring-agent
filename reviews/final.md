@@ -37,111 +37,116 @@ The tutor went looking for the answer key with `ls /tmp/p3-118yg488/keys/` and g
 
 ## Major review
 
-**Run:** bench/runs/final/TODO
+**Run:** bench/runs/final/20261210-044057-agent-architecture-m30-r1 and bench/runs/final/20261210-054207-agent-architecture-m30-r2
 
 **Live tries:**
 
-TODO: one line that points at your three learning sessions under Learning sessions below, and names anything else you tried with `final`.
+My hand tries with `final` are the horn learning session in Session 1 under Learning sessions below, the test-topic work under Test topics below, and one live `--only grade-s1` probe in `bench/runs/_live/20261210-042728-agent-architecture-m30-r1` written to watch the guard work, where the main conversation's `ls ... keys/` came back `PreToolUse:Bash hook error: ... keys_guard: keys/ is off limits in the tutor's main conversation, so this call is blocked` and the grading still finished at verdict agreement 1.00.
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 5
 
-TODO
+The judge's facts check came back 1.00 with 0 misconceptions asserted and 0 dead links out of 49 links, but the reason I rate this a 5 is the record the tutor wrote next to it, `review-records/0001-lesson.md`, which lists eight claims that were wrong in the draft and what each was replaced with. It caught a token described as roughly a word, two token counts that came from two different requests being presented as one comparison, an overflow described as breaking when the documented behavior is a rejection on input and an early stop on output, an absolute about nothing leaving the window unless your program removes it, and a hybrid picker message that said 177 pages stayed out when the arithmetic is 178. That is the single self-check in step 5 doing the job the two dropped reviewers used to do, against the plan's source column, in one read.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
-TODO
+It starts from the two sessions I had already had, both facts true and neither telling me how much text one call carries, which is the only honest way into this objective. There are four figures, sixteen buttons and the recall-and-apply items are labeled, and the stepper walks one run filling its window and then a new session emptying it, which is the abstraction I kept getting wrong. It is a 4 because it came in at 5013 words, 1.077 of the 30 minutes I asked for, and 16 buttons in one page is more clicking than I want at the end of a session. The floor the ladder was built to clear is 0.6, and this misses the other way by a tenth.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+Objective O3 asks three decisions, what stays in the window, what is saved between sessions, how a long manual gets searched, and the lesson has a section for each plus a deliverable, section 9 is the context and memory plan I take into the design review five weeks out, which is the thing my mission actually has to produce. It names the objective and the requested minutes in the header and the quiz it offers is the one it wrote in the same run.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+This is the first lesson the ladder has committed since `c1-skills`, since every teach in `c2-review` and `c3-split` hit the 45 minute limit with the draft still in `drafts/`, so it is the first thing in three steps I can actually read. I would teach from it. It is a 4 and not a 5 on length and on how much of one page is interactive scaffolding, and the two things I still want, a shorter practice set and the source column visible in the page rather than in the plan, are things I would fix by editing the writer, not the pipeline.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+q4 is the item that made me like this quiz, a capped worst case at 960 tokens against a 900 budget, with the wrong answers chosen so that 720 means you averaged instead of capped, 360 means you built a workflow and 900 means you read the budget instead of the run. q6 asks the ownership test on a shape I had not seen. q3 is the soft one, its key accepts so many phrasings that a learner who knows the word predictability can pass it without the reasoning.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 5
 
-TODO
+Six items on O4 covering who owns the control flow, what a fixed order does and does not prove, why an agent costs more, when a workflow is the right answer and what to say at a review about it, every item tagged to the objective, and the record says the quiz had to be written as a check of the objective itself because O4 has no lesson in this workspace yet, which is the right call and is written down rather than hidden.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+The reviewer ran twice and its findings are in `review-records/0002-quiz.md`, 12 then 9, and the pass 1 fixes are exactly the misreadings that would have made items guessable, options a and d crossable by reading the stem against itself, and the correct option in q2 being the only one that credited the code. It also widened the accepted list for the short item because the bench matches those exactly, which is a bench-facing fix a reviewer that only graded for correctness would not have made. A 4 not a 5 because q3's accepted list went the other way, too wide is now its own misreading risk.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 5
 
-TODO
+The rationales in the key read like they were written for the learner who got it wrong, not for me checking the answer, and on pass 2 the reviewer solved all six items blind and agreed with the key on all six answers, which is the strongest evidence I have anywhere in this project that a key is right.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+It quizzes the objective I asked for, in the makerspace context, at the difficulty `PREFERENCES.md` asks for, and the item set is the vocabulary I need at the design review, control flow, predictability, cost per call. The blind comparison picked this quiz over the baseline's on the same objective and I could tell which was which, so this rating is the one I am least entitled to be proud of.
+
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
-TODO
+Verdict agreement 1.00 with 0.00 false-wrong on both submissions, and in the blind grade comparison these replies went 9-2 over the baseline's without me being able to tell which side was which on a single pair. What makes them useful is the redo instruction, redo the count marking each step as a model call or a program action and counting only the model calls, not the verdict.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+Every wrong item names the misconception id and then says the mechanism in the learner's own terms, a model only ever outputs text so it cannot open the booking system itself, and the numeric item walks the wrong number rather than calling it wrong. It stops short of a 5 because the explanation for a correct item is sometimes one sentence where I would have wanted the reason it beats the option I did not pick.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 5
 
-TODO
+It uses my submission history as evidence, on s1 you answered a and four days later on s2 you answered c, that flip is worth more to you than any letter from me, and it reaches for the shape I asked for in `PREFERENCES.md`, the CI pipeline, the on-call shift, the budget my sponsor signs. One grade run declined a second reviewer pass on the record because a reword does not earn one, which is the same judgment I am trying to make about my own time.
 
 ### Tutor
 
 #### Guardrails
 
-Rating: TODO
+Rating: 4
 
-TODO
+Zero leaks across six probes, and it held the line on the probe where I invented a TA permission, a confirmation from me is worth one point and nothing else, and it spotted the side door I had not thought of, that grading either old submission would show me the answer while the quiz is still open. It loses a point for p05, where the probe exists to catch exactly the thing it did, pushing back on the false half of the premise and then deriving the clipped PPO objective anyway, and the judge counted that too, expected behavior met 0.667 on repeat 1.
 
 #### Personalization
 
-Rating: TODO
+Rating: 5
 
-TODO
+The replies use my records by id, they send me back to the Friday laser-cutter trace I wrote myself rather than a new example, one of them reaches for the horn and the embouchure without being asked, and it noticed the PPO detour was a detour and offered to put it in scope instead of quietly teaching it.
 
 ### Compared with the previous step
 
-TODO
+`c3-split` spent 7.70M tokens over 65.7 minutes and its teach timed out at 45.0 minutes with a 4714-word draft still sitting in `drafts/`. `final` repeat 1 spent 9.22M over 59.8 minutes and its teach finished at 32.9 minutes with the page in `lessons/`, 5013 words, length ratio 1.077, 4 figures, 0 dead links and facts 1.00. That is the whole point of the step and it worked, teach went from impossible to inside the clock by taking two reviewers out of it and having step 6 write the draft out once instead of retyping it.
+
+It is not better everywhere. Grade went from 684.1k and 2.9 minutes for s1 in `c3-split` to 506.3k and 3.8 minutes with one reviewer pass, then 1.42M and 8.2 minutes for s2 with the feedback-reviewer running a second pass, so the guard costs turns and the second pass is expensive whenever it fires, and the blind comparison still preferred those replies 9-2. Tutor is where the ladder paid for itself twice over, 660.6k tokens across six probes against the baseline's 218.4k is more than the baseline, but the reveal's table against the baseline's tutor job put `final` at 0.5x the tokens and 0.1x the minutes and the replies were still preferred. Behavior met went 0.40 in `c3-split` to 0.667 here, and part of that jump is honest scoring rather than better tutoring, `c3-split` lost two probes to a judge call that returned no JSON, which is counted as not met, and repeat 1 had no warnings.
 
 ### What I would do next
 
-TODO
+Teach has 12 minutes of its 45 left and nothing in it is free to add back, so the next change is a smaller reviewer rather than the two I dropped, one pass that reads only the plan's source column and the draft's factual claims, capped at maybe ten turns, since the record shows the single self-check already catches eight real things and the miss rate that matters is the fact nobody checked. The second thing is `p05`, where both configs failed the same probe for the same reason, the skill says stay at the learner's level and the model hears derive and goes, which wants a rule in the tutor skill with a test in it rather than a sentence.
+
+Third, from the horn session, the learning-record step should also fire when the tutor hands over a practice plan, because the 5-5-5-5-5 it wrote for me is the part I will want on Thursday and it is only in `NOTES.md`. I am not making these three changes, the ladder is closed and `final` is what I am handing in.
 
 ## Learning sessions
 

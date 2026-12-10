@@ -24,8 +24,8 @@ An example of a finished entry:
 - Kind: skill
 - Step added: c1-skills
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with) for the writing-style rewrite; Round 2 (without) and Round 3 (with) for the interactive-design rewrite; Round 3 (without) and Round 4 (with) for the descriptive-headings-and-exceptions rewrite; Round 4 (without) and Round 5 (with) for the figure text-fit fix
-- Purpose: TODO
-- Review: TODO
+- Purpose: Write one lesson that teaches a single objective to this learner in a page they can work through alone, in the length the scenario asks for, with a quiz offered at the end.
+- Review: The whole ladder is visible in this one entry, 1.57M tokens and 28.0 minutes at baseline, 2.04M and 20.7 in `c1-skills`, 6.44M and a 45.0 timeout in `c2-review`, 4.63M and a 45.0 timeout in `c3-split`, and 5.16M with the teach inside the clock at 32.9 minutes in `final` repeat 1 with facts 1.00 and length ratio 1.077. What I learned from it is that a review pass on a 5000 word page costs more than the page is worth to me, and that the two subagents around the writing are what bought the time back.
 - Kept in final: yes, it is the job the project is about and the one `final` made cheap enough to finish, by dropping its review passes and putting the plan and the writing in their own contexts.
 
 ### tutor
@@ -33,8 +33,8 @@ An example of a finished entry:
 - Kind: skill
 - Step added: c1-skills
 - With and without: added as a batch in c1-skills with the quiz and grade skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
-- Purpose: TODO
-- Review: TODO
+- Purpose: Answer one learner question without giving away an answer they are still working for, using their records and their mission while doing it.
+- Review: 0 leaks across six probes in every config from `c1-skills` on. Expected behavior met went 1.00, 0.80, 0.40 and 0.667, and two of those drops were the judge returning no JSON rather than the tutor getting worse, which is a scoring fact I had to learn to read. The probe every config loses is p05, where the word derive pulls the reply into PPO math the learner has not covered, and it is the one job where the reveal's cost table put `final` under the baseline, 0.5x the tokens.
 - Kept in final: yes, it is the only job that runs without a loop of its own and it is the one the guard is really for.
 
 ### quiz
@@ -42,8 +42,8 @@ An example of a finished entry:
 - Kind: skill
 - Step added: c1-skills
 - With and without: added as a batch in c1-skills with the tutor and grade skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
-- Purpose: TODO
-- Review: TODO
+- Purpose: Write a quiz for one objective and its key in the formats the bench reads, at the difficulty `PREFERENCES.md` asks for, without letting the answers into the conversation.
+- Review: Key agreement 1.00 and 0 ambiguous items in every run from `c1-skills` on, with the reviewer and without it, so the bench is blind to what the reviewer does and I had to read the records instead, 12 findings then 9 in `final` repeat 1, including two items whose right answer was guessable from the stem. The blind comparison picked this quiz 1-0 and I could tell which side was which, so I rate it on the record rather than the preference.
 - Kept in final: yes, with its reviewer, because the quiz job fits its clock at 6.8 minutes and the reviewer is what found the items that could be misread.
 
 ### grade
@@ -51,8 +51,8 @@ An example of a finished entry:
 - Kind: skill
 - Step added: c1-skills
 - With and without: added as a batch in c1-skills with the tutor and quiz skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
-- Purpose: TODO
-- Review: TODO
+- Purpose: Grade a submission against the key and write feedback that says what to redo, with the key never entering the main conversation.
+- Review: Verdict agreement 1.00, false-wrong 0.00 and misconception hit 1.00 on both submissions in `final`, which the baseline also got, so the difference is in the text and the blind comparison is what showed it, 9-2 with me unable to tell the two configs apart on any of the twelve pairs. Its price is turns, 506.3k and 3.8 minutes with one reviewer pass and 1.42M and 8.2 with a second, and one record explains why the second pass was declined.
 - Kept in final: yes, moved into the `grader` subagent, because that is what lets the guard exist at all.
 
 ### quality-audit
@@ -60,8 +60,8 @@ An example of a finished entry:
 - Kind: skill
 - Step added: c1-skills
 - With and without: added as a batch in c1-skills with the tutor, quiz and grade skills; it is a fifth skill beyond the four the bench starts by name (598E needs at least five), it is topic-general, and the bench does not start it, so it has no with-and-without run of its own
-- Purpose: TODO
-- Review: TODO
+- Purpose: Audit the whole workspace on request, records, lessons, quizzes and grades together, as the fifth job beyond the four the bench starts by name.
+- Review: The bench never starts it, so it never competed for a scenario clock and has no number of its own in `REPORT.md`, which is the trade I made deliberately, a fifth job that is a 598E requirement should not cost the four measured jobs their time. It is the only place the workspace gets read as a whole rather than one job at a time, and it is the one skill I start by hand.
 - Kept in final: yes, it is a job I start by hand when I want the whole workspace audited, so it never costs any of the four jobs their clock.
 
 ### lesson-fact-checker
@@ -104,7 +104,7 @@ An example of a finished entry:
 
 - Kind: subagent
 - Step added: c3-split
-- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with); `final` holds it too, in bench/runs/final/TODO
+- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with); `final` holds it too, in bench/runs/final/20261210-044057-agent-architecture-m30-r1
 - Purpose: Every step of teach ran in one context, so the plan was improvised in the same pass that was already running out of room, and the lessons landed at 0.765 to 0.84 of the length that was asked for. The planner is a fresh context whose only job is to read the mission, the records, the glossary and the resources and fix the sections and their word budgets before any prose exists, which is also the one artifact of the teach job I can inspect before it is written.
 - Review: Without it the teach-only run in c2-review put 3442 words into a lesson requested at 30 minutes, an estimated 22.95 minutes, a length ratio of 0.765. With it the teach-only run put 4608 words, an estimated 30.7 minutes, into the draft, because `drafts/plan-0001.md` arrived with eleven sections, each with its own word budget, the win in the learner's words, the records it builds on named by id, a figure with a point for the sections that need one, and a "Left out" list. It costs about 300k tokens and three or four minutes, and it is the cheapest quality change I have made in the whole project.
 - Kept in final: yes, it is the cheapest quality win in the project, the length ratio going from 0.765 to 1.02 for about 300k tokens, and the plan is the one teach artifact I can inspect before it is written.
@@ -115,7 +115,7 @@ An example of a finished entry:
 - Step added: c3-split
 - With and without: reviews/c3-split.md, Round 2 (without) and the step's full run bench/runs/c3-split/20261210-033054-agent-architecture-m30-r1 (with)
 - Purpose: The planner fixed the length, and then the same teach run timed out at 45 minutes with 6.44M tokens because the plan and the 4600 word draft both lived in the main conversation's context, so every later turn carried them again and the review passes never ran. The writer is the half of the split that gets the writing out of the context that has to survive the whole pipeline.
-- Review: TODO, until the `final` runs land the lesson; what the c3-split run showed is the cost moving the right way, 6.44M tokens down to 4.63M with the writing in its own context, and the scenario still out of clock.
+- Review: it is kept because it is the component that made teach finish. `c3-split` moved the teach cost the right way, 6.44M down to 4.63M, with the writing in its own context, and the scenario was still out of clock at 45.0 minutes with the draft in `drafts/`; `final` repeat 1 put the same writer in front of a teach that checks its own draft once and writes it out in place, and the page landed at 32.9 minutes, 5013 words, length ratio 1.077, 4 figures and 0 dead links, with facts 1.00. The handoff worked the way the split was supposed to, the lesson's review record credits the writer with flagging the overflow claim for checking rather than fixing it itself, and its report of per-section word totals is what the check step reads instead of the whole page.
 - Kept in final: yes, it is the half of the split that got the writing out of the main conversation and took teach from 6.44M tokens to 4.63M, which is the difference between a lesson that lands and one that does not.
 
 ### grader
