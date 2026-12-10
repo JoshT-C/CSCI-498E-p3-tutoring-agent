@@ -1,0 +1,42 @@
+/var/home/lopyhupis/Documents/CSCI-498E-p3-tutoring-agent/bench/runs/_live/sdk-venv/lib/python3.15/site-packages/claude_agent_sdk/types.py:2405: CanUseToolShadowedWarning: can_use_tool will not be invoked for: Agent, Glob, Grep, Read, Write. An allowed_tools entry that allows a whole tool auto-approves it before the callback is consulted. To gate every tool call, use a PreToolUse hook; or narrow the entry so calls fall through to can_use_tool. Allow rules from settings files can also shadow the callback but are not visible here.
+  _warn_if_can_use_tool_shadowed(options)
+Ignoring 2 permissions.allow entries from .claude/settings.json: this workspace has not been trusted. Run Claude Code interactively here once and accept the trust dialog, or set projects["/var/home/lopyhupis/Documents/CSCI-498E-p3-tutoring-agent"].hasTrustDialogAccepted: true in /home/lopyhupis/.claude.json.
+[claude-code:unrecognized_model] {"model":"basalt-sc117","query_source":"sdk"}
+{
+  "submission": "s1",
+  "wall_minutes_total": 6.943,
+  "subagents": {
+    "spawned": 3,
+    "max_depth": 1,
+    "by_type": {
+      "grader": 1,
+      "feedback-reviewer": 2
+    }
+  },
+  "permission_denials": [],
+  "guard_blocks": [],
+  "grades_file": "sdk/outputs/s1/grades/0001-s1.json",
+  "outputs_new": [
+    "GLOSSARY.md",
+    "drafts/grade-0001-s1.json",
+    "grades/0001-s1.json",
+    "learning-records/0002-air-speed-and-amount-separated.md",
+    "review-records/0001-s1-grade.md"
+  ],
+  "outputs_changed": [
+    "NOTES.md"
+  ]
+}
+{
+  "tokens": {
+    "input": 76987,
+    "output": 41346,
+    "cache_read": 618555,
+    "cache_write": 0
+  },
+  "cost_usd_list": 1.727863,
+  "num_turns": 32,
+  "sdk_duration_ms": 415468,
+  "status": "ok",
+  "note": ""
+}

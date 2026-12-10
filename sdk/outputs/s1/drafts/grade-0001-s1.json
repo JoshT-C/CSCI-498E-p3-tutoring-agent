@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked pressing the mouthpiece harder, which is the habit you and I already flagged: when the sound thins, blame the lips and add pressure. It does lift the pitch, which is why it feels like a fix, but it pinches the tone and is a big part of why your lips tire in ten minutes. The change that attacks the cause is faster air with the aperture staying firm on its own, with no added pressure. Next time the tone thins above middle C, change only the air: ask for faster, and leave the mouthpiece where it is."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "You picked 'the problem is in the lip and air setting, since the horn is not in the path', and that is the right call. With the horn out of the path, the same thin sound can only come from the lips and the air. Use the buzz test in practice: when a note fails on the horn, buzz it on the mouthpiece alone and let that tell you where to look first."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Two times is right. An octave on one fingering is the next note in the same harmonic series, so the lips must vibrate twice as fast. Faster air with the aperture firmer and smaller is what produces that doubling, the same pairing you named correctly in q6."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "You picked filling the lungs and holding the chest high, the reflex we noted: want more sound, take the biggest breath and brace. Bracing stiffens everything and the tone comes out smaller, not bigger, so it works against you. The size of the sound at one pitch comes from how much air is moving, so the right change is more air volume with the speed and the lip setting held steady. Try it in a long tone: same note, same feel of air speed, and just let more air through while you listen for the sound opening up."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "You are right that the habit has a cost, and sore lips after a while is a fair way to name it. What is off is the reason: pushing the mouthpiece in does not create faster air, and it does not really focus the note. Until you can name that reason, treat the pressing as a symptom of forcing, the way a thin tone is a symptom, not as a method. Here is a check you can run yourself: buzz a note on the mouthpiece alone, add pressure, then play the note right after it and listen whether it speaks worse."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "You have the split exactly right: air speed and the lip setting for pitch, air amount for the size of the sound. This is the vocabulary that was missing in your first session, and it is what makes advice actionable, since 'more air' now has to say which one you mean. Whenever a note misbehaves, sort it this way first: speed and setting are pitch, amount is size."
+    }
+  ],
+  "summary": "The core ideas are landing. You can now separate air speed from air amount and name what each controls, you have the buzz test as a diagnostic, and the octave doubling is solid. The one thing to work on is the fix you reach for when the sound misbehaves: pressing the mouthpiece harder when the tone thins above middle C, which showed up in q1 and in your reason for q5, and the big braced breath when you want a bigger sound, which showed up in q4. Both pinch the sound instead of helping it. Before the next session, spend ten minutes of long tones in the middle register letting more air through at a steady speed, and when you move up an octave, change the air speed with no added pressure, and notice which change actually opens the high register."
+}

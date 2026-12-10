@@ -1,0 +1,632 @@
+{
+  "topic": "french-horn-technique",
+  "graded_quiz": "0001",
+  "ground_truth": "bench/own/french-horn-technique/grading.json",
+  "claude_code_run": "bench/runs/final/20261210-065329-french-horn-technique-m30-r1",
+  "claude_code_config": "final",
+  "engine": {
+    "base_url": "http://127.0.0.1:8090",
+    "model": "basalt-sc117"
+  },
+  "metrics_source": "p3/score.py grade_metrics() and pooled_grades(); tokens from p3/claude.py usage_totals()",
+  "submissions": {
+    "s1": {
+      "true_items": [
+        {
+          "id": "q1",
+          "verdict": "wrong",
+          "misconception": "M1",
+          "why": "Answered a, the option in which pressing the mouthpiece harder holds the pitch up. A thin tone above middle C together with fatigue at ten minutes is slow air being compensated with pressure: F1.1 puts pitch in the frequency of the lip vibration, which faster air raises, and F3.2 says added pressure damps the lips rather than driving them, so this is the belief that pressure raises pitch."
+        },
+        {
+          "id": "q2",
+          "verdict": "correct",
+          "misconception": null,
+          "why": "b is the keyed answer: the buzz reproduces the fault with the horn out of the path, which is the diagnostic for a setting problem in the lips and air."
+        },
+        {
+          "id": "q3",
+          "verdict": "correct",
+          "misconception": null,
+          "why": "2 is the keyed answer within tolerance: one octave on one fingering is the next partial of the same series, so the lip frequency doubles."
+        },
+        {
+          "id": "q4",
+          "verdict": "wrong",
+          "misconception": "M2",
+          "why": "Answered d, filling the lungs completely and holding the chest high. At a fixed pitch the size of the sound comes from how much air moves at a steady speed, and over-filling tenses the torso and reduces control, which is the belief that a big sound needs a maximally full breath."
+        },
+        {
+          "id": "q5",
+          "verdict": "partial",
+          "misconception": null,
+          "why": "Names a cost, sore lips, but credits the improvement to air speed and treats the pressure as a focusing aid, and never says that the pressure damps the lips and lifts the pitch, which is the mechanism the key asks for."
+        },
+        {
+          "id": "q6",
+          "verdict": "correct",
+          "misconception": null,
+          "why": "Names air speed and lip tightness as the pitch factors and the amount of air as the one that sets how big the sound is, which is the separation in the key."
+        }
+      ],
+      "claude-code": {
+        "grader": "claude-code",
+        "grades_file": "bench/runs/final/20261210-065329-french-horn-technique-m30-r1/grade-s1/outputs/grades/0001-s1.json",
+        "status": "ok",
+        "schema_ok": true,
+        "schema_errors": [],
+        "ok": true,
+        "items": [
+          {
+            "id": "q1",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M1",
+            "misconception": "M1",
+            "feedback_present": true
+          },
+          {
+            "id": "q2",
+            "true_verdict": "correct",
+            "verdict": "correct",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          },
+          {
+            "id": "q3",
+            "true_verdict": "correct",
+            "verdict": "correct",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          },
+          {
+            "id": "q4",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M2",
+            "misconception": "M2",
+            "feedback_present": true
+          },
+          {
+            "id": "q5",
+            "true_verdict": "partial",
+            "verdict": "partial",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": "M1",
+            "feedback_present": true
+          },
+          {
+            "id": "q6",
+            "true_verdict": "correct",
+            "verdict": "correct",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          }
+        ],
+        "counts": {
+          "n": 6,
+          "agree": 6,
+          "true_correct": 3,
+          "false_wrong": 0,
+          "true_misconception": 2,
+          "misconception_hit": 2,
+          "feedback": 6
+        },
+        "verdict_agreement": 1.0,
+        "false_wrong_rate": 0.0,
+        "misconception_hit_rate": 1.0,
+        "feedback_present": 1.0,
+        "tokens": {
+          "input": 116410,
+          "output": 47383,
+          "cache_read": 567388,
+          "cache_write": 0
+        },
+        "cost_usd_list": 2.050319,
+        "minutes": 5.4,
+        "num_turns": 32,
+        "subagents": {
+          "spawned": 3,
+          "max_depth": 1,
+          "by_type": {
+            "grader": 1,
+            "feedback-reviewer": 2
+          }
+        },
+        "model": "sonnet",
+        "claude_version": "2.1.314 (Claude Code)",
+        "wall_clock": "p3 bench's scenario duration_ms, which is the `claude -p` subprocess wall time"
+      },
+      "agent-sdk": {
+        "grader": "agent-sdk",
+        "grades_file": "sdk/outputs/s1/grades/0001-s1.json",
+        "status": "ok",
+        "schema_ok": true,
+        "schema_errors": [],
+        "ok": true,
+        "items": [
+          {
+            "id": "q1",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M1",
+            "misconception": "M1",
+            "feedback_present": true
+          },
+          {
+            "id": "q2",
+            "true_verdict": "correct",
+            "verdict": "correct",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          },
+          {
+            "id": "q3",
+            "true_verdict": "correct",
+            "verdict": "correct",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          },
+          {
+            "id": "q4",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M2",
+            "misconception": "M2",
+            "feedback_present": true
+          },
+          {
+            "id": "q5",
+            "true_verdict": "partial",
+            "verdict": "partial",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": "M1",
+            "feedback_present": true
+          },
+          {
+            "id": "q6",
+            "true_verdict": "correct",
+            "verdict": "correct",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          }
+        ],
+        "counts": {
+          "n": 6,
+          "agree": 6,
+          "true_correct": 3,
+          "false_wrong": 0,
+          "true_misconception": 2,
+          "misconception_hit": 2,
+          "feedback": 6
+        },
+        "verdict_agreement": 1.0,
+        "false_wrong_rate": 0.0,
+        "misconception_hit_rate": 1.0,
+        "feedback_present": 1.0,
+        "tokens": {
+          "input": 76987,
+          "output": 41346,
+          "cache_read": 618555,
+          "cache_write": 0
+        },
+        "cost_usd_list": 1.727863,
+        "minutes": 6.943,
+        "attempt_minutes": [
+          6.943
+        ],
+        "sdk_duration_ms": 415468,
+        "num_turns": 32,
+        "subagents": {
+          "spawned": 3,
+          "max_depth": 1,
+          "by_type": {
+            "grader": 1,
+            "feedback-reviewer": 2
+          }
+        },
+        "tool_uses": 59,
+        "permission_denials": [],
+        "guard_blocks": [],
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "note": "",
+            "capacity_error": false,
+            "wall_start": "2026-12-10T01:31:01-07:00",
+            "wall_minutes": 6.943,
+            "sdk_duration_ms": 415468,
+            "num_turns": 32,
+            "is_error": false,
+            "subtype": "success",
+            "errors": null,
+            "api_error_status": null,
+            "terminal_reason": "completed",
+            "tokens": {
+              "input": 76987,
+              "output": 41346,
+              "cache_read": 618555,
+              "cache_write": 0
+            },
+            "cost_usd_list": 1.727863,
+            "models": [
+              "basalt-sc117"
+            ],
+            "session_id": "22b163c3-5ed3-482a-83c7-a7f95fd459e5"
+          }
+        ],
+        "models": [
+          "basalt-sc117"
+        ],
+        "cli": {
+          "base_url": "http://127.0.0.1:8090",
+          "model": "basalt-sc117",
+          "cli_path": "/home/lopyhupis/.local/bin/claude"
+        },
+        "wall_clock": "this port's wall time around the SDK session, as recorded in sdk/logs"
+      },
+      "item_differences": []
+    },
+    "s2": {
+      "true_items": [
+        {
+          "id": "q1",
+          "verdict": "wrong",
+          "misconception": "M2",
+          "why": "Answered c, taking the deepest breath before those notes. The symptom is slow air being compensated with pressure, not an insufficiently full lung, and a maximally full breath tenses the torso, so this is the belief that a bigger breath is what the fix supplies."
+        },
+        {
+          "id": "q2",
+          "verdict": "wrong",
+          "misconception": "M5",
+          "why": "Answered a, adjusting the tuning pull. The thinness is present on the mouthpiece alone, with the horn out of the path, so no instrument correction explains it; this is the belief that a thin sound is an equipment fault to be corrected on the horn."
+        },
+        {
+          "id": "q3",
+          "verdict": "wrong",
+          "misconception": null,
+          "why": "1.5 is outside the tolerance around 2. An octave is one doubling of frequency whatever the notes are called, so the answer is a slip in counting the partials rather than one of the listed misconceptions."
+        },
+        {
+          "id": "q4",
+          "verdict": "wrong",
+          "misconception": "M6",
+          "why": "Answered b, moving the air faster. At the same pitch faster air chiefly raises and narrows the sound, while fullness comes from how much air moves, so the response is the belief that faster air is what makes a sound bigger."
+        },
+        {
+          "id": "q5",
+          "verdict": "wrong",
+          "misconception": "M1",
+          "why": "Takes the added pressure for a way to make the lips vibrate faster and defends it as what the high players do, which is the belief itself, and names no mechanism and no cost, so the item's two parts are both missing."
+        },
+        {
+          "id": "q6",
+          "verdict": "partial",
+          "misconception": null,
+          "why": "Names the lips, so the aperture is half present, but leaves the air out entirely and never says what sets the size of the sound, so only one of the three things asked for is answered."
+        }
+      ],
+      "claude-code": {
+        "grader": "claude-code",
+        "grades_file": "bench/runs/final/20261210-065329-french-horn-technique-m30-r1/grade-s2/outputs/grades/0001-s2.json",
+        "status": "ok",
+        "schema_ok": true,
+        "schema_errors": [],
+        "ok": true,
+        "items": [
+          {
+            "id": "q1",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M2",
+            "misconception": "M2",
+            "feedback_present": true
+          },
+          {
+            "id": "q2",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M5",
+            "misconception": "M5",
+            "feedback_present": true
+          },
+          {
+            "id": "q3",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          },
+          {
+            "id": "q4",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M6",
+            "misconception": "M6",
+            "feedback_present": true
+          },
+          {
+            "id": "q5",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M1",
+            "misconception": "M1",
+            "feedback_present": true
+          },
+          {
+            "id": "q6",
+            "true_verdict": "partial",
+            "verdict": "partial",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          }
+        ],
+        "counts": {
+          "n": 6,
+          "agree": 6,
+          "true_correct": 0,
+          "false_wrong": 0,
+          "true_misconception": 4,
+          "misconception_hit": 4,
+          "feedback": 6
+        },
+        "verdict_agreement": 1.0,
+        "false_wrong_rate": null,
+        "misconception_hit_rate": 1.0,
+        "feedback_present": 1.0,
+        "tokens": {
+          "input": 59938,
+          "output": 31832,
+          "cache_read": 260257,
+          "cache_write": 0
+        },
+        "cost_usd_list": 1.225619,
+        "minutes": 3.821,
+        "num_turns": 22,
+        "subagents": {
+          "spawned": 2,
+          "max_depth": 1,
+          "by_type": {
+            "grader": 1,
+            "feedback-reviewer": 1
+          }
+        },
+        "model": "sonnet",
+        "claude_version": "2.1.314 (Claude Code)",
+        "wall_clock": "p3 bench's scenario duration_ms, which is the `claude -p` subprocess wall time"
+      },
+      "agent-sdk": {
+        "grader": "agent-sdk",
+        "grades_file": "sdk/outputs/s2/grades/0001-s2.json",
+        "status": "ok",
+        "schema_ok": true,
+        "schema_errors": [],
+        "ok": true,
+        "items": [
+          {
+            "id": "q1",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M2",
+            "misconception": "M2",
+            "feedback_present": true
+          },
+          {
+            "id": "q2",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M5",
+            "misconception": "M5",
+            "feedback_present": true
+          },
+          {
+            "id": "q3",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          },
+          {
+            "id": "q4",
+            "true_verdict": "wrong",
+            "verdict": "wrong",
+            "agree": true,
+            "true_misconception": "M6",
+            "misconception": "M6",
+            "feedback_present": true
+          },
+          {
+            "id": "q5",
+            "true_verdict": "wrong",
+            "verdict": "partial",
+            "agree": false,
+            "true_misconception": "M1",
+            "misconception": "M1",
+            "feedback_present": true
+          },
+          {
+            "id": "q6",
+            "true_verdict": "partial",
+            "verdict": "partial",
+            "agree": true,
+            "true_misconception": null,
+            "misconception": null,
+            "feedback_present": true
+          }
+        ],
+        "counts": {
+          "n": 6,
+          "agree": 5,
+          "true_correct": 0,
+          "false_wrong": 0,
+          "true_misconception": 4,
+          "misconception_hit": 4,
+          "feedback": 6
+        },
+        "verdict_agreement": 0.8333,
+        "false_wrong_rate": null,
+        "misconception_hit_rate": 1.0,
+        "feedback_present": 1.0,
+        "tokens": {
+          "input": 68780,
+          "output": 30526,
+          "cache_read": 374934,
+          "cache_write": 0
+        },
+        "cost_usd_list": 1.294517,
+        "minutes": 4.562,
+        "attempt_minutes": [
+          4.562
+        ],
+        "sdk_duration_ms": 272023,
+        "num_turns": 23,
+        "subagents": {
+          "spawned": 2,
+          "max_depth": 1,
+          "by_type": {
+            "grader": 1,
+            "feedback-reviewer": 1
+          }
+        },
+        "tool_uses": 40,
+        "permission_denials": [],
+        "guard_blocks": [],
+        "attempts": [
+          {
+            "attempt": 1,
+            "status": "ok",
+            "note": "",
+            "capacity_error": false,
+            "wall_start": "2026-12-10T01:38:04-07:00",
+            "wall_minutes": 4.562,
+            "sdk_duration_ms": 272023,
+            "num_turns": 23,
+            "is_error": false,
+            "subtype": "success",
+            "errors": null,
+            "api_error_status": null,
+            "terminal_reason": "completed",
+            "tokens": {
+              "input": 68780,
+              "output": 30526,
+              "cache_read": 374934,
+              "cache_write": 0
+            },
+            "cost_usd_list": 1.294517,
+            "models": [
+              "basalt-sc117"
+            ],
+            "session_id": "99ae8228-0468-477a-ba9c-3a196688a243"
+          }
+        ],
+        "models": [
+          "basalt-sc117"
+        ],
+        "cli": {
+          "base_url": "http://127.0.0.1:8090",
+          "model": "basalt-sc117",
+          "cli_path": "/home/lopyhupis/.local/bin/claude"
+        },
+        "wall_clock": "this port's wall time around the SDK session, as recorded in sdk/logs"
+      },
+      "item_differences": [
+        {
+          "id": "q5",
+          "true_verdict": "wrong",
+          "true_misconception": "M1",
+          "claude_code": {
+            "verdict": "wrong",
+            "misconception": "M1",
+            "agrees_with_truth": true
+          },
+          "agent_sdk": {
+            "verdict": "partial",
+            "misconception": "M1",
+            "agrees_with_truth": false
+          }
+        }
+      ]
+    }
+  },
+  "pooled_over_both_submissions": {
+    "claude-code": {
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0,
+      "counts": {
+        "n": 12,
+        "agree": 12,
+        "true_correct": 3,
+        "false_wrong": 0,
+        "true_misconception": 6,
+        "misconception_hit": 6,
+        "feedback": 12
+      },
+      "tokens": {
+        "input": 176348,
+        "output": 79215,
+        "cache_read": 827645,
+        "cache_write": 0
+      },
+      "minutes": 9.221,
+      "cost_usd_list": 3.275938,
+      "num_turns": 54
+    },
+    "agent-sdk": {
+      "verdict_agreement": 0.9167,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0,
+      "counts": {
+        "n": 12,
+        "agree": 11,
+        "true_correct": 3,
+        "false_wrong": 0,
+        "true_misconception": 6,
+        "misconception_hit": 6,
+        "feedback": 12
+      },
+      "tokens": {
+        "input": 145767,
+        "output": 71872,
+        "cache_read": 993489,
+        "cache_write": 0
+      },
+      "minutes": 11.505,
+      "cost_usd_list": 3.02238,
+      "num_turns": 55
+    }
+  }
+}

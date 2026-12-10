@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "You picked the deepest-breath answer, and that is the instinct most players have when the top of the register goes thin. The trouble is that a huge breath with a braced chest is what makes a high note smaller, not bigger: thin tone plus early fatigue above middle C usually means the air is moving too slowly, and the fix is faster air through an aperture that stays firm on its own, with no added pressure. Next time a note above middle C goes thin, take a normal breath and aim for a faster, narrower air stream, then listen for whether the tone stays focused."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M5",
+      "feedback": "You picked the tuning answer, and blaming the horn is a tempting move when a note will not speak. The whole point of buzzing the mouthpiece alone is to take the horn out of the path: if the same thin sound shows up on the buzz, the fault lives in your lip and air setting, because the tuning slide and the instrument are no longer involved. Use that buzz as your diagnostic: when something sounds off, buzz it first, and if the buzz carries the same flaw, work on the setting instead of reaching for the tuning."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "You had the right direction: the lips do have to vibrate faster to jump the octave. The number, though, is 2 times, not 1.5: that F above middle C on the same fingering is the next partial of the same harmonic series, exactly double the frequency of the low F, while 1.5 is the ratio for a fifth. A quick way to lock this in is to slur the low F up to its octave and feel the buzz jump to twice the rate."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked faster air, and speed is the right lever when you want to change the pitch or the focus of a note. For a bigger, fuller sound at the same pitch the lever is amount, not speed: move more air while keeping the speed and the setting much the same, like opening the stream wider rather than pushing it harder. This is the speed-versus-amount line that was blurry in your first session, so on your next long tone try one phrase with more air at the same speed and one with faster air, and notice which gets bigger and which just gets higher."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "You are half on target: pressing harder does make the lips buzz faster and lifts the pitch, which is exactly why it feels like the answer up high. What is missing is the other half of the question, the cost: that pressure damps the lips, so the note is easier now and worse later, and the bill comes due as lost endurance, which makes the pressure a sign of forcing rather than a real method, the same habit of reaching for mouthpiece pressure as the fix you fall back on when a note fails. Everyone in the section doing it does not make it free. When you explain a habit next time, name what it costs, not just what it buys on the one note."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You named the lips, and that is genuinely one of the two: how small and how firm the lip aperture is has a big say in the pitch. The other pitch factor you left out is the air, specifically how fast it moves, which is a separate thing from how much of it moves, and that amount is also the answer to the third blank, what makes the sound big. Fingering chooses which harmonic you are in, but the question was after what your own body controls. Say the sentence in your own words until it is automatic: air speed and aperture set the pitch, air amount sets the size."
+    }
+  ],
+  "summary": "The mechanics questions show the air idea has not landed yet: on every item where pitch and loudness had separate causes, you reached for the wrong lever, a bigger breath for thin high notes, faster air for a bigger sound, pressure as a method, and the horn rather than your own setting when the mouthpiece-only buzz proved otherwise. The good news is the pieces are close to hand: you already know pressure lifts the pitch, and you named the lips as a pitch factor, so the missing move is separating air speed from air amount and putting each where it belongs. Before the next session, do the two listening experiments in q4 and q6 on long tones: more air at the same speed versus faster air, and say the air-speed-and-aperture-for-pitch sentence out loud, so the next quiz meets a distinction you can hear, not just recite."
+}

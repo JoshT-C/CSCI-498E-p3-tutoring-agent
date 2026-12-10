@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "Pressing the mouthpiece harder is the move you already reach for when the tone thins, so it makes sense that it looked like the fix. The thin tone and the ten-minute fatigue are the sign of air that is too slow, and pressure is what you reach for to cover that up: the pitch lifts, the tone stays thin, and the lips still give out. The change that goes at the cause is faster air, with the aperture left to hold itself firm and no extra pressure. Next time those notes above middle C go thin, play the note twice: once as you normally would, then once with the same setting aimed at faster air."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and your reason is the point: with the horn out of the path, the same thin sound can only come from the lips and the air, so it is a setting problem and not a fault in the instrument or the mouthpiece. Before this you had no way to tell a setting problem from a horn problem, and the buzz is a quick test that does it. Make it the first thing you try when the tone goes thin, before you change anything else."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Two times, exactly right: the higher F is the next partial of the same harmonic series on that one fingering, so the lips have to vibrate twice as fast. That doubling is why the higher note needs faster air rather than more pressure, which is exactly what question 1 was aiming at."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "Filling the lungs and holding the chest high is the habit that has been making your tone smaller above middle C, so it feels like it should help. The size of the sound at one pitch comes from how much air is moving, not from how much air you took in, and your own playing already shows it: the big breath with the braced chest made the tone smaller, not bigger. Next, take a sustained middle register note and play it at two volumes on one breath, and notice that getting louder feels like more air moving out, not more air going in."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "You named the cost, sore lips after a while, and that is exactly the right thing to worry about. What is missing is what the pressure itself is doing: it damps the lips, which lifts the pitch for a moment while restricting them, so the note is easier now and worse later, and the range does not stick. Faster air is the honest way to reach a high C, but in your classmate's case the sound changed because the pressure damped the lips, not because the air got faster, so calling pressure a help with focus treats forcing as a method. Try writing this answer again in three sentences, and put what the pressure does to the lips in the first sentence."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "You have the split now, and in the first session you could not make it: air speed and the lip setting set the pitch, and how much air moves sets how big the sound is. One swap in your wording: you wrote \"tight\" lips, and \"how firm and how small the opening is\" is the same idea in words you can set on purpose. Before each long tone, say out loud whether you are changing the speed of the air or the amount of it."
+    }
+  ],
+  "summary": "The vocabulary is in place: you separate air speed from air amount, you know an octave means the lips vibrating twice as fast, and you read the mouthpiece buzz as a test that points at the setting rather than the horn. That is real ground gained since the first session, when \"more air\" and \"tighter lips\" were the only words you had. The one idea to fix is that extra pressure and a bigger breath are fixes. Both are what you reach for when the air goes too slow on the notes above middle C, and both are signs of forcing rather than ways to gain a note. Before the next session, play one sustained middle register note at two volumes on one breath, then take one note above middle C on the mouthpiece alone and play it on the horn with that same setting, faster air, and no extra pressure."
+}

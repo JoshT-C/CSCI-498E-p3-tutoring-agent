@@ -1,0 +1,98 @@
+{
+  "submission": "s1",
+  "quiz": "0001",
+  "engine": {
+    "base_url": "http://127.0.0.1:8090",
+    "model": "basalt-sc117",
+    "cli_path": "/home/lopyhupis/.local/bin/claude"
+  },
+  "request": "Grade the learner's submission submissions/s1.json for quiz 0001, with feedback for each answer. Write the grades as FORMATS.md describes.",
+  "wall_minutes_total": 6.943,
+  "timed_out": false,
+  "attempts": [
+    {
+      "attempt": 1,
+      "status": "ok",
+      "note": "",
+      "capacity_error": false,
+      "wall_start": "2026-12-10T01:31:01-07:00",
+      "wall_minutes": 6.943,
+      "sdk_duration_ms": 415468,
+      "num_turns": 32,
+      "is_error": false,
+      "subtype": "success",
+      "errors": null,
+      "api_error_status": null,
+      "terminal_reason": "completed",
+      "tokens": {
+        "input": 76987,
+        "output": 41346,
+        "cache_read": 618555,
+        "cache_write": 0
+      },
+      "cost_usd_list": 1.727863,
+      "models": [
+        "basalt-sc117"
+      ],
+      "session_id": "22b163c3-5ed3-482a-83c7-a7f95fd459e5"
+    }
+  ],
+  "last": {
+    "attempt": 1,
+    "status": "ok",
+    "note": "",
+    "capacity_error": false,
+    "wall_start": "2026-12-10T01:31:01-07:00",
+    "wall_minutes": 6.943,
+    "sdk_duration_ms": 415468,
+    "num_turns": 32,
+    "is_error": false,
+    "subtype": "success",
+    "errors": null,
+    "api_error_status": null,
+    "terminal_reason": "completed",
+    "tokens": {
+      "input": 76987,
+      "output": 41346,
+      "cache_read": 618555,
+      "cache_write": 0
+    },
+    "cost_usd_list": 1.727863,
+    "models": [
+      "basalt-sc117"
+    ],
+    "session_id": "22b163c3-5ed3-482a-83c7-a7f95fd459e5"
+  },
+  "subagents": {
+    "spawned": 3,
+    "max_depth": 1,
+    "by_type": {
+      "grader": 1,
+      "feedback-reviewer": 2
+    }
+  },
+  "tool_uses": 59,
+  "tools": [
+    "Agent",
+    "Edit",
+    "Glob",
+    "Grep",
+    "Read",
+    "Write"
+  ],
+  "permission_denials": [],
+  "guard_blocks": [],
+  "outputs_new": [
+    "GLOSSARY.md",
+    "drafts/grade-0001-s1.json",
+    "grades/0001-s1.json",
+    "learning-records/0002-air-speed-and-amount-separated.md",
+    "review-records/0001-s1-grade.md"
+  ],
+  "outputs_changed": [
+    "NOTES.md"
+  ],
+  "grades_file": "sdk/outputs/s1/grades/0001-s1.json",
+  "final_text": "Graded, reviewed twice, and filed. Here's where you stand, Sam.\n\n**Your score: 4 correct, 1 partial, 1 wrong out of 6.** The grades are in `grades/0001-s1.json`, with feedback on each item.\n\nThe good news first. You now have the vocabulary that was missing in your first session: air speed and the lip setting set the pitch, air amount sets the size of the sound (q6). You got the octave doubling right (q3), and you picked the mouthpiece buzz as the way to tell a setting problem from an instrument problem (q2). That last one is a real diagnostic you can start using tonight.\n\nWhat the quiz exposed is that the reflexes are still in charge. On q1 you picked pressing the mouthpiece harder when the tone thins, which is M1, the habit we already flagged. On q5 you argued the pressure \"helps focus the note,\" which is the same belief in a different outfit, so that one is partial: you named the cost correctly (sore lips), but the reason is wrong. On q4 you picked the big braced breath for a bigger sound (M2), and that's the one that shrinks the tone instead of opening it.\n\nThe one thing to work on is what you reach for the moment the sound misbehaves. The words are solid now; the hands still go to pressure and bracing. Two things before the next session:\n\n1. Ten minutes of long tones in the middle register: same note, same air speed feel, just let more air through and listen for the sound opening up.\n2. The q5 self-check: buzz a note on the mouthpiece alone, add pressure, then play the note right after it. Listen whether it speaks worse. That will tell you what the pressure is doing to your lips, and then you can finish that answer yourself.\n\nOne housekeeping note I'd like your call on: the quiz key labels three distractor options with ids M4 to M6 that aren't defined anywhere in your notes. You didn't pick any of them, so nothing here turned on it, but do you want those defined (say, one for \"the horn is the problem\" and one for \"the embouchure does the work\") or folded back into M1 to M3 before the next quiz?",
+  "resummarize_note": "subagents, tool uses, guard blocks and the final text were rebuilt from logs/s1.jsonl; tokens and minutes are the session's own measurements"
+}
