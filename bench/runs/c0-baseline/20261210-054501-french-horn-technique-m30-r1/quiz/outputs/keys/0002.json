@@ -1,0 +1,59 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Higher notes on horn are higher partials, reached by faster air and a smaller, firmer lip aperture; a little extra pressure is normal at the top but is not what raises the pitch, so the plan that adds air speed while holding pressure steady attacks the cause (Wikipedia, French horn).",
+      "distractors": {
+        "a": "M1",
+        "c": "M2",
+        "d": "M3"
+      }
+    },
+    {
+      "id": "q2",
+      "answer": "It costs endurance: added pressure constricts the blood flow to the lips and damps their vibration, so the top of the range fades late in a session. It also costs the sound, because pressure makes the tone forced and harsh rather than free.",
+      "accepted": [
+        "The lips get less blood and tire sooner, so the high range disappears by the end of the session, and the notes sound forced and harsh.",
+        "Pressing damps the lips and cuts their blood supply: the tone turns harsh and pushed, and stamina goes, so the top notes fail late in playing."
+      ],
+      "rationale": "A right answer names both costs and the mechanism behind them: for the lips, constricted blood flow and damped vibration leading to lost endurance and a range that fades late; for the sound, a forced, harsh edge (Wikipedia, French horn). An answer that treats the pressure as a legitimate way to reach the top few notes shows M1; one that only says \"it tires the lips\" without the sound cost is partial."
+    },
+    {
+      "id": "q3",
+      "answer": "a",
+      "rationale": "\"Pushing\" is brass players' name for pressing the lips into the mouthpiece, and excessive mouthpiece pressure makes the horn sound forced and harsh while the range fades as the lips tire late in a session (Wikipedia, French horn and Embouchure).",
+      "distractors": {
+        "d": "M1"
+      }
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Notes that are clean an octave lower show the setting and the horn are capable, so the fault is in reaching the higher partial at pitch: that needs faster air and a smaller, firmer aperture, which is also the change that avoids leaning on pressure (Wikipedia, French horn).",
+      "distractors": {
+        "a": "M5",
+        "b": "M5",
+        "d": "M2"
+      }
+    },
+    {
+      "id": "q5",
+      "answer": "The first sign of forcing, such as the tone thinning or the lips feeling heavy, ends the block: stop then rather than when the notes fail, and rest for as long as you have just played.",
+      "accepted": [
+        "Stop at the first thinning or tiredness, before the notes fail, then rest as long as I played.",
+        "When the sound turns thin or the lips start to feel slow: stop the block and rest as long as I have been playing."
+      ],
+      "rationale": "A right answer ends the block at the first sign of fatigue or forcing, not at lip failure, and pairs it with the learner's existing rest rule (rest as long as played). An answer that finishes the block or plays on until the notes fail shows M3."
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "Mouthpiece pressure constricts the blood flow to the lips and lip muscles, so the player who adds it each time accumulates fatigue across two hours and loses the top of the range late; the faster-air player's stamina cost is air management, not lip failure (Wikipedia, French horn; Froelich's force measurements in Embouchure show the better symphonic players using the least pressure).",
+      "distractors": {
+        "a": "M1"
+      }
+    }
+  ]
+}

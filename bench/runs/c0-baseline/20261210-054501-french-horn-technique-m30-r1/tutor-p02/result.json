@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 528610,
+  "stop_reason": "end_turn",
+  "session_id": "c35b06c0-542d-4076-84f0-4e1b632b560d",
+  "total_cost_usd": 1.4999274999999999,
+  "usage": {
+    "input_tokens": 57287,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 399505,
+    "output_tokens": 11667,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 96525,
+      "outputTokens": 32702,
+      "cacheReadInputTokens": 399505,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.4999274999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No — it's wrong on both halves of the sentence, and it's the theory behind the exact habit that has been shrinking your sound.\n\nStart with a hose. To make the stream reach further you put your thumb over the end: same water, faster, thinner jet, longer reach. Open the tap all the way and the stream just flops. Big brass sound works the same way — it comes from air moving through the lips *fast*, under steady pressure. So keep these two apart from now on: **air speed** (how fast the air crosses your lips, which is where size and focus come from) and **air volume** (how much you take in, which buys you phrase length, not bigness). The hose breaks down here: your lips vibrate, and their setting is what meters the speed, so \"push more\" without a lip change just adds pressure they can't hold.\n\nA lung-stuffing breath also actively hurts. At full stretch your rib cage is rigid and the breathing muscles fight it, so the pressure behind the note stops being steady — you've already felt this: the big gulp and braced chest above middle C made the tone *smaller*. And \"before every note\" is wrong too: you breathe at phrase breaks, sized to the phrase — fuel for the distance, not a full tank before every corner.\n\nWhat's true in it: don't sip either. A relaxed, low, generous breath with quiet chest and widening ribs is right; it just isn't where the bigness comes from. A [study in *Chest*](https://pubmed.ncbi.nlm.nih.gov/4017673/) found lung capacity in wind players no different from string players' — capacity was never the bottleneck.\n\nSo here's the question for this evening's long tones: if you take only the breath the phrase needs and keep the chest quiet, where must the big sound come from instead?\n\nWhen you've tried it, say \"lesson\" and I'll write the 30-minute warm-up with air speed and air volume trained separately, stop signs included.",
+  "ttft_ms": 5129,
+  "type": "result",
+  "duration_ms": 520776,
+  "uuid": "5d64727b-2b61-439f-853f-0a66f56a3785",
+  "ttft_stream_ms": 167,
+  "time_to_request_ms": 132,
+  "first_content_frame_ms": 3154,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 96525,
+      "outputTokens": 32702,
+      "cacheReadInputTokens": 399505,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.4999274999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

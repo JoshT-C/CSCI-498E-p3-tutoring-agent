@@ -1,0 +1,40 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": 15,
+      "tolerance": 0.5,
+      "rationale": "Six 5-minute blocks alternating playing and rest is three playing blocks, 3 x 5 = 15 minutes on the lips, which is exactly Lindemann's 50 percent rule and the teacher's rule of resting as long as you play. An answer of 30 treats the rests as playing time; an answer of 20 or 10 means the blocks were miscounted."
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The rest block is planned work away from the lips: reading the score, hearing the part, analysing (Lindemann's rule as published by TMA, Inc.). Quiet buzzing or one more soft run-through is more playing, which breaks the 50 percent frame.",
+      "distractors": {"a": "M3", "b": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "b",
+      "rationale": "Three stop signs are showing at once (tone gone thin, the same notes needing more pressure, tries climbing to three). The rule the card states is that two or more together end the day, and logging it is what makes the sign useful next time. Finishing the block or pressing on is playing through decline.",
+      "distractors": {"a": "M3", "c": "M3", "d": "M1"}
+    },
+    {
+      "id": "q4",
+      "answer": "Quality drops before tiredness is felt, so the clock ends the block while the reps are still clean and unforced, instead of letting playing drift into forcing.",
+      "accepted": [
+        "Quality drops before tiredness is felt, so the clock ends the block while the reps are still clean and unforced, instead of letting playing drift into forcing.",
+        "Waiting until the lips feel tired means practising past the point of useful quality and training forced playing.",
+        "The decline is not felt while it happens, so stopping by the clock keeps the quality up and saves tomorrow's session.",
+        "Because fatigue lags behind loss of quality; the clock is more reliable than feel."
+      ],
+      "rationale": "A right answer says that feel is a late instrument - quality (pitch control, tone, accuracy) degrades before tiredness is noticed - so the block ends by the clock. The misconception it guards against is M3, practising until the lips fail because that feels like progress."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Long tones build lip endurance only when played softly, without tension and at moderate volume (Marcussen, The Horn Call); as volume rises, players substitute mouthpiece pressure for air volume, and pressure is what makes the sound forced and drains stamina.",
+      "distractors": {"c": "M5", "d": "M4"}
+    }
+  ]
+}

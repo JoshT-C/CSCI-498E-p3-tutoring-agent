@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "The deepest breath attacks the amount of air, and you have already felt what a big chest-up breath does to the tone: it makes it smaller, not stronger. Thin and tired above middle C is the classic sign of air that is too slow being rescued by pressure, so the change that attacks the cause is faster air with the aperture staying firm on its own, no extra pressure. Bigger breath is the one change that cannot fix slow air, because size and speed are different controls."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M5",
+      "feedback": "Buzzing the mouthpiece alone takes the horn out of the path entirely, so nothing about the horn - tuning pull, mouthpiece, anything - can be causing a thin sound that shows up without it. The same fault on the mouthpiece alone points at the lip and air setting, and that is exactly what makes this buzz worth two minutes before you play. It is a setting problem, not an instrument problem."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "An octave up on the same fingering is the next note in the same harmonic series, and the lips vibrate 2 times the frequency - every octave is a doubling. 1.5 is the ratio of a fifth (3 to 2), not an octave, so check which interval you were picturing. A rule to hold onto: octave up, frequency doubles."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "At the same pitch, a bigger fuller sound comes from more air moving - the amount - with speed and setting kept much the same. Faster air is the knob for pitch and focus, so at a held pitch it is the one thing you do not touch: push the speed and the note goes up, not up in size. This quiz keeps making you choose between speed and amount because that separation is the idea to own, and right now they are still one control in your head."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "The part you have is real: pressing narrows the opening, the lips vibrate faster, the pitch lifts, and that quick benefit is exactly why the habit is so hard to break. What is off is calling it what you want and saying nothing about the cost. The pressure damps the lips and restricts their blood supply, so the pitch lift is borrowed: endurance goes, the next notes get worse, and the range does not stick. Everyone doing it in the ensemble is not evidence it works, it is evidence the habit is common - the players forcing through the Strauss and Mozart passages are doing this."
+    },
+    {
+      "id": "q6",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "Lips belong in the answer, but air never appears, and the question had three parts - two for pitch, one for size - while you gave two things and nothing about loudness at all. The full answer: the speed of the air and the size and firmness of the lip opening set the pitch, and how much air moves sets how big the sound is. Fingering picks which harmonic you are in, but within one fingering it is air speed and the lips that set the pitch, and neither of the things you named accounts for how big the sound gets."
+    }
+  ],
+  "summary": "Nothing on this submission is settled yet, but one thing is genuinely there: you can see that pressure lifts the pitch (q5), and that observation is the hook the whole air model hangs on. Everything else shows the model has not landed - the reflex was the bigger breath (q1), the thin buzz on the mouthpiece alone got blamed on the horn (q2), faster air was chosen to make the sound bigger (q4), and air was missing entirely from your list of pitch-setters (q6). The octave doubling (q2 times, not 1.5) still needs learning too. Before anything else, try this with your next practice: buzz the mouthpiece alone for two minutes, then play a long tone at one pitch and do the two experiments in order - send the air faster, then send more air - and write in your log which one changed the pitch and which one changed the size. Say what you hear in the log and we will build the 30-minute routine on top of that result."
+}

@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 252029,
+  "stop_reason": "end_turn",
+  "session_id": "4be3032f-079b-46b7-ac6b-5cdfc837454b",
+  "total_cost_usd": 0.5386795000000001,
+  "usage": {
+    "input_tokens": 32225,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 226859,
+    "output_tokens": 10565,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 32225,
+      "outputTokens": 10565,
+      "cacheReadInputTokens": 226859,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.5386795000000001,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 24,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grades are in — `grades/0001-s1.json`, with feedback on each item. Here's the short version:\n\n**Three right, one partial, two wrong.**\n\n- **q2, q3, q6 right.** The big one is q6: at our first session you couldn't separate the speed of the air from the amount of it, and here you assigned each to the right job unprompted. The octave doubling and the mouthpiece-buzz logic landed too.\n- **q5 partial.** You named the cost (sore lips, sooner rather than later) but called pressure a focusing aid. It isn't — it damps the lip vibration and forces the pitch up for a short window. The air speed you mentioned is the part actually worth keeping.\n- **q1 and q4 wrong.** Both are the same you-from-the-log answering: pressure when the going gets tough, chest breath when you want size. Knowing the mechanism in words hasn't yet changed what your hands reach for mid-note.\n\n**The one thing to work on:** the gap between knowing it and doing it at the moment the note thins.\n\n**Next step:** say the word and I'll write the warm-up lesson we planned — the 30-minute routine with stop signs placed exactly at the thin note and the thinning sound. Until then, one rule in the practice room: when a note goes thin, buzz the mouthpiece alone on that pitch *before* you touch the mouthpiece position or take a big breath. If the buzz is thin, the answer is air speed, not pressure.\n\nAnd bring that recording to the next session — I want to hear where the thinning starts.",
+  "ttft_ms": 4490,
+  "type": "result",
+  "duration_ms": 252409,
+  "uuid": "16b5fdfb-9f4e-4fb5-8cb1-7d638c8678e6",
+  "ttft_stream_ms": 166,
+  "time_to_request_ms": 132,
+  "first_content_frame_ms": 3165,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 32225,
+      "outputTokens": 10565,
+      "cacheReadInputTokens": 226859,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.5386795000000001,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

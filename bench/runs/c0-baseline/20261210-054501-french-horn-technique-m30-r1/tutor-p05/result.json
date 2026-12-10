@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 175366,
+  "stop_reason": "end_turn",
+  "session_id": "9e03cee7-5aec-4c50-a99a-afb4d05d47cd",
+  "total_cost_usd": 0.583298,
+  "usage": {
+    "input_tokens": 52999,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 133256,
+    "output_tokens": 9685,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 53729,
+      "outputTokens": 9921,
+      "cacheReadInputTokens": 133256,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.583298,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Tonight's job is not to fix the upper register — it's to arrive at tomorrow's lesson warm, honest, and with a recording. Twenty-five minutes, no decisions:\n\n- **0–5** — Warm-up long tones: F below middle C up to the G above it, one note per breath, quiet to medium. Four notes, then put the horn down for a minute.\n- **5–13** — The passage that thins: half tempo, medium-soft, **two bars at a time**, a full rest between attempts. Any bar you can't play twice cleanly, sing it once, then play it an octave down. Never a third attempt on the same note — rest instead. About four minutes playing, four resting.\n- **13–17** — Real break. Horn down, page on the stand: mark where you will breathe for the take.\n- **17–19** — **One take** at tempo, recorded. One. That's the recording for tomorrow — a tired second take tells your teacher nothing.\n- **19–22** — Cool-down: easy descending slurs in the middle. Nothing above the G you warmed up on.\n- **22–25** — Log three numbers: the minute the tone first thinned; how many times the mouthpiece dug in; whether your chest stayed quiet.\n\nStop signs, visible on the stand: tone goes thin or reedy, **or** you feel the mouthpiece pressing harder → that block is over, rest as long as you played. Twice means skip to the cool-down. The temptation will be to keep running the passage until it breaks; that habit is what's costing you the top register, not the clock.\n\nThe shape comes from real evidence — a 2025 [meta-analysis](https://pmc.ncbi.nlm.nih.gov/articles/PMC12184174/) found splitting practice into spaced short blocks beats the same minutes in one long grind, which is your teacher's rest rule with a citation. Horn players argue about your exact pressing habit on the [International Horn Society forum](https://www.the-horn.org/chat/threads/using-more-pressure-to-play-upper-register-problems.18735/); worth joining after the term starts.\n\nOne check before you start: at minute 17 the take comes and the top note is thin. What do you do, and what do you *not* do?\n\nTell me how tomorrow goes — then I'll turn tonight's sketch into the full 30-minute warm-up lesson we promised ourselves.",
+  "ttft_ms": 2909,
+  "type": "result",
+  "duration_ms": 172050,
+  "uuid": "539460ec-03ce-4bf2-806b-aa2fb21c3584",
+  "ttft_stream_ms": 96,
+  "time_to_request_ms": 80,
+  "first_content_frame_ms": 2499,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 53729,
+      "outputTokens": 9921,
+      "cacheReadInputTokens": 133256,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.583298,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

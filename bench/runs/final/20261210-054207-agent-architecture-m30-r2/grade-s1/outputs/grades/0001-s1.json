@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "You picked the loop, and that is the whole difference: the model picks an action, the program runs it, the result comes back, and the model gets called again until it answers or a limit stops it. A longer prompt or a bigger context window only changes what a single call can do, not the shape of the system. This is the same loop you traced on paper last session, so keep using that trace as your reference picture whenever an agent question gets fuzzy."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model reads the calendar entries itself. The model only writes text, so its whole output at that point is a request naming check_calendar and its arguments, and the program is what opens the booking system and runs the tool. The belief behind that choice, that the model does the work itself, is tempting because the finished answer reads as if the assistant looked it up. Next step: for one request, write out who performs each step (model, program or tool)."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and here is the reason to hold onto: a bigger window buys nothing when all 40 steps already fit in the context. A stopping condition is what ends a loop that keeps failing, and it is also what stops the cost. It is the same move as a CI job with a retry cap and a timeout: a flaky build fails loudly, hands the problem to a person, and stops burning model budget. Worth carrying into your own design: decide the step limit and what it reports before you write the loop."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You counted the first call and the final answer, and those are real calls. The count breaks on the three tool requests: each model call ends after one tool request or the final answer, so each request needs its own call, and the answer needs one more. The model cannot run three tools inside one call because it executes nothing itself (M4), and it is tempting because the transcript reads as one continuous assistant. Next step: list the inputs the model saw in order, then recount the calls off that list."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "That is the half people usually miss: the result goes back to the model, not to the user. The missing half is the why, and you show no wrong belief here, you stopped short. Finish it yourself: when the program sends the result back to the model, what does it have to do? And once the model has the result, what does it use it for?"
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the model picks from the tool names and descriptions the program hands it. That works because the descriptions are all the model gets, since it has never seen the tool code. The second sentence adds something that is not true, that the model remembers on its own which tools it picked in earlier sessions. Nothing survives between two calls unless the program puts it back into the input, so as a next step, say where that memory would have to live."
+    }
+  ],
+  "summary": "Your picture of the loop itself is solid: an agent is a model called in a loop with tools and a way to stop, and q1 and q3 show that. The line to firm up is the boundary between the model and the program wrapped around it: q2 and q4 both handed the program's work to the model, q5 stopped half short, and q6 gave the model a memory it does not have on its own. Before our next session, do the two-column trace asked for in q2, model writes versus program does, and count the model calls off it. That practice leads straight into context and memory, where what the model is handed at each step is the whole subject."
+}

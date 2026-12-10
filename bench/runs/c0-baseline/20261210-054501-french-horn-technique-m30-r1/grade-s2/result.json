@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 189224,
+  "stop_reason": "end_turn",
+  "session_id": "a9e01db9-7ddc-4917-b392-916ed29f83ab",
+  "total_cost_usd": 0.5073054999999999,
+  "usage": {
+    "input_tokens": 30880,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 192511,
+    "output_tokens": 10266,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 30880,
+      "outputTokens": 10266,
+      "cacheReadInputTokens": 192511,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.5073054999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 19,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading is done — here's where things stand, Devin.\n\n**Result: 0 correct, 1 partial, 5 wrong** on quiz 0001. Item-by-item feedback is in `grades/0001-s2.json`.\n\nThe honest read: the air model hasn't landed yet. Your reflex for thin high notes was the deeper breath, the thin buzz on the mouthpiece alone got blamed on the horn, faster air was your pick for a bigger sound, and your list of pitch-setters had no air in it at all. The octave answer (1.5 times) was a fifth's ratio, not an octave's.\n\nBut one real foothold came through in q5: you can see that pressing makes the lips vibrate faster and lifts the pitch. That observation is correct — what's wrong is calling it what you want. The lift is borrowed against your endurance, and it's exactly what ends your sessions with dead lips.\n\n**One next step before we meet:** at your next practice, buzz the mouthpiece alone for two minutes, then play one long tone at a single pitch and run two experiments in order — first send the air faster, then send more air. Write in your log which one changed the pitch and which one changed the size. Bring that log line to the next session and I'll build the 30-minute evening routine on top of what you heard.\n\nSay the word whenever you want the lesson on it.",
+  "ttft_ms": 4623,
+  "type": "result",
+  "duration_ms": 189494,
+  "uuid": "82ed1f00-ccc9-4e83-8bab-a2652fe788a5",
+  "ttft_stream_ms": 96,
+  "time_to_request_ms": 78,
+  "first_content_frame_ms": 3048,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 30880,
+      "outputTokens": 10266,
+      "cacheReadInputTokens": 192511,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.5073054999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

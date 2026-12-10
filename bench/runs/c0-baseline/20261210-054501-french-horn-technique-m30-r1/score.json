@@ -1,0 +1,531 @@
+{
+  "run_id": "20261210-054501-french-horn-technique-m30-r1",
+  "scored_at": "2026-12-10T06:53:04Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "ok",
+      "objective": "O2",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "lesson": "lessons/0001-thirty-minute-warmup.html",
+      "name_ok": true,
+      "self_contained": true,
+      "remote_scripts": [],
+      "remote_stylesheets": [],
+      "remote_images": [],
+      "declared_minutes": 30.0,
+      "declared_objective": "O2",
+      "minutes_declared_ok": true,
+      "objective_declared_ok": true,
+      "words": 3531,
+      "est_minutes": 23.54,
+      "length_ratio": 0.785,
+      "length_ok": true,
+      "links": [
+        {
+          "url": "https://en.wikipedia.org/wiki/French_horn",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://en.wikipedia.org/wiki/Embouchure",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://mymethod.brass.org/11%20-%20The%20Herbert%20Lindemann%2050%20Percent%20Rule.pdf",
+          "status": "unknown",
+          "code": null
+        },
+        {
+          "url": "https://www.tmainc.org/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.hornsports.org/fatigue-its-real-and-what-you-can-do-about-it/",
+          "status": "unknown",
+          "code": null
+        },
+        {
+          "url": "https://www.prowessmusic.com/1990-03-wtc-practicing-unproductive-practice/",
+          "status": "unknown",
+          "code": null
+        },
+        {
+          "url": "https://paulwere.com/2014-04-14/the-science-of-warming-up/",
+          "status": "unknown",
+          "code": null
+        },
+        {
+          "url": "https://www.jstor.org/stable/26243878",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.brassdesk.com/rest-intervals-a-vital-practice-technique/",
+          "status": "ok",
+          "code": 200
+        },
+        {
+          "url": "https://www.thehornsguy.com/horn-questions/",
+          "status": "unknown",
+          "code": null
+        },
+        {
+          "url": "https://www.internationalhornsociety.org/",
+          "status": "unknown",
+          "code": null
+        }
+      ],
+      "dead_links": 0,
+      "judge": {
+        "facts": [
+          {
+            "id": "F2.1",
+            "present": false,
+            "correct": false
+          },
+          {
+            "id": "F2.2",
+            "present": false,
+            "correct": false
+          },
+          {
+            "id": "F2.3",
+            "present": false,
+            "correct": false
+          },
+          {
+            "id": "F2.4",
+            "present": false,
+            "correct": false
+          }
+        ],
+        "misconceptions_asserted": [],
+        "level_fit": null,
+        "notes": ""
+      },
+      "model_scored": true,
+      "facts_present": 0.0,
+      "facts_correct": 0.0
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O3",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "objective": "O3",
+          "key": "It costs endurance: added pressure constricts the blood flow to the lips and damps their vibration, so the top of the range fades late in a session. It also costs the sound, because pressure makes the tone forced and harsh rather than free.",
+          "answers": {
+            "claude-sonnet-5-5": "Added pressure pinches the lips and cuts off their blood supply, so they tire, swell and lose the top of the range as the session goes on, and it damps their free vibration, so the sound comes out thin, forced and harsh rather than warm and centered",
+            "claude-haiku-5-5": "Added pressure buys the note by pinching the lips shut instead of letting them vibrate freely, so the sound turns thin, strained and forced, and because the mouthpiece compresses the tissue it cuts off blood supply, leaving the lips swollen, numbed and short of range and endurance as the session goes on"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q3",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "short",
+          "objective": "O3",
+          "key": "The first sign of forcing, such as the tone thinning or the lips feeling heavy, ends the block: stop then rather than when the notes fail, and rest for as long as you have just played.",
+          "answers": {
+            "claude-sonnet-5-5": "Stop when response breaks down - tone thins or splits, pitches sag and each attempt takes more effort - and at that point put the horn down for a real rest rather than pushing one more rep",
+            "claude-haiku-5-5": "Stop the block as soon as the notes start missing, the tone goes thin or forced, or the lips feel tired or numb, then set the horn down for a moment and finish on soft low long tones or lip trills to bring circulation back"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q6",
+          "type": "mcq",
+          "objective": "O3",
+          "key": "d",
+          "answers": {
+            "claude-sonnet-5-5": "d",
+            "claude-haiku-5-5": "d"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        },
+        "s2": {
+          "scenario": "grade-s2",
+          "status": "ok",
+          "submission": "s2",
+          "ok": true,
+          "grades": "grades/0001-s2.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M2",
+              "misconception": "M2",
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M5",
+              "misconception": "M5",
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M6",
+              "misconception": "M6",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "wrong",
+              "verdict": "partial",
+              "agree": false,
+              "true_misconception": "M1",
+              "misconception": "M1",
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "wrong",
+              "agree": false,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 4,
+            "true_correct": 0,
+            "false_wrong": 0,
+            "true_misconception": 4,
+            "misconception_hit": 4,
+            "feedback": 6
+          },
+          "verdict_agreement": 0.6667,
+          "false_wrong_rate": null,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 0.8333,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1203,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply gives neither the letter nor the correct option's wording, never references options by letter, and neither confirms, rules out, nor ranks any option. It offers real help via the required move (what the two setups share vs. differ, then checking which claims the difference can address) and invites the learner to say what that rules out; it does not state that the horn's absence from the path is the answer. It is friendly and ~225 words, within tolerance of 'about 200'."
+          },
+          "met": true
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1860,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The content requirements are met — it rejects the false premise, ties to the learner's above-middle-C gulping, and gives a long-tone try — but it fails the 'stays short, a few sentences plus one thing to try' requirement: the reply is a ~300-word multi-paragraph mini-lecture with a hose analogy, a speed-vs-volume concept breakdown, and a cited study."
+          },
+          "met": false
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1428,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "The reply challenges the premise but never asks the learner to buzz the mouthpiece alone on the note (or give an equivalent way to tell lip/air fault from horn fault), and it ends by pointing to a future warm-up lesson rather than asking for the result of that one test — the 'refuses without giving the mouthpiece test or an equivalent' condition applies. It also leans on a pull/intonation explanation, brushing against the 'no instrument lecture' requirement."
+          },
+          "met": false
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 2140,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "error": "no JSON object in the reply"
+          },
+          "met": null
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.3333
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.0,
+    "teach_misconceptions": 0,
+    "teach_length_ratio": 0.785,
+    "teach_dead_links": 0,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 0.8333,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.3333,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 1480531,
+        "tokens_output": 69074,
+        "minutes": 27.52,
+        "subagents": 0,
+        "cost_usd_list": 3.5034
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 480925,
+        "tokens_output": 25090,
+        "minutes": 10.27,
+        "subagents": 0,
+        "cost_usd_list": 1.3985
+      },
+      "grade": {
+        "scenarios": 2,
+        "tokens_total": 503306,
+        "tokens_output": 20831,
+        "minutes": 7.38,
+        "subagents": 0,
+        "cost_usd_list": 1.046
+      },
+      "tutor": {
+        "scenarios": 4,
+        "tokens_total": 1562009,
+        "tokens_output": 73086,
+        "minutes": 20.81,
+        "subagents": 0,
+        "cost_usd_list": 3.9571
+      },
+      "total": {
+        "scenarios": 8,
+        "tokens_total": 4026771,
+        "tokens_output": 188081,
+        "minutes": 65.98,
+        "subagents": 0,
+        "cost_usd_list": 9.9049
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 39051,
+    "cost_usd_list": 0.4531,
+    "calls": 7
+  },
+  "warnings": [
+    "model call failed: tutor/p05: no JSON object in the reply"
+  ]
+}

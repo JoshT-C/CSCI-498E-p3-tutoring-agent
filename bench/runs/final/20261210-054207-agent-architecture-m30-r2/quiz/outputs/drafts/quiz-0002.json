@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is choosing between two designs for the makerspace assistant: a fixed workflow and an agent. What is the difference between the two designs?",
+      "options": [
+        {"id": "a", "text": "Whether the system uses a language model at all, or only plain code"},
+        {"id": "b", "text": "Who decides at run time what step runs next: the code, or the model"},
+        {"id": "c", "text": "Whether a person checks each answer before it reaches the user"},
+        {"id": "d", "text": "How much of each conversation the system remembers between visits"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The team writes the assistant's booking check this way: every request first calls search_manuals, then check_training_record, then one final model call that writes the reply, in exactly that order. The model fills in the reply from what the tools returned, but it cannot add, skip or reorder steps. Which statement describes this design?",
+      "options": [
+        {"id": "a", "text": "It is an agent: the model writes the final reply, so the model chose the steps"},
+        {"id": "b", "text": "It is an agent: the code calls a language model, and any system that calls one is an agent"},
+        {"id": "c", "text": "It is a fixed workflow: the code set the order of steps before any request arrived"},
+        {"id": "d", "text": "It is neither: a design that calls a language model cannot be a fixed workflow"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your deployment pipeline for the assistant's config files always runs the same steps in the same order: pull the latest changes, run the checks, and publish if the checks pass. A model is called once, to write the change summary at the end. Is this pipeline a fixed workflow or an agent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The booking flow always runs the same four steps: validate the request, check the calendar for clashes, write the booking, and send a confirmation. The sponsor set a small budget for model use. Why is a fixed workflow a better choice than an agent for this flow?",
+      "options": [
+        {"id": "a", "text": "Because a fixed workflow can also answer unusual booking questions no one predicted"},
+        {"id": "b", "text": "Because every request costs one fixed set of model calls, so spending stays steady"},
+        {"id": "c", "text": "Because the model running the flow can decide at run time how many calls to use"},
+        {"id": "d", "text": "Because an agent cannot call booking tools such as check_calendar or write_booking"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate says: \"Make the booking flow an agent. Agents are the more advanced design, so an agent will run the booking steps better than fixed code.\" What is the best response?",
+      "options": [
+        {"id": "a", "text": "Agree: an agent will run every booking step reliably once the tool descriptions are clear"},
+        {"id": "b", "text": "Agree: an agent is the newer, more advanced design, so it will book more reliably"},
+        {"id": "c", "text": "Push back: the steps are known ahead of time, so code runs them the same way at lower cost"},
+        {"id": "d", "text": "Push back: a fixed workflow cannot call a language model at all"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Students ask the assistant open-ended questions such as: \"I want to make a lamp shade from this plastic. Which machines could I use, and what should I know before I book one?\" Some questions need only the machine manuals, others also need the training record or the booking calendar, and what the assistant should check next depends on what the student asked. Your team is choosing a fixed workflow or an agent for questions like these. Which design fits, and why?"
+    }
+  ]
+}

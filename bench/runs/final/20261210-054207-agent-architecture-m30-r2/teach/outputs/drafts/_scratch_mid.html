@@ -1,0 +1,359 @@
+  <section id="warm-up">
+    <h2>Warm-up <span class="section-time">2 min</span></h2>
+    <p>You traced this request on paper in the agent-loop session, and that session left two items unchecked. Both come back today, so pull the loop out of memory first rather than reading about it.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Reconstruct one lap of the agent loop for the laser cutter question. Name what happens, in order. Then answer the harder question: at step 5, does the model still remember step 1?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>A lap runs like this. The model is given the goal and the list of tools. It asks for one action. Your program runs that tool, and sends the result back as the next input. The loop repeats until the model writes an answer, or a limit stops it.</p>
+        <p>Now the two unchecked items. Your program runs the tool; the model only names it. And each lap is a separate call, so at step 5 the model does not remember step 1. It keeps nothing between calls. If step 1 is visible at step 5, then something outside the model held it and sent it back. Today that something gets a price.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>1. The window is a budget, and tokens are its currency <span class="section-time">3 min</span></h2>
+    <p>A <dfn>token</dfn> is one step of text. It is the chunk the model reads and writes at a time, and it is the unit that both the window and the bill are measured in. There is no fixed size in words, because a tokenizer is a per-model lookup table rather than a rule, and different models cut the same request into different numbers of pieces.</p>
+    <p>The <dfn>context window</dfn> is all the text a language model can reference in one generation (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>). Think of it as working memory, not as training memory. Nothing outside that window exists for the model while it writes.</p>
+    <p>So count the request honestly. Everything in it counts against the limit, and you pay per token coming in as well as going out. The system prompt counts. The tool definitions count. Every earlier message counts. Every tool result you send back counts. So does the output.</p>
+    <p>Your logging service is the same shape. It bills per line ingested, so shipping the whole log every minute costs you the whole log every minute. Pasting all 400 pages of a machine manual into every call is that mistake with different nouns. The manual does not get cheaper because your agent needs it.</p>
+    <p>And the bill follows the window, which is where your sponsor's budget bites. A four-step loop is not one request; it is four requests, and the later ones carry more text than the first. Call 5 sends call 1's text plus four more blocks, so your cost per question grows with the length of the run, not with the size of the question.</p>
+    <p>Measure before you send, rather than reading the size off a bill afterward. The count-tokens endpoint returns an estimate of a request's tokens, and counts like that are how you manage cost and rate limits in advance. Tokenizers differ by around 30 percent between models, so measure with the model you actually pick, not with a number from a neighbouring model (<a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Token counting</a>).</p>
+    <p>Rule of thumb: treat the window like a memory budget in a hot loop. Ask what this call needs, count it, then send it. Two questions do most of the work. Would the answer change if this text were there? Would the answer be wrong if it were not? If neither is true, you are paying for decoration at the same rate as for the useful text.</p>
+    <aside class="note">The exception to the habit. When the whole job is one short question and a fixed 20-page manual, pre-packing is often the cheaper design, because it skips a tool round trip. Budgeting is a habit, not a rule that always cuts. Know which case you are in before you trim.</aside>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your assistant answers one student question with a four-step loop. In the final call, which parts count against the context limit and the bill?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Only the newest question is new text, and it is tempting to think the rest is free because it was already paid for. Every earlier message and tool result is re-sent, so it is charged again in this call.">Just the student's new question, since the earlier steps were paid for already</button></li>
+        <li><button type="button" data-correct="false" data-why="Output is charged, but it is not the only charge. The whole request is billed as input, and on a long run the input is usually the larger half.">Only the answer the model writes out, because that is the new text</button></li>
+        <li><button type="button" data-correct="true" data-why="All of it. The system prompt, the tool definitions, every earlier message, every tool result, and the output all count against the limit and all are charged as input or output tokens.">The system prompt, tool definitions, all earlier messages and tool results, and the output</button></li>
+        <li><button type="button" data-correct="false" data-why="The tool definitions are text in the request like everything else, and on an assistant with few tools and short messages they can be the largest block you send.">Everything except the tool definitions, since those are configuration rather than content</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Every block in the request counts toward the limit, and the request is billed as input. Treat the tool definitions and the history as part of the price of every call.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>2. Between steps: the program resends, the model keeps nothing <span class="section-time">3 min</span></h2>
+    <p>Here is what your loop does at the model boundary, one call at a time. Each lap is a separate call. The model is stateless across calls: when one call ends, the model holds nothing. So your program rebuilds the window from scratch every lap. It re-sends the system prompt, the tool definitions, every earlier question, every earlier tool result, and the new result. The docs put it as each turn's input being all previous history plus the new message (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>). That is a description of the request you build, not of a model with memory.</p>
+    <p>This is the stateless HTTP service you already know. A web service keeps nothing between requests, so the client sends its session state on every request. Swap the nouns and it is your agent. Your program is the client, the model is the stateless service, and the context window is the session state carried in every request. Nothing is remembered by the service between calls, however often you call it.</p>
+    <p>Figure 1 shows the two ends of one run. The blocks on the right are not leftovers from the left; they are a new shipment.</p>
+    <figure>
+      <svg viewBox="0 0 640 250" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The same history blocks reappear as new text at call 5</title>
+        <defs>
+          <marker id="arrow1" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g style="fill: var(--accent-soft); stroke: var(--accent)" stroke-width="1.5">
+          <rect x="20" y="44" width="232" height="162" rx="10"/>
+          <rect x="388" y="44" width="232" height="162" rx="10"/>
+        </g>
+        <g style="fill: var(--code-bg); stroke: currentColor" stroke-width="1.2">
+          <rect x="36" y="62" width="200" height="28" rx="4"/>
+          <rect x="36" y="98" width="200" height="28" rx="4"/>
+          <rect x="404" y="62" width="200" height="28" rx="4"/>
+          <rect x="404" y="98" width="200" height="28" rx="4"/>
+          <rect x="404" y="134" width="200" height="28" rx="4"/>
+          <rect x="404" y="170" width="200" height="28" rx="4"/>
+        </g>
+        <rect x="36" y="134" width="200" height="52" rx="4" fill="none" stroke="currentColor" stroke-width="1.2" stroke-dasharray="5 4"/>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+          <text x="136" y="81">system prompt</text>
+          <text x="136" y="117">question</text>
+          <text x="504" y="81">system prompt</text>
+          <text x="504" y="117">question</text>
+          <text x="504" y="153">steps 1 to 4</text>
+          <text x="504" y="189">new result</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="15" text-anchor="middle" style="fill: var(--muted)">
+          <text x="136" y="165">at the end of this</text>
+          <text x="136" y="184">call: nothing kept</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="16" text-anchor="middle">
+          <text x="136" y="32">Call 1</text>
+          <text x="504" y="32">Call 5</text>
+          <text x="320" y="112">program</text>
+          <text x="320" y="132">re-sends</text>
+        </g>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <line x1="256" y1="125" x2="380" y2="125" marker-end="url(#arrow1)"/>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Notice that the history block reappears at call 5. Nothing carried over on its own: your program sent it again, and it was counted and charged again.</figcaption>
+    </figure>
+    <p>That re-send is what makes the loop work with a model that remembers nothing. The model does not need to remember step 2, because step 2's text is in front of it again at step 5. It re-reads a copy, freshly sent.</p>
+    <p>Two claims to keep straight. The model's weights cannot change during inference, so nothing about your makerspace gets learned into the model by practising on it. And the history is not a summary in the model's head. It is literal text, taking tokens, in the request you build.</p>
+    <p>The practical rule: the model's memory is your program's data structure. Whatever you put in the list you send is what the model knows this turn. Whatever you leave out is invisible, no matter how clearly it was reasoned two steps ago.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>By call 9 of a long run, has the model seen step 2's tool result once or many times? And what makes it visible there?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Once fits how memory feels from the inside, but inference leaves no trace in the weights. The result has been in front of the model on every later call, because your program put it there again.">Once. The model read it and filed it away, and it is part of the model now</button></li>
+        <li><button type="button" data-correct="false" data-why="The calls do get longer, but not because the model accumulates anything. Each is a fresh call with a bigger request, and the size is the cost, not a gain in understanding.">Many times, because each call adds a little memory to the model as the loop runs</button></li>
+        <li><button type="button" data-correct="true" data-why="Many times, as re-sent text. Your program rebuilds the window with step 2's result in it, and that text is the only reason the model can use it at call 9.">Many times. Your program re-sends step 2's result as text in every later request</button></li>
+        <li><button type="button" data-correct="false" data-why="This is the retrieval picture, and the model is the wrong actor. It cannot go and look; it sees what your program puts in the window.">Once, unless the model asks to look at step 2 again with a tool</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Many times, and your program is the reason. Each call is a fresh call whose input is all previous history plus the new message, so step 2's result has been re-sent as text on every later call.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>3. Context rot: more window is not more understanding <span class="section-time">2.5 min</span></h2>
+    <p>Now the part that surprises most people. A bigger window does not buy more understanding. Attention is a finite budget: while the model writes, it has to weigh every token in the window against every other one. That weighing grows far faster than the text does, since doubling the tokens roughly quadruples the pairs to weigh (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</p>
+    <p>This is where the term <dfn>context rot</dfn> comes from. It means attention spread thin across a long window, not the model forgetting something. Recall of what is already inside the window gets less reliable as the window fills. A fact sitting at token 80,000 of a 100,000-token request is in view, and can still be used badly (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</p>
+    <p>Your rehearsal room shows it. Sit six separate lines at once and you hear none of them well, even though all six are sounding. Drop five and the line you keep comes alive. The extra lines were never help; they were competition for the same attention.</p>
+    <p>The music stand makes it concrete. A photocopy of the whole library sits there, and the one open page still helps more. Your assistant's window is the stand, and the manual pages are the parts.</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>A bigger window means better answers.</strong> It is tempting because a bigger window is a real ceiling: it lets a job fit that would not fit at all. The error is treating fitting as the goal. Suppose your team buys a model with a much larger window and packs the whole manual into every call. The tokens are all in view, the request costs more, each call is slower, and the torque spec on page 47 is now one line among thousands. The bigger window made the job possible. It did not make the answer more reliable.</p>
+    </div>
+    <p>Rule of thumb: context is a spotlight, not a shelf. A shelf holds everything you own. A spotlight is brighter the smaller its circle, and what falls outside it is not in the performance. Put the smallest text that answers the question inside the circle, and let everything else wait outside.</p>
+    <p>The exception is real too. When a step genuinely needs several pages at once, a larger window is the right tool. The claim is only that room and reliability are different quantities, and buying one does not buy the other.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your team decides to paste all 120 pages of the laser manual into every call, so the answer is always available. Against loading one page when needed, what does that change?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="You do save the retrieval step, which is why this is tempting. But 120 pages are now input on every call, so the saving is small and the cost is on every step.">Cheaper and faster, since the assistant never has to fetch a page</button></li>
+        <li><button type="button" data-correct="false" data-why="The limit is one constraint, not the only one. Text inside the limit still has to be weighed against every other token, which is where reliability drops.">No real change, because the pages fit inside the window limit</button></li>
+        <li><button type="button" data-correct="true" data-why="Costlier and slower for sure, and the accuracy claim does not follow. Attention now spreads over 120 pages every call, so the one line you need can be in view and still missed.">Costlier and slower, with no promise of a better answer, since attention must weigh all 120 pages</button></li>
+        <li><button type="button" data-correct="false" data-why="Nothing about the window gives the model a way to rank pages. Which page matters is decided by your index, your retrieval, or the model's guess.">Better answers, because more relevant context can only help a model</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. More text raises cost and time, and it can lower reliability, because attention has to weigh every token against every other. The exception stands: when several pages are truly needed together, the bigger window is correct.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>4. When the window fills: compaction and tool-result clearing <span class="section-time">3.5 min</span></h2>
+    <p>So the window fills. Overflow is a defined event, not a crash, and your program decides what to give up. Every option loses something, and two of them have names.</p>
+    <p><dfn>Compaction</dfn> means summarizing the contents of the window and reinitiating a new window with that summary (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>). You keep the thread of the task. You lose the verbatim text underneath it, and that is exactly where a spec number or a booking id sits.</p>
+    <p><dfn>Tool-result clearing</dfn> drops old tool outputs while the reasoning built on them stays. The manual page from step 3 has already been read and quoted, so its 24,000 tokens can go while the sentence "page 47 gives 4.5 Nm" stays. The docs list both, with context editing as the version that clears results as they age out (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</p>
+    <p>Log rotation is the same trade, and you already run it. Raw lines roll off the end, and the incident summary stays in the ticket. The on-call handoff keeps the decisions and the open risks, not every command typed. Nobody calls the handoff a copy of the log.</p>
+    <p>The budget argument is the one from Section 1. Compaction cuts the size of everything that follows, so it can save money on a long run. Clearing an old 24,000-token manual page saves those tokens on every remaining call, which is why it is usually the first thing to go.</p>
+    <p>There is a third lever, and it is not a mitigation. Pick a model with a larger window, or cut the request so the loop fits without either trade. Both are legitimate. Compaction and clearing are what you reach for when the job is genuinely longer than the room.</p>
+    <p>The exception: neither mitigation helps while you are under the cap, and both hurt early. Do not compact a five-call job that fits. Rule of thumb: choose the trade before the emergency, and write the summary template while you still have the details to check it against.</p>
+    <p>Now watch one run fill up. Press the button. The blocks are the text your program re-sends each step, and the bar is the running total against a 100,000-token limit. Past step four the total crosses the limit, and you will see what compaction clears and what it keeps.</p>
+    <figure>
+      <svg id="stepper1-svg" viewBox="0 0 640 376" role="img" aria-labelledby="stepper1-title" style="background: var(--code-bg)">
+        <title id="stepper1-title">The context window filling up, then being compacted</title>
+        <g font-family="system-ui, sans-serif" font-size="17">
+          <text x="40" y="26" style="fill: var(--muted)">Window use</text>
+          <text id="stepper1-total" x="150" y="26">0 / 100,000 tokens</text>
+          <text id="stepper1-phase" x="600" y="26" text-anchor="end" style="fill: var(--accent)">before the first call</text>
+        </g>
+        <rect x="40" y="38" width="560" height="20" rx="4" style="fill: var(--bg); stroke: currentColor" stroke-width="1.5"/>
+        <rect id="stepper1-bar" x="40" y="38" width="0" height="20" rx="4" style="fill: var(--accent)"/>
+        <line x1="600" y1="30" x2="600" y2="66" style="stroke: var(--warn)" stroke-width="3"/>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="40" y="80" width="560" height="226" rx="8"/>
+        </g>
+        <g id="stepper1-blocks"></g>
+        <g font-family="system-ui, sans-serif" font-size="18">
+          <text id="stepper1-step" x="40" y="334">Step 0 of 7: press Add the next step.</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="15">
+          <text id="stepper1-cap1" x="40" y="356" style="fill: var(--muted)">Each block is text your program re-sends on every later call.</text>
+          <text id="stepper1-cap2" x="40" y="374" style="fill: var(--muted)"> </text>
+        </g>
+      </svg>
+      <div style="display: flex; gap: 0.75rem; align-items: center; margin-top: 0.75rem; flex-wrap: wrap">
+        <button id="stepper1-add" type="button" style="font: inherit; font-size: 0.95rem; padding: 0.5rem 1rem; border: 1px solid var(--rule); border-radius: 6px; background: var(--accent-soft); color: var(--text); cursor: pointer">Add the next step</button>
+        <button id="stepper1-reset" type="button" style="font: inherit; font-size: 0.95rem; padding: 0.5rem 1rem; border: 1px solid var(--rule); border-radius: 6px; background: transparent; color: inherit; cursor: pointer">Start over</button>
+      </div>
+      <figcaption>Figure 2. The window fills with re-sent blocks, then compaction replaces the earlier steps with one summary block. What to notice: after the cap, the oldest tool results are gone and the summary is the only trace of them, so any number the summary left out is unrecoverable.</figcaption>
+    </figure>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Match each mitigation to what it gives up. Which one trades away the exact wording you may need in the very next step?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="A summary is a rewriting, so the verbatim text under it is gone. This is why compaction is not lossless: the spec you did not think to summarize is no longer anywhere the model can see it.">Compaction: the verbatim detail under the summary</button></li>
+        <li><button type="button" data-correct="false" data-why="Clearing loses whole old results, not the wording inside the current one. The reasoning that quoted them stays, so this trade costs you the ability to re-read them.">Tool-result clearing: the verbatim detail under the summary</button></li>
+        <li><button type="button" data-correct="false" data-why="This removes nothing, so it loses nothing inside the window. It only moves the ceiling, and it moves the bill with it.">A bigger window: the verbatim detail under the summary</button></li>
+        <li><button type="button" data-correct="false" data-why="The oldest whole turns are what a simple truncation drops, which is a third option and rougher than either named mitigation.">Cutting the oldest turns whole: the verbatim detail under the summary</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Compaction. It gives up the verbatim detail under the summary. Tool-result clearing gives up old tool outputs, and a bigger window gives up nothing inside the window, only money.</p>
+      </details>
+    </div>
+    <div class="check" data-check>
+      <span class="label">Check yourself, inside the stepper</span>
+      <p>Run the stepper to step 5, the compaction step. What does the window hold at that moment?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The summary replaced the earlier blocks rather than sitting alongside them. Steps 1 to 4 survive only as what the summary kept.">The full history, plus a summary block added on top of it</button></li>
+        <li><button type="button" data-correct="true" data-why="Prompt, tools, summary, and the newest step. That is the trade in one screen: room for more steps, paid for with the text of the old ones.">The prompt, the tools, a summary block, and the newest step's blocks</button></li>
+        <li><button type="button" data-correct="false" data-why="The prompt and tool definitions survive, because they are rebuilt by your program rather than summarized by it. What goes is the old conversation and the old results.">Only the summary, since it now stands in for everything else</button></li>
+        <li><button type="button" data-correct="false" data-why="Nothing is moved into the model. Compaction changes the request, and the weights are the same on every call.">A compressed version of the results, stored inside the model between calls</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Prompt, tools, a summary block, and the newest step. The old tool results were cleared, and the summary is the only trace left of them.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>5. Between sessions: frozen weights, empty window <span class="section-time">2.5 min</span></h2>
+    <p>Zoom out from one run to two sessions. Inside the model, nothing changed. A model's weights are fixed when training ends, and inference cannot alter them, so a hundred conversations with your students do not add one fact to the weights. The only thing that changes them is retraining, which your team is not doing (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>).</p>
+    <p>A new session also starts with an empty window. Monday's session has no memory of Friday's booking chat, because there is no place between calls for that memory to live. Whatever is not written somewhere else is gone for good.</p>
+    <p>You already enforce this rule with containers. Restart one and its in-memory state is wiped; only what reached the persistent volume survives. Your assistant's in-memory state is the context window. So Sam's training status has to be a file or a database row, the volume, and not a memory of the model (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>).</p>
+    <p>Anything written outside the model, so a later session can read it, is what the docs call a state artifact. Their advice is to design these so a new session recovers fast, which means a reader with no memory of today can find where the work stands. The CoALA framework says the same thing in framework terms: memory is a separate component of an agent, with actions taken on it, not a side effect of the model (<a href="https://arxiv.org/abs/2309.02427">Cognitive Architectures for Language Agents</a>).</p>
+    <div class="box misconception">
+      <span class="label">A common mix-up</span>
+      <p><strong>The model learned from my session.</strong> This feels true, because the assistant really does get better as a conversation goes on, and your team will watch it happen. That improvement is the window getting fuller, not the model changing. Ask the same assistant the Friday question in a fresh session on Monday, and it has to look the training status up again. The knowledge your team gained lives in your files and your logs, and only there.</p>
+    </div>
+    <figure>
+      <svg viewBox="0 0 640 330" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Three places information can live for an agent</title>
+        <defs>
+          <marker id="arrow2" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke-width="1.5">
+          <rect x="20" y="40" width="176" height="104" rx="8" style="stroke: var(--muted)" stroke-dasharray="6 4"/>
+          <rect x="352" y="40" width="176" height="104" rx="8" style="stroke: var(--accent)"/>
+          <rect x="196" y="222" width="248" height="100" rx="8" style="stroke: var(--ok)"/>
+          <line x1="200" y1="92" x2="344" y2="92" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <line x1="272" y1="148" x2="272" y2="216" stroke="currentColor" marker-end="url(#arrow2)"/>
+          <line x1="368" y1="216" x2="368" y2="152" stroke="currentColor" marker-end="url(#arrow2)"/>
+        </g>
+        <g font-family="system-ui, sans-serif" text-anchor="middle">
+          <text x="108" y="74" font-size="18">Frozen weights</text>
+          <text x="108" y="100" font-size="15" style="fill: var(--muted)">same at every call</text>
+          <text x="108" y="122" font-size="15" style="fill: var(--muted)">no arrow back in</text>
+          <text x="440" y="74" font-size="18">Context window</text>
+          <text x="440" y="100" font-size="15" style="fill: var(--muted)">rebuilt every call</text>
+          <text x="440" y="122" font-size="15" style="fill: var(--muted)">gone when it ends</text>
+          <text x="320" y="256" font-size="18">External store</text>
+          <text x="320" y="282" font-size="15" style="fill: var(--muted)">files, database, index</text>
+          <text x="320" y="304" font-size="15" style="fill: var(--muted)">survives every restart</text>
+          <text x="116" y="76" font-size="15">training only</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="15">
+          <text x="264" y="184" text-anchor="end">written by notes</text>
+          <text x="380" y="184">loaded by retrieval</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Notice that the only arrow into the window is loaded by retrieval, and the only arrow out that lasts is written by notes. The weights box takes input from training alone, so nothing you do at runtime can change it.</figcaption>
+    </figure>
+    <p>Design note for your team: write those files for a reader with no memory of today. A booking row that needs last night's chat to be understood is not a state artifact. It is a note to yourself.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your assistant restarts overnight. Which of these are still there tomorrow morning?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The conversation was the context window, and the window is emptied when the session ends. Nothing in the model held on to it.">Today's whole conversation, since the model read it many times</button></li>
+        <li><button type="button" data-correct="false" data-why="The model worked it out as text, in a window that is now empty. Whatever the model reasoned is only there if your program wrote it somewhere.</button></li>
+        <li><button type="button" data-correct="false" data-why="Confidence is generated text, not a record. A model that has worked something out still starts the next session with an empty window.">What the model worked out about Sam, including its confidence in the answer</button></li>
+        <li><button type="button" data-correct="true" data-why="Anything your program wrote to disk or to the database is there, because your program reads it back into a new window. That is the only persistence available to you.">The manual on disk, the training-status file, and the rows written to the booking database</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The files and the database rows. The conversation and anything the model reasoned out are gone, because the weights are frozen and the window starts empty.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>6. Retrieval as memory: carry pointers, load pages just-in-time <span class="section-time">3 min</span></h2>
+    <p>Retrieval is how you stop paying for text you have not needed yet. Keep <dfn>lightweight identifiers</dfn> in the window: file names, paths, and a one-line index of each manual and its sections. Then use <dfn>just-in-time retrieval</dfn>, which means loading a passage at the moment the question needs it, instead of packing it in up front. That is the article's central move, and the reason it beats pre-packing full contents (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>).</p>
+    <p>The 300-page manual never enters the window. Its index does, and one page follows when a question needs it. Your identifiers are pointers, and pointers are cheap.</p>
+    <p>This is grep, and you already know it. You do not paste a 2 GB log into a page to find one error line; you grep for the line and print it. Grep fits when you already know the file name or the exact string, and your index is what gives you that knowledge. <em>What is the laser tube's listed service life?</em> names the spec, so a grep on that string in the manual file is enough.</p>
+    <p>Fuzzy questions do not name the file. <em>Why is my cut leaving ridges along the edge?</em> could live in the focus section, the lens section, or the material notes, and nobody names the section when they ask it. For that you add a <dfn>passage store</dfn>: the manual is cut into passages, and each passage is turned into a list of numbers called an <dfn>embedding</dfn>, chosen so that similar text lands near similar text. A <dfn>retriever</dfn> matches the question against that index and hands back the closest page, no file name required.</p>
+    <p>The paper that named this pattern calls it <dfn>retrieval-augmented generation</dfn>, RAG, and pairs the model's frozen weights with that external store. Two of its properties are the ones your team will care about. The store can be corrected without touching the model, so when the ergo's belt spec changes you update the file, not the weights. And an answer grounded in a retrieved passage carries that passage's source, which is how you show a student which page said it. The paper's own names for the two stores are parametric and non-parametric memory (<a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>).</p>
+    <p>Keep the mechanism straight, because it is the part most often described wrongly. Your program does the fetching. The model never opens a file, and it never decides to go and read something. It only ever sees what arrives in the window, and your retrieval decides what that is. Rule of thumb: carry pointers, not payload.</p>
+    <figure>
+      <svg viewBox="0 0 640 214" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Only the chosen page enters the window</title>
+        <defs>
+          <marker id="arrow3" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke-width="1.5">
+          <rect x="300" y="12" width="200" height="50" rx="8" style="stroke: var(--muted)" stroke-dasharray="6 4"/>
+          <rect x="4" y="104" width="136" height="88" rx="8"/>
+          <rect x="170" y="104" width="136" height="88" rx="8"/>
+          <rect x="336" y="104" width="136" height="88" rx="8" style="stroke: var(--accent)"/>
+          <rect x="502" y="104" width="136" height="88" rx="8"/>
+          <line x1="400" y1="62" x2="400" y2="96" stroke="currentColor" marker-end="url(#arrow3)"/>
+          <line x1="140" y1="148" x2="166" y2="148" stroke="currentColor" marker-end="url(#arrow3)"/>
+          <line x1="306" y1="148" x2="332" y2="148" stroke="currentColor" marker-end="url(#arrow3)"/>
+          <line x1="472" y1="148" x2="498" y2="148" stroke="currentColor" marker-end="url(#arrow3)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+          <text x="400" y="42">300-page manual</text>
+          <text x="72" y="140">Question</text>
+          <text x="72" y="166" font-size="15" style="fill: var(--muted)">+ index</text>
+          <text x="238" y="140">Choose</text>
+          <text x="238" y="166" font-size="15" style="fill: var(--muted)">one page</text>
+          <text x="404" y="140">Window</text>
+          <text x="404" y="166" font-size="15" style="fill: var(--muted)">page 47 only</text>
+          <text x="570" y="140">Answer</text>
+          <text x="570" y="166" font-size="15" style="fill: var(--muted)">page cited</text>
+        </g>
+        <g font-family="system-ui, sans-serif" font-size="14" style="fill: var(--muted)">
+          <text x="316" y="86">the page it picks</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. Notice that the 300-page manual never enters the window: only the page the index and retrieval picked cross the line. The window carries pointers plus one passage, and the library stays outside it.</figcaption>
+    </figure>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Two ways to answer from 300 manual pages: put all 300 in every call, or keep an index of section names and load one page when a question needs it. Which do you choose, and why?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A bigger window fixes fitting, not attention, and it raises the price of every call. You would also be paying for 299 pages that this question did not need.">All 300 in every call, so the right page is always in front of the model</button></li>
+        <li><button type="button" data-correct="true" data-why="The index costs a few thousand tokens and the page arrives when it is needed. The cost stays near the question, and the citation comes with the page. Choose the index and just-in-time loading.">Identifiers plus just-in-time loading, since the window carries pointers and only the page in use</button></li>
+        <li><button type="button" data-correct="false" data-why="Pre-packing wins only when the needed set is small and fixed. With 300 pages and student questions you cannot predict, the predictable cost is on every call.">Whichever your index supports, since pre-packing is cheaper whenever the manual is long</button></li>
+        <li><button type="button" data-correct="false" data-why="Retrieval adds a step, but the step is cheap next to 300 pages of input on every call. Speed is not the axis where pre-packing wins.">All 300, because retrieval always adds a step and a step is always slower</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Identifiers plus just-in-time loading. Now name which of two student questions suits grep and which suits the retriever: <em>What is the laser tube's listed service life?</em> and <em>Why is my cut leaving ridges along the edge?</em> The first suits grep, because it names the string and the index names the file. The second suits the retriever, because you cannot name the page or the wording. If you had them the other way, you picked by how hard the question sounded rather than by whether the target is nameable.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>7. Notes as memory: the assistant writes its own memory <span class="section-time">2.5 min</span></h2>
+    <p>The last piece of memory costs almost nothing, and it is not inside the model at all. Structured note-taking is memory. The agent keeps a file like the NOTES.md you are reading in this workspace, or it asks for file operations and your program carries them out. Files that persist between sessions let the assistant build knowledge without keeping everything in the context window (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>).</p>
+    <p>The memory tool's shape matters, because it is the same client and server you already know. The model requests a read or a write, and your application performs it on a real directory. The model never touches the disk, and your file permissions decide what it can reach. So a broken log format is your bug to fix, not the model's to guess at.</p>
+    <p>The docs' injected instruction is the design constraint in one line: assume interruption, because the context window may reset at any moment (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>). Plan around the reset, and treat the window as a cache that can be dropped.</p>
+    <p>You practise this already. End a lesson by writing what to fix next time in your practice log, and the next session opens that log instead of replaying last week. Your horn teacher's name for it is a practice log, and it is memory you keep outside your head. The multisession pattern in the docs is the same habit: a progress file, a session-end update, and a next step (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>).</p>
+    <p>Rule of thumb: write the recovery line before you need it. Four fields carry a makerspace assistant through a reset: done, open questions, decisions made with their sources, and the next action. The last field is the one that makes a new session fast rather than merely possible.</p>
+    <p>The exception, since you will hit it: notes are not a substitute for the database. Bookings and training status are records your program must not lose, and they belong in a transactional store with rules. The notes file holds judgement and open questions. A file the model may rewrite is the wrong home for Friday's 6 pm slot.</p>
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Your team decides the progress log is optional polish, since the model can re-read the conversation anyway. What does that miss?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The conversation is only readable while it is in the window. After a reset or a compaction there is nothing to re-read, which is exactly when the log earns its place.">Nothing, since the conversation stays in the window for the model to re-read</button></li>
+        <li><button type="button" data-correct="false" data-why="Human value is a real bonus, and it is not the point. The log is what a new session loads to recover state it did not write.">Only that the log helps your human team, which is the same reason in different words</button></li>
+        <li><button type="button" data-correct="true" data-why="It is a recovery mechanism, not decoration. The window may reset at any moment, and then the log is the only account of what was done and what comes next.">That the log is the agent's recovery mechanism, because the window can reset at any moment</button></li>
+        <li><button type="button" data-correct="false" data-why="Cost is the opposite argument. A few hundred tokens at the end of a session is cheap next to re-running the tools to work out where things stood.">That notes cost extra tokens, and tokens are the only thing your budget measures</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The third option. Then draft the log itself: five lines for the Friday booking, with done, open questions, decisions with sources, and the next action.</p>
+      </details>
+    </div>
+  </section>

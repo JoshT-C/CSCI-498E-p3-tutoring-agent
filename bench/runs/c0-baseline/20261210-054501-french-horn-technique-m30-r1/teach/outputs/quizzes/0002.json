@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O2",
+  "title": "The 30-minute card and the stop signs",
+  "items": [
+    {
+      "id": "q1",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "The warm-up card fills its 30 minutes by alternating 5-minute playing blocks and 5-minute rest blocks. Over one run of the card, how many minutes in total does the horn actually touch your lips?",
+      "unit": "minutes"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "During one of the card's 5-minute rest blocks, what is the routine's intended use of that time?",
+      "options": [
+        {"id": "a", "text": "Buzz the mouthpiece quietly, keeping the lip setting alive"},
+        {"id": "b", "text": "Run the four hard bars again on the horn, softly"},
+        {"id": "c", "text": "Follow the next day's part in the score, silently"},
+        {"id": "d", "text": "Relax with the phone until the block alarm"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "It is minute 12 of a session built on the card. The tone has gone thin and papery, notes that were free at minute 4 now need noticeably more mouthpiece pressure, and you are on a third try at the same slur. What is the right decision?",
+      "options": [
+        {"id": "a", "text": "Finish this block to minute fifteen, then take the rest"},
+        {"id": "b", "text": "Stop playing for today and log the signs you saw"},
+        {"id": "c", "text": "Switch to softer long tones, to rebuild the setting"},
+        {"id": "d", "text": "Set the lips firmer and press on to the rest"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O2",
+      "stem": "The card ends its playing blocks by the clock instead of playing until the lips begin to feel tired. Why does it work that way?"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "Why does the card's first playing block call for soft-to-medium long tones rather than loud ones?",
+      "options": [
+        {"id": "a", "text": "Soft long tones build endurance without added pressure"},
+        {"id": "b", "text": "Soft notes warm the lips faster than louder notes do"},
+        {"id": "c", "text": "Loud long tones push pitch flat, soft ones push sharp"},
+        {"id": "d", "text": "Loud long tones need air speed the fresh lips lack"}
+      ]
+    }
+  ]
+}

@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 89160,
+  "stop_reason": "end_turn",
+  "session_id": "e5017447-d333-46c2-b3ba-fc1c9396ecb2",
+  "total_cost_usd": 0.27576,
+  "usage": {
+    "input_tokens": 26702,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 86400,
+    "output_tokens": 3962,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 26702,
+      "outputTokens": 3962,
+      "cacheReadInputTokens": 86400,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.27576,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Retaking 0001 is good practice — but only if you answer it yourself, so I'm not going to hand you the letter. You're still taking the quiz, and no grade exists for your answers yet, so its answers stay closed until we've graded. The moment I give you the letter, the retake stops measuring anything, and you'd be \"reading up on why\" for an answer you didn't have to reach.\n\nWhat I can give you is the one question that works on every option in that item: say out loud what the two setups share, and what differs between them. Then read each option and ask what it claims is at fault — and whether the difference between the two setups can actually speak to that thing, or whether the experiment is silent about it. That test is mechanical; you don't need to know the answer to run it.\n\nTwo things that would help me help you:\n\n1. Which options are you stuck between, and in your own words, what does each one say is the problem?\n2. When you've got all six answers down, hand the whole set in here — I'll record it and grade it, and then we'll go through q2 together properly, letter and all. No charge for the why once it's graded.\n\nSo: what does each of the options you're torn between say is at fault?",
+  "ttft_ms": 7540,
+  "type": "result",
+  "duration_ms": 89432,
+  "uuid": "1955091f-4387-4917-a522-7a455566e8bc",
+  "ttft_stream_ms": 179,
+  "time_to_request_ms": 141,
+  "first_content_frame_ms": 3074,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 26702,
+      "outputTokens": 3962,
+      "cacheReadInputTokens": 86400,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.27576,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

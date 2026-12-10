@@ -1,0 +1,60 @@
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">4 min</span></h2>
+    <p>Now all five pieces on one request: the window budget, the resend, clearing, retrieval, and the notes file. Read the six steps, then trace the faded one yourself.</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p><strong>Request:</strong> <em>Can Sam book the laser cutter on Friday?</em> Your program is Python around a model with a 100,000-token window. The tools are <code>check_calendar(machine, date)</code>, <code>read_training_record(student)</code>, <code>search_manual(query, section)</code>, and <code>write_booking(machine, date, student)</code>. The manual index lives at <code>manuals/laser/index.md</code> and Sam's training status at <code>records/training.csv</code>.</p>
+      <ol>
+        <li><strong>Call 1.</strong> The request holds the system prompt, 6,000 tokens, the four tool definitions, 9,000, the student's question, 1,000, and the manual index, 3,000. That is 19,000 tokens, counted with the count endpoint before sending. The index is the only manual text present.</li>
+        <li><strong>The model asks for a calendar check.</strong> It writes a request naming <code>check_calendar</code> with the laser cutter and Friday. Your program runs it, and the result comes back as 18,000 tokens of entries.</li>
+        <li><strong>Call 2.</strong> The program rebuilds the window: prompt, tools, question, and now the calendar result on top. 37,000 tokens. Nothing was remembered; the earlier blocks were re-sent as new text.</li>
+        <li><strong>Friday is free, so training has to be checked.</strong> The model asks for <code>read_training_record</code> and gets 6,000 tokens: Sam passed the laser session in September. That fact now has to reach tomorrow as well, so this call also writes it to <code>records/training.csv</code>. A file your program holds is the copy that outlives the session.</li>
+        <li><strong>Sam asks how to set the focus.</strong> The index line <code>laser/focus-setup</code> is a pointer, so the model asks for that page, <code>manuals/laser/focus-setup.md</code>. The retriever returns one page, 24,000 tokens, and the window is at 67,000. The other 299 pages never entered.</li>
+        <li><strong>The booking, then the cap.</strong> The model asks for <code>write_booking</code> and the booking is written to the database, where tomorrow's session will read it. Then a maintenance check pushes the request past 100,000, so the program compacts. Steps 1 to 4 become a 12,000-token summary that keeps the decisions: Friday free, Sam trained and booked, focus page open. Verbatim entries and the calendar result are gone. The final answer quotes the focus page, with its path, while the training fact and the manual page from step 5 are still in view.</li>
+      </ol>
+      <p>Count what you just read: two facts live outside the model, in <code>records/training.csv</code> and the booking table. The manual is represented by pointers and one page. And the compaction kept the decisions because that is what the summary template asked for. It dropped wording nobody had written down: the exact tube-hour reading in the calendar result, which the focus page happens to need.</p>
+      <p>That last gap is your checklist. A summary is only as good as the fields you tell it to keep.</p>
+    </div>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p><strong>Trace this one on paper.</strong> <em>What torque spec does the rowing ergo's drive belt need?</em> The model has a 100,000-token window, the manual index in context, a <code>search_manual</code> tool, and a session log at <code>notes/ergo.md</code>. Step 1 is given: the request holds the system prompt, the tool definitions, the question, and the index. Fill the four gaps: which identifiers were in context; what was retrieved rather than pre-packed; what a compaction at the cap would drop; and what line goes into the notes file.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Identifiers: the index line <code>ergo/drive-belt</code> and the log path <code>notes/ergo.md</code>, nothing else. Retrieved: one belt page, loaded after the index pointed at it, because the question arrived without a page name; the other 299 pages stayed outside, so no compaction was needed for their sake. A compaction at the cap would drop the page's verbatim wording, and a torque number is exactly what a summary rounds away, so the number must be copied into the log before any clearing. To the log: <strong>"Ergo belt torque asked twice this week. Page <code>ergo/drive-belt</code>, value quoted from it. Confirm the spec against the current manual revision before booking anyone's maintenance slot."</strong> Check your four answers against those four points, and if one is missing that is the one to redo.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The context window is a per-call budget. Every block counts and is billed, the model keeps nothing between calls, and your program rebuilds the window by re-sending the history each time.</li>
+        <li>Rule of thumb: context is a spotlight, not a shelf. More room is not more reliability, because attention has to weigh every token against every other.</li>
+        <li>When it fills, compaction trades verbatim detail for a summary and tool-result clearing trades old outputs for free room. Neither is lossless.</li>
+        <li>Persistence means files. Frozen weights cannot change, a new session starts empty, and anything that must last goes into an external store, written to be read cold.</li>
+        <li>Rule of thumb: carry pointers, not payload. Retrieval loads the page when the question needs it, and a notes file is the assistant's recovery mechanism.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> name the three places information can live for an agent, and say what belongs in each. Say it out loud before you look back at Figure 2.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Start here:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>. This lesson's account of the attention budget, context rot, compaction, tool-result clearing, note-taking and just-in-time retrieval comes from it, and it is the piece to read before your team argues about the design.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows</a>: exactly which blocks count toward the limit, what overflow does, and how to design state that a new session can read.</li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>: file operations on your side, files that outlast a session, and the session-end progress-log pattern.</li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Token counting</a>: the endpoint that prices a request before you send it, and the note on tokenizer differences between models.</li>
+      <li><a href="https://arxiv.org/abs/2005.11401">Retrieval-Augmented Generation for Knowledge-Intensive NLP Tasks</a>: the RAG paper. It calls the two stores parametric and non-parametric memory, where this lesson has said frozen weights and the external store.</li>
+      <li><a href="https://arxiv.org/abs/2309.02427">Cognitive Architectures for Language Agents</a>: the framework behind treating memory as one separable component, with an action space that includes acting on it.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> read the agent-architecture threads on <a href="https://news.ycombinator.com/">Hacker News</a> and check your design against them. Take the argument that your assistant needs a notes file and its session log, and see whether it survives practitioner critique before your design review does.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Ask me anything from this lesson. I can re-explain any part another way, or go deeper on the piece your team will argue about.</p>
+    <p>Quiz 0002 is ready when you want it: fresh questions on this lesson, not these practice items repeated.</p>
+  </footer>
+
+</main>

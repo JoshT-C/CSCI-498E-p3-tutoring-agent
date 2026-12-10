@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked pressing the mouthpiece harder, the move that has been following you up the register. Pressing does lift the pitch for a few bars, which is why it feels like a fix, but it damps the lips further, which is why the next note comes out worse; thin tone plus early fatigue is the signature of air that is too slow. The change that attacks the cause is faster air with the opening between the lips holding its own firmness, with no extra pressure."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and this is the most useful test you have: with the horn out of the signal path, the buzz can only come from your lips and air, so thinness in the buzz is a setting problem. When a note goes wrong, buzz the mouthpiece alone on that pitch before you change anything else: clean buzz points at the horn, thin buzz points at the setting."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: an octave up on one fingering is the next harmonic of the same series, so the lips themselves vibrate at 2 times the frequency. That is why the high F is a different air-speed problem, not just more of the same effort."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "You picked filling the lungs completely and holding the chest high, the exact breath you already take when the sound thins, and it makes the tone smaller rather than bigger: a braced, high chest stiffens the muscles that meter the air out. At a fixed pitch, a bigger sound comes from moving more air with the speed and setting much the same, on a low relaxed breath."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "The cost you named is right: those lips will go sore and stop working partway through a session. The mechanism is reversed, though: pressure does not focus the note, it damps the lip vibration, and that forces the pitch up for a short window. Calling it a focusing aid is the belief behind your own habit; the air speed you mentioned is the part actually worth keeping."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Exactly right, and this is the distinction that was missing in the first session: air speed and lip setting for pitch, amount of air for size of sound, each named to the right job. Make these your working words from now on; every diagnosis you make before the ensemble should be phrased this way."
+    }
+  ],
+  "summary": "Three correct and a partial out of six, and the two conceptual wins are in place: you now separate air speed from amount of air and give each the right job (q6), and you can read the mouthpiece-alone diagnostic (q2) and the octave doubling (q3). The habits still steer the choices, though: pressure wins when the going gets tough (q1) and gets defended as a focusing aid (q5), and the chest breath reappears whenever size is wanted (q4). Next step is the warm-up routine we planned, with stop signs placed exactly at those two moments. Until then, one practice rule: when a note goes thin, buzz the mouthpiece alone on that pitch before you touch the mouthpiece position or take a big breath, and if the buzz is thin, the answer is air speed, not pressure."
+}

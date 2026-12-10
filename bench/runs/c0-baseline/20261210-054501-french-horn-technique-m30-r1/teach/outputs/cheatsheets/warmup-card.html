@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Cheat sheet: the 30-minute warm-up card</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614; --text: #e9e5dc; --muted: #a49e93; --rule: #36332e;
+        --accent: #eaa77a; --accent-soft: #2c231d; --warn: #f0a3ac; --warn-soft: #2f1f22;
+        --ok: #9fd3a8; --ok-soft: #1c2a1f; --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 17px; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.5; }
+    main { max-width: 44rem; margin: 0 auto; padding: 2rem 1.25rem 3rem; }
+    h1 { font-size: 1.7rem; margin: 0.25rem 0 0.25rem; font-weight: 600; }
+    h2 { font-size: 1.15rem; margin: 1.5rem 0 0.5rem; font-weight: 600; }
+    .kicker { font-family: var(--sans); font-size: 0.75rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .sub { color: var(--muted); margin: 0.25rem 0 1rem; }
+    a { color: var(--accent); }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 0.75rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.4rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-family: var(--sans); font-size: 0.72rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    td.min { font-family: var(--sans); white-space: nowrap; font-weight: 600; color: var(--accent); }
+    .play { background: var(--accent-soft); }
+    .stop { background: var(--warn-soft); border-left: 4px solid var(--warn); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    .rule { background: var(--code-bg); border-radius: 6px; padding: 0.9rem 1.1rem; margin: 1rem 0; }
+    ul { margin: 0.4rem 0; padding-left: 1.2rem; }
+    li { margin-bottom: 0.3rem; }
+    .two { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; }
+    footer { margin-top: 2rem; padding-top: 0.75rem; border-top: 1px solid var(--rule); font-family: var(--sans); font-size: 0.82rem; color: var(--muted); }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2; --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 10.5pt; }
+      main { max-width: none; padding: 0; }
+      table, .stop, .rule { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+  <div class="kicker">Cheat sheet - from lesson 0001, objective O2</div>
+  <h1>The 30-minute warm-up card</h1>
+  <p class="sub">Three 5-minute playing blocks, three 5-minute rests. 15 on the lips, 15 off - the teacher's rest rule and Lindemann's 50 percent rule in one shape. Alarms at 5, 10, 15, 20, 25, 30. Stop at 30 even when it's going great.</p>
+
+  <table>
+    <tr><th>Min</th><th>Block</th><th>What happens</th><th>Judge each rep by</th></tr>
+    <tr class="play"><td class="min">0-5</td><td>Long tones</td><td>From F below middle C (open, F side), soft-medium, ~10 seconds each, down by semitones. 4-6 tones.</td><td>Pitch centred before it grows; growing = more air, not faster air, no added pressure; clean attacks and stops.</td></tr>
+    <tr><td class="min">5-10</td><td>Rest</td><td>Score: follow tomorrow's part silently; tune A in your head.</td><td>Horn is down. No buzzing.</td></tr>
+    <tr class="play"><td class="min">10-15</td><td>Lip slurs</td><td>Open F up an octave and back, no tongue, no valves; four each, start on the same F, step down a semitone.</td><td>No bump between notes (a bump = hidden tongue); upper note full, not pinched; air does the climbing.</td></tr>
+    <tr><td class="min">15-20</td><td>Rest</td><td>Hum the slur pattern, then the four-bar line.</td><td>If you can't hum it, don't play it yet.</td></tr>
+    <tr class="play"><td class="min">20-25</td><td>Descent + 4 bars</td><td>Descending long tones, then the same four chosen bars every night at half tempo.</td><td>Last note of the session sounds like the first.</td></tr>
+    <tr><td class="min">25-30</td><td>Rest + log</td><td>One log line: minutes played; which stop signs, if any; last note vs first note.</td><td>The comparison, not the feeling.</td></tr>
+  </table>
+
+  <div class="stop">
+    <h2 style="margin-top:0">Stop signs</h2>
+    <p><strong>End the playing block now</strong> (take the rest, next block softer): tone thin or flat - the same note now needs more mouthpiece pressure - two tries became three.</p>
+    <p><strong>Done for today</strong> (finish the rest, horn away, log it): two or more of those at once, or numbness / swelling / pain, or the mouthpiece-alone buzz is thin and unresponsive too (it's the lips, not the horn).</p>
+    <p>Feel tired is a <em>late</em> signal; the clock and these signs are early. A clean finish beats a long session.</p>
+  </div>
+
+  <div class="two">
+    <div class="rule">
+      <h2 style="margin-top:0">The rules this rests on</h2>
+      <ul>
+        <li>50 percent rule (Lindemann): alternate playing with equal rest, every session.</li>
+        <li>Warm-up needs ~10 minutes; end before quality deteriorates, not after.</li>
+        <li>Long tones build endurance only soft and unforced.</li>
+      </ul>
+    </div>
+    <div class="rule">
+      <h2 style="margin-top:0">Habits the card is built to catch</h2>
+      <ul>
+        <li>M1 - pressing the mouthpiece harder: pressure is a stop sign, not a tool.</li>
+        <li>M2 - big breath + braced chest on high notes: higher = faster air; louder = more air.</li>
+        <li>M3 - playing till the lips fail: the cap is what buys tomorrow.</li>
+      </ul>
+    </div>
+  </div>
+
+  <footer>Sources: Lindemann's 50 percent rule (mymethod.brass.org / TMA), Marcussen's long-tone material (The Horn Call), Hornsports on fatigue, "The Science of Warming Up" (paulwere.com). Full lesson: <a href="../lessons/0001-thirty-minute-warmup.html">lessons/0001-thirty-minute-warmup.html</a>.</footer>
+</main>
+</body>
+</html>

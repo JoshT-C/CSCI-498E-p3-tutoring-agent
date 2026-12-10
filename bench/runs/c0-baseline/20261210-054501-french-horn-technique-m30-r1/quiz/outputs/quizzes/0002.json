@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "Approaching the upper register without forcing",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your Strauss entry climbs stepwise to a high C you can only hit when your lips are fresh. Over the coming week, which way of working at it attacks those notes without forcing?",
+      "options": [
+        { "id": "a", "text": "Add mouthpiece pressure as the line climbs, so each high note lands more easily" },
+        { "id": "b", "text": "Climb on faster air and a firmer lip setting, keeping the mouthpiece pressure steady" },
+        { "id": "c", "text": "Take a deeper breath for each higher note and keep the chest braced" },
+        { "id": "d", "text": "Run the entry until the lips give out, since a working lip is a learning lip" }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O3",
+      "stem": "You tell your teacher, \"I only need the extra pressure for the top few notes, so it cannot cost much.\" In two or three sentences, say what the habit does cost, in the sound and in the lips, and why."
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "A section-mate says your playing \"sounds pushed\". Which cluster of signs fits what they are hearing?",
+      "options": [
+        { "id": "a", "text": "The notes land but with a forced, harsh edge, and your range fades late in the session" },
+        { "id": "b", "text": "The notes speak consistently flat and hollow, and the horn feels easy at the end" },
+        { "id": "c", "text": "The tone is thin only when you play softly and round at full volume" },
+        { "id": "d", "text": "Nothing to hear: pushed is just the name for playing loudly in the top register" }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "The top four notes of your entry play cleanly an octave lower but come out thin at pitch. What does that evidence point to as the first thing to work on?",
+      "options": [
+        { "id": "a", "text": "The instrument: a warm horn goes flat and chokes the top of the register" },
+        { "id": "b", "text": "The mouthpiece: it must be the wrong size for notes that high" },
+        { "id": "c", "text": "Getting the lips to vibrate faster at pitch: work the faster air stream and the smaller aperture, not the pressure" },
+        { "id": "d", "text": "Getting more air through: take a deeper breath before each attempt at pitch" }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Write the stop sign for the high-note block of your routine: in one or two sentences, what tells you the block is finished, and what do you do immediately afterwards?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "In the Strauss call, one section-mate reaches the high C by adding mouthpiece pressure each time; another reaches it on faster air with no added pressure. Over a two-hour concert, what is the most likely difference between them?",
+      "options": [
+        { "id": "a", "text": "Neither is at a disadvantage, since the pressure only matters in long practice sessions" },
+        { "id": "b", "text": "The player adding pressure will run out of breath first, since pressing costs extra air" },
+        { "id": "c", "text": "The player using faster air will tire first, since fast air empties the lungs quickly" },
+        { "id": "d", "text": "The player adding pressure is likelier to lose the top of the range late in the concert, since pressing constricts the blood supply to the lips" }
+      ]
+    }
+  ]
+}

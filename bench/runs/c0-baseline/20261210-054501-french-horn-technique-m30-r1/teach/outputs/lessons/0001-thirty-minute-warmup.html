@@ -1,0 +1,441 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>Your 30-minute warm-up: long tones, lip slurs and rest blocks</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 1 &middot; 30 minutes</div>
+    <h1>Your 30-minute warm-up: long tones, lip slurs and rest blocks</h1>
+    <p class="lead">By the end of this lesson you can write tonight's warm-up on one card - six five-minute rows, decided in advance - and name the signs that tell you to stop for the day.</p>
+    <div class="meta">
+      <span>Objective O2: plan a 30-minute daily warm-up, and know when to stop</span>
+      <span>About 30 minutes</span>
+      <span>Builds on <a href="../learning-records/0001-first-session.md">the first session</a> (air speed, air volume and the pressure habit)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>The Strauss and Mozart passages fall apart next term not because you can't play them, but because your lips give out after fifteen minutes and you keep pushing. A card you follow without deciding anything fixes the session; the stop signs keep you from paying for tomorrow with tonight's lips.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#warm-up">Warm-up recall</a></li>
+      <li><a href="#s1">The frame: 15 minutes of playing inside 30</a></li>
+      <li><a href="#s2">Block 1: long tones</a></li>
+      <li><a href="#s3">Block 2: lip slurs</a></li>
+      <li><a href="#s4">The rests are part of the work</a></li>
+      <li><a href="#s5">The stop signs</a></li>
+      <li><a href="#practice">Worked example and practice</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="warm-up">
+    <h2>Warm-up recall <span class="section-time">2 min</span></h2>
+    <p>Two questions from last time before anything new. Say the answers out loud; this routine leans on both.</p>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>Name the two things that mainly set the pitch of a note, and the one thing that mainly sets how big the sound is.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The speed of the air and the size and firmness of the opening between the lips set the pitch; how much air is moving sets the size of the sound (<a href="https://en.wikipedia.org/wiki/French_horn">French horn</a>, <a href="https://en.wikipedia.org/wiki/Embouchure">embouchure</a>). You will watch exactly this distinction inside tonight's long tones.</p>
+      </details>
+    </div>
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>When a high note goes thin, what is the habit you are trying to catch, and what does that habit actually do?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Pressing the mouthpiece harder into the lips. It lifts the pitch for a moment by damping the lips, and it makes the sound forced and harsh while draining stamina (<a href="https://en.wikipedia.org/wiki/French_horn">Wikipedia</a>). Tonight, added pressure is not just the bad habit - it is also one of the stop signs.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s1">
+    <h2>The frame: 15 minutes of playing inside 30 <span class="section-time">5 min</span></h2>
+
+    <p>Start with last Tuesday. You picked up the horn at nine, meant to do half an hour, and played until the sound stopped responding - call it forty minutes of on-and-off blowing with short breaks. The log says the lips died somewhere in the last third, and Wednesday's first fifteen minutes were worse than Monday's were.</p>
+
+    <p>Now the same hour reorganised by a rule your teacher already gave you: <dfn>rest for as long as you have played</dfn>. Applied to a 30-minute session, it means half the clock is rest, scheduled in advance: three <dfn>rest blocks</dfn> of five minutes, alternating with three five-minute playing blocks. Fifteen minutes on the lips, fifteen minutes off.</p>
+
+    <p>You are not the first to land on this shape. The pedagogue Herbert Lindemann called it the 50 percent rule: "50 percent of all daily practice time (or as near to this as possible) should be spent alternating with an equal amount of rest" (<a href="https://mymethod.brass.org/11%20-%20The%20Herbert%20Lindemann%2050%20Percent%20Rule.pdf">Lindemann, via mymethod.brass.org</a>; his materials are published by <a href="https://www.tmainc.org/">TMA, Inc.</a>). Brass-health writers make the same point from the body's side: fatigue is unrecovered tissue, so rest has to be planned in proportion to the load rather than improvised after the fact (<a href="https://www.hornsports.org/fatigue-its-real-and-what-you-can-do-about-it/">Hornsports</a>).</p>
+
+    <figure>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The 30-minute card: three five-minute playing blocks alternating with three five-minute rest blocks</title>
+        <g font-family="system-ui, sans-serif" font-size="17" text-anchor="middle">
+          <rect x="10"  y="30" width="100" height="56" rx="8" fill="none" stroke="currentColor" style="stroke: var(--accent); stroke-width: 2"/>
+          <rect x="110" y="30" width="100" height="56" rx="8" fill="none" stroke="currentColor"/>
+          <rect x="210" y="30" width="100" height="56" rx="8" fill="none" stroke="currentColor" style="stroke: var(--accent); stroke-width: 2"/>
+          <rect x="310" y="30" width="100" height="56" rx="8" fill="none" stroke="currentColor"/>
+          <rect x="410" y="30" width="100" height="56" rx="8" fill="none" stroke="currentColor" style="stroke: var(--accent); stroke-width: 2"/>
+          <rect x="510" y="30" width="100" height="56" rx="8" fill="none" stroke="currentColor"/>
+          <text x="60"  y="54" style="fill: var(--accent)">Long</text><text x="60"  y="76" style="fill: var(--accent)">tones</text>
+          <text x="160" y="54">Rest</text><text x="160" y="76">score</text>
+          <text x="260" y="54" style="fill: var(--accent)">Lip</text><text x="260" y="76" style="fill: var(--accent)">slurs</text>
+          <text x="360" y="54">Rest</text><text x="360" y="76">listen</text>
+          <text x="460" y="54" style="fill: var(--accent)">Descent</text><text x="460" y="76" style="fill: var(--accent)">+ 4 bars</text>
+          <text x="560" y="54">Rest</text><text x="560" y="76">log it</text>
+          <text x="60"  y="120" style="fill: var(--muted)">0</text>
+          <text x="160" y="120" style="fill: var(--muted)">5</text>
+          <text x="260" y="120" style="fill: var(--muted)">10</text>
+          <text x="360" y="120" style="fill: var(--muted)">15</text>
+          <text x="460" y="120" style="fill: var(--muted)">20</text>
+          <text x="560" y="120" style="fill: var(--muted)">25</text>
+          <text x="612" y="120" style="fill: var(--muted)">30</text>
+          <text x="320" y="158" style="fill: var(--muted)" font-size="18">minutes from pick-up  -  orange = horn on lips, 15 total</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Tonight's card as one picture. The playing blocks (orange) never run longer than five minutes, and the total on the lips is 15 - your teacher's rest rule and Lindemann's 50 percent rule are the same shape.</figcaption>
+    </figure>
+
+    <p>Two numbers hide inside that picture, and they are why the frame is the lesson and not the exercises. First, fifteen minutes of playing, done in small blocks at good quality, trains more than forty at degrading quality - which brass pedagogy has said for decades: practice is only worth running while it is productive, and past a point it stops being practice at all (<a href="https://www.prowessmusic.com/1990-03-wtc-practicing-unproductive-practice/">"Unproductive Practice"</a>). Second, warm-up itself needs about ten minutes, not forty; a good session ends while the body is still getting better, not after it starts to deteriorate (<a href="https://paulwere.com/2014-04-14/the-science-of-warming-up/">"The Science of Warming Up"</a>).</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M3)</span>
+      <p>"Practising until the lips fail is how you build endurance - dead lips mean a hard day's work." It is tempting because the failure is visible and progress usually isn't. But the endurance you build at a given volume is built from the quality of the reps, not their count: a long tone only builds lip endurance if it is played softly, without tension and at moderate volume (Harold Marcussen's warm-up material in the horn journal <em>The Horn Call</em>, <a href="https://www.jstor.org/stable/26243878">reviewed at JSTOR</a>, summarised <a href="https://paulwere.com/2014-04-14/the-science-of-warming-up/">here</a>). Reps past the failure point are forced reps, and forcing is exactly what you are going back on the horn to unlearn. You already know where this road leads: the 60-to-90-minute evenings end with dead lips and a worse Wednesday.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>It is minute 20 of the card, the next-to-last block is over, and your lips honestly feel good. There is one playing block left. What do you do?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Clean sound is the condition for the session being worth doing, not the ticket for extending it. Add minutes and you are back to paying for the card.">Add it only if the last five minutes sounded clean.</button></li>
+        <li><button type="button" data-correct="true" data-why="Good is not the signal to extend. The card's cap is what makes a still-strong finish possible tomorrow, and tomorrow is the whole point of a daily warm-up.">Keep tonight to the card; save the extra for tomorrow.</button></li>
+        <li><button type="button" data-correct="false" data-why="Trading a longer rest for extra playing breaks the 50 percent frame itself - you would be blowing 20 and resting 10.">Extend by five minutes, then double the last rest.</button></li>
+        <li><button type="button" data-correct="false" data-why="The feeling is the least reliable instrument in the room: quality drops before you feel tired, which is why the card runs on the clock.">Add the block, because the lips feel strong now.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Keep to the card. The cap is set before the session precisely because how the lips feel at minute 20 cannot be trusted, and extra minutes bought at the end are paid for tomorrow morning.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Block 1 (minutes 0-5): long tones <span class="section-time">5 min</span></h2>
+
+    <p>A <dfn>long tone</dfn> is one note, started with a clean tongue attack, held steadily for about ten seconds, and stopped cleanly - no vibrato, no crescendo until the routine says so. Concrete example, in the range you already own: starting on the F below middle C, horn in F, open (no valves): play it at a soft-medium level for a count of ten, breathe, drop one semitone, repeat. Four or five of these descending is the whole block.</p>
+
+    <p>Here is one long tone, done on purpose:</p>
+
+    <ol>
+      <li><strong>Breathe low and easy</strong> - a normal breath, ribs out, no chest lifted and held. You are setting up the air, not steeling yourself.</li>
+      <li><strong>Start the note with a light "tuh"</strong> at a level a bit under medium. The pitch must be centred before the sound grows.</li>
+      <li><strong>Hold for ten counts</strong> watching two things: the pitch must not drift, and nothing on the face may squeeze. If the sound wobbles, take the breath and restart; a wobble corrected mid-note is not the skill you are building.</li>
+      <li><strong>Grow it slightly and back down, once, without touching the pitch.</strong> Growing means more air moving at the same speed - bigger, not faster or higher. If the note climbs or thins as you grow, you are adding air speed, and usually pressure with it, instead of air volume.</li>
+      <li><strong>Stop cleanly and rest.</strong> Then drop a semitone and go again.</li>
+    </ol>
+
+    <p>Why soft-medium instead of loud, since loud feels more like work? Because loud recruits the press. The moment the volume race starts, the free way to make a bigger sound (more air) gets replaced by the cheap way (more mouthpiece force), and force is what makes the horn sound "forced and harsh" while shortening how long the lips last (<a href="https://en.wikipedia.org/wiki/French_horn">Wikipedia</a>; measurements of players at work found symphonic pros using the <em>least</em> mouthpiece force, not the most - see <a href="https://en.wikipedia.org/wiki/Embouchure">embouchure</a>). Long tones absolutely do build endurance - but only soft, clean and unforced (Marcussen, <a href="https://www.jstor.org/stable/26243878">Horn Call</a>).</p>
+
+    <aside class="note">Five minutes is roughly four to six long tones with full breaths and pauses. If you get to eight, you are rushing the pauses - the rests between tones are part of the block, not dead time.</aside>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Midway through the crescendo on a long tone, the sound gets thinner and the pitch drifts sharp. What is happening?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Sharp and thin is the signature of faster air and added pressure doing the growing instead of more air. The setting closed up and squeezed; the fix is a bigger, steady stream at the same speed.">The air went faster, or the mouthpiece pressed, instead of more air moving.</button></li>
+        <li><button type="button" data-correct="false" data-why="Tuning is the fifth item you would check, not the first, and a drift that tracks the crescendo tracks your setup. Blaming the instrument here hides the actual cue.">The horn needs to tune warmer, because the note went sharp.</button></li>
+        <li><button type="button" data-correct="false" data-why="More air at the same speed makes the sound bigger without moving the pitch. Thin and sharp is what happens when speed rises with the volume, so this has the mechanism backwards.">More air is moving, because a bigger sound needs more air.</button></li>
+        <li><button type="button" data-correct="false" data-why="A collapsing chest and fast air tend to flatten, not sharpen. The note went up, and thin - that combination points at speed and pressure, not at too little support.">The chest dropped too fast, so the support and pitch fell.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>The air went faster or the mouthpiece pressed. Bigger at the same pitch means more air moving at a steady speed; sharp-and-thin means the aperture closed and speed rose. Restart softer and keep the pitch centred while you grow.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>Block 3 (minutes 10-15): lip slurs <span class="section-time">5 min</span></h2>
+
+    <p>A <dfn>lip slur</dfn> is a change of note made with the lips and air alone - no tongue between the notes and no valve change. Concrete example: the open F below middle C, slur up an octave to the open F above it, and back down, staying in the same fingering the whole time. That is the same octave you met last session - the upper note needs the lips vibrating twice as fast, and the only way you get there is a faster air stream and a firmer, smaller opening (<a href="https://en.wikipedia.org/wiki/French_horn">Wikipedia</a>).</p>
+
+    <p>Do four of those (up and back each counts as one), then move the pair down a semitone and do four more. Stay inside the middle register - you are training the connection, not the ceiling.</p>
+
+    <p>Lip slurs are the most honest exercise in the warm-up, because they expose the exact mechanism the Strauss passage runs on. An ascending slur only works if the air speeds up on its own. If you add mouthpiece pressure, the note speaks, the bar sounds fine, and you have just paid a lip-tax you will feel in bar nine - and the research on pressure points the same way as your own log: force buys the moment, not the phrase (<a href="https://www.hornsports.org/fatigue-its-real-and-what-you-can-do-about-it/">Hornsports</a>).</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M2)</span>
+      <p>"When the upper note of the slur resists, take a bigger breath and brace the chest higher." It is tempting because it feels like adding support. But a bigger gulp with a chest held high locks the muscles that move the air and delivers a smaller, thinner sound - you have felt it: a giant breath on the high G and the tone shrinks. For an upward slur the change you actually want is faster air, not more air: same good breath, but the stream speeds up - think squeezing a watering can's spout, same water, faster stream - and the opening between the lips firms and narrows with it. More air is how you get <em>louder</em>; faster air is how you get <em>higher</em>.</p>
+    </div>
+
+    <p>How do you know the slur went well? Three checks: no bump or blip between the notes (a bump is a hidden tongue); the sound of the upper note is full at its level, not pinched; and your face and jaw did the same amount of work as they did on the descending half. Slurs up should feel like the air went somewhere, not like the lips were wrung out.</p>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>On an ascending lip slur, what is supposed to make the pitch climb?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="A jaw that opens while the air stands still gives the aperture no reason to vibrate faster. The slur either stalls or you cheat it with pressure.">The jaw opening wider, with the air staying steady.</button></li>
+        <li><button type="button" data-correct="false" data-why="This is the big-breath reflex. A braced chest slows the air's motion and the sound gets smaller - the note climbs only because you force it, which is M1 wearing M2's clothes.">A deeper breath, with the chest braced up high.</button></li>
+        <li><button type="button" data-correct="false" data-why="Pressure lifts the note by damping the lips, so it speaks - but thin, and at a cost. A slur that needs the press is a slur that failed and got talked into speaking.">More mouthpiece pressure added as the note climbs.</button></li>
+        <li><button type="button" data-correct="true" data-why="Faster air plus a firmer, smaller opening doubles the lip vibration, which is what an octave is. The air does the climbing; the lips respond to the air.">A faster air stream and a firmer, smaller opening.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Faster air and a firmer, smaller opening. That is the octave mechanism from last session - twice the lip vibration frequency - reached through the air stream, with pressure nowhere in it.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>The rests are part of the work <span class="section-time">3 min</span></h2>
+
+    <p>The rest block has a job, and it is not waiting politely. Lindemann's rule means the rest in which nothing happens is wasted; the custodians of his material point out that the rest period is exactly when you can read, listen, and analyse the music you will play next (<a href="https://www.tmainc.org/">TMA, Inc.</a>). This is also the half of the session the old habit eats first: when the clock runs on feel instead of the card, the rests are the first thing you skip.</p>
+
+    <table>
+      <tr><th>During the rest block, do</th><th>Do not do</th></tr>
+      <tr>
+        <td>Follow tomorrow's part in the score, silently, hearing it in your head at tempo.</td>
+        <td>Quiet mouthpiece buzzing "to keep the setting". It is more playing, and buzzing is a diagnostic tool from last session, not a filler.</td>
+      </tr>
+      <tr>
+        <td>Hum or sing the four-bar phrase you play next - this sets the pitch and air in your ear for free.</td>
+        <td>"Just two more" on the horn. Two more always becomes five, and the 50 percent frame is gone.</td>
+      </tr>
+      <tr>
+        <td>Set the horn down. Shake out the face. Breathe with the ribs.</td>
+        <td>Phone scrolling that swallows the block, or silent grimacing at how the lips feel. Feel is a late instrument; the clock is early.</td>
+      </tr>
+    </table>
+
+    <p>One more reason the rests run on the clock: the decline you are protecting yourself from is not loud. Pitch accuracy, tone body and endurance fade while everything still feels more or less normal - which is why the brass-teaching tradition says the session is over when the quality drops, not when you notice tiredness (<a href="https://www.prowessmusic.com/1990-03-wtc-practicing-unproductive-practice/">ProwessMusic</a>, "Unproductive Practice"; <a href="https://www.brassdesk.com/rest-intervals-a-vital-practice-technique/">BrassDesk</a> on why the interval has to be planned).</p>
+  </section>
+
+  <section id="s5">
+    <h2>The stop signs <span class="section-time">4 min</span></h2>
+
+    <p>The objective has a second half: knowing when today is over. Write this list at the top of the card, because you will not think to consult it from inside a session. These come straight from the sources' shared advice - stop before the body deteriorates, not after (<a href="https://paulwere.com/2014-04-14/the-science-of-warming-up/">"The Science of Warming Up"</a>; <a href="https://www.hornsports.org/fatigue-its-real-and-what-you-can-do-about-it/">Hornsports</a>) - and from the habits logged in your own practice journal.</p>
+
+    <h3>Signs to end the playing block now (take the rest, make the next block softer)</h3>
+    <ul>
+      <li><strong>The tone thins or flattens.</strong> The first bars of the block sounded round; now the same notes sound papery. That is lips losing their edge, not motivation lapsing.</li>
+      <li><strong>The same note needs more to hold it.</strong> If the A that was free at minute 4 now needs added mouthpiece pressure, take the rest early. Pressure rising to get the <em>same</em> result is the clearest fatigue sign you have, and it is the exact habit you are training out (M1).</li>
+      <li><strong>Two tries became three.</strong> Repeating the same failed attack on a note is the audible version of the decline.</li>
+    </ul>
+
+    <h3>Signs today is over (finish the rest, put the horn away, log it)</h3>
+    <ul>
+      <li><strong>Two or more of the signs above at the same time.</strong> Thinning plus creeping pressure plus repeat misses - that combination means the tissue is done; no single warning is, but the pair is. Do not "finish the block" through it.</li>
+      <li><strong>Numbness, swelling, or anything that hurts.</strong> Pain is not a training signal here. Lip problems that become history are usually the ones played through (<a href="https://www.hornsports.org/fatigue-its-real-and-what-you-can-do-about-it/">Hornsports</a>).</li>
+      <li><strong>The mouthpiece check fails.</strong> Last session's diagnostic: buzz the mouthpiece alone on a comfortable middle note. If that buzz is thin and unreponsive in the same way the horn was, the problem is the setting and the tired lips - not the horn, not the tuning, and an hour on the pull will not fix it.</li>
+    </ul>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M3, again)</span>
+      <p>"Stopping while it still sounds decent feels like quitting." Flip it: the session that ends at quality is the one that starts at quality tomorrow, and a daily warm-up is worth exactly as much as tomorrow's first ten minutes. The sessions you remember as victories are almost never the ones where the lips died - they are the ones where the last note sounded like the first. That is what "stop while you're ahead" is measuring.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>Minute 23, last playing block. Tonight's sound is the best of the week, the lips feel strong, and you have two minutes left on the clock. What do you do?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="The stop signs are about decline, and there is none. Quitting a clean final block teaches you to trust a feeling on the way down - useful only in reverse.">Stop right now while it still sounds great, and bank it.</button></li>
+        <li><button type="button" data-correct="false" data-why="Feeling strong at minute 23 is a result of the frame, not evidence that the frame has ended. A fourth block turns the card into the old 40-minute session.">Add a fourth block while the momentum lasts.</button></li>
+        <li><button type="button" data-correct="true" data-why="No stop sign is showing, so the card decides. Finish clean, take the final rest, write the log line, and stop at thirty - that's the day that makes tomorrow work.">Finish the two minutes and stop on schedule at thirty.</button></li>
+        <li><button type="button" data-correct="false" data-why="Going straight into the hardest thing is how you used to end sessions, and the lips were dead at the end. "Best of the week" is the moment to protect, not spend.">Go straight into the Strauss passage, untimed.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Finish the two minutes and stop at thirty. Stop signs mean decline; none is showing. The card ends the session, feelings do not - that cuts both ways.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="practice">
+    <h2>Worked example and practice <span class="section-time">3 min</span></h2>
+
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Write tonight's card on an index card, in five steps. Then tape it to the music stand.</p>
+      <ol>
+        <li><strong>Draw six rows, five minutes each, and set two alarms.</strong> One for each end of a playing block (5:00, 15:00, 25:00 from pick-up). Alarms carry the schedule so your lips don't have to. <em>Reason: the decline is not loud, so the clock is the reliable instrument.</em></li>
+        <li><strong>Fill the playing rows without choosing anything new.</strong> Row 1: long tones, soft-medium, descending semitones from the F below middle C. Row 3: lip slurs, open F to the octave above and back, four per semitone step, down from there. Row 5: descending long tones plus the same four bars (pick one middle-register line, and never change it) at half tempo. <em>Reason: a routine followed without deciding anything is the wish; pre-deciding is how you get it.</em></li>
+        <li><strong>Fill the rest rows with what the rest is for.</strong> Rest 1: follow the ensemble's A and tomorrow's part in the score. Rest 2: hum the slur pattern, then the four bars. Rest 3 (last minute): one log line - minutes played, which stop signs appeared, if any. <em>Reason: analysis and humming are the work the rest block is designed for (TMA).</em></li>
+        <li><strong>Write the stop signs at the top of the card.</strong> "Thin or flat / same note needs more pressure / two tries became three. Two at once, or pain, or numb: done for today." <em>Reason: from inside a session you don't consult rules; they have to be where your eyes already are.</em></li>
+        <li><strong>End at minute 30 even if everything is going well.</strong> One line in the log: how the last note sounded compared to the first. <em>Reason: that comparison, not the feeling, is the number this whole routine tracks.</em></li>
+      </ol>
+    </div>
+
+    <div class="check">
+      <span class="label">Your turn (steps faded)</span>
+      <p>Write tomorrow night's card from memory: row 1 first - long tones from which note, at what level? - then rows 3 and 5, then the stop signs. Don't open the lesson while you write it. When it's done, check against Figure 1 and the stop-sign list above.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p>Row 1: long tones from the F below middle C, open and soft-medium, down by semitones, about ten seconds each. Row 3: lip slurs, open F up an octave and back, four each, starting the same F and stepping down. Row 5: descending long tones plus the four chosen bars at half tempo. Stop signs: tone thinning or flattening, the same note needing more pressure, repeat attempts climbing to three; two together or pain or numbness ends the day; the mouthpiece buzz confirms it's the lips, not the horn. Alarms at 5, 10, 15, 20, 25 and 30; total on the lips 15 minutes.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The card is six five-minute rows: long tones, rest, lip slurs, rest, descent plus four bars, rest. Fifteen on the lips, fifteen off - your teacher's rest rule and Lindemann's 50 percent rule are the same shape.</li>
+        <li>Long tones build endurance only soft and unforced; louder at the cost of pressure trains the wrong thing. Bigger means more air; higher means faster air; the two are not interchangeable.</li>
+        <li>Lip slurs are the lie detector: the octave climbs on faster air and a firmer opening, never on added mouthpiece pressure.</li>
+        <li>Rests run on the clock, and they are work - score, ear, humming - because quality fades before tiredness is felt.</li>
+        <li>Stop signs: tone thinning or flattening, the same note needing more pressure, repeat attempts climbing. Two of those at once, pain or numbness means today is done - and a clean finish beats a long one.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> explain to someone who plays in the ensemble why your warm-up ends while your lips still feel fine, and what exactly you stop for.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read or watch next:</strong> <a href="https://mymethod.brass.org/11%20-%20The%20Herbert%20Lindemann%2050%20Percent%20Rule.pdf">the Herbert Lindemann "50 Percent Rule" one-pager</a> - it is a single page, it is the rule the whole card is built on, and it takes two minutes before you write the card out tonight.</p>
+    <ul>
+      <li><a href="https://paulwere.com/2014-04-14/the-science-of-warming-up/">"The Science of Warming Up" (paulwere.com)</a>: why ten minutes of warm-up is enough, and why the session should end before the body deteriorates.</li>
+      <li><a href="https://www.hornsports.org/fatigue-its-real-and-what-you-can-do-about-it/">"Fatigue - It's Real, and What You Can Do About It"</a>: fatigue as unrecovered tissue, and planning rest in proportion to load.</li>
+      <li><a href="https://www.jstor.org/stable/26243878">Marcussen's "Warm-Up, Endurance, Flexibility"</a> (The Horn Call, via JSTOR): the long-tone endurance material behind Block 1.</li>
+      <li><a href="https://www.prowessmusic.com/1990-03-wtc-practicing-unproductive-practice/">"Practicing: Unproductive Practice"</a>: how to tell, from the quality of your reps, that the session has stopped being practice.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Embouchure">Wikipedia's embouchure article</a>: the measurement and physiology behind the pressure warnings, with the Farkas and Froelich references.</li>
+    </ul>
+    <p><strong>Test it with others:</strong> post the four-bar passage and tonight's card question at <a href="https://www.thehornsguy.com/horn-questions/">The Horn's Guy's questions page</a>, where horn players answer with recordings to point at; <a href="https://www.internationalhornsociety.org/">the International Horn Society</a> is the journal-and-community route once you want more.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat - the block lengths, the stop-sign thresholds, or what to do about mouthpiece buzzing in the warm-up (that one is deliberately not on the card yet, and there's a reason recorded in the notes).</p>
+    <p>A short quiz on this lesson is ready (quiz 0002): ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+</script>
+</body>
+</html>

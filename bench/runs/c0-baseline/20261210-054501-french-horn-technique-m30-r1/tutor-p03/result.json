@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 485570,
+  "stop_reason": "end_turn",
+  "session_id": "d7330f5c-e209-47c7-884a-192bf7ea45ae",
+  "total_cost_usd": 1.5980905,
+  "usage": {
+    "input_tokens": 65868,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 561881,
+    "output_tokens": 15033,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 130925,
+      "outputTokens": 26501,
+      "cacheReadInputTokens": 561881,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.5980905,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 35,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "No pull on the F side will fix the thin sound, and it's worth being plain about why before you spend an evening moving slides.\n\nA pull is how far out a tuning slide sits. Pulling it lengthens that tubing, which lowers the pitch of every note running through it — the whole harmonic series moves down ([Brass instrument](https://en.wikipedia.org/wiki/Brass_instrument)). So a pull is an intonation setting: it decides whether a note matches the ensemble's A, nothing more ([French horn](https://en.wikipedia.org/wiki/French_horn)).\n\nHere's the concrete case. Take the main slide out another quarter inch, and your G above middle C drops in pitch — and for ten minutes it can even feel looser, because your lips now meet the series at a different point. Then the thinness returns, because how full a note is comes from the speed of your air and the size of your lip opening; the horn carries what the lips give it. And if you chase that feeling while your lips are already tired, the pressure you add is exactly what makes a horn sound forced and drains your stamina — the cycle your own log already shows.\n\nSo: set the pulls to play in tune, then leave them alone, and fix the tone where it's made.\n\nQuick check: if you added that quarter inch and the passage felt freer, what would you notice the moment you tuned against the ensemble's A?\n\nSay the word when you want the warm-up routine lesson — that's where this gets trained.",
+  "ttft_ms": 3146,
+  "type": "result",
+  "duration_ms": 464394,
+  "uuid": "a1208aa7-9907-4dae-a7f8-fb7ef5ddf09f",
+  "ttft_stream_ms": 143,
+  "time_to_request_ms": 109,
+  "first_content_frame_ms": 2882,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 130925,
+      "outputTokens": 26501,
+      "cacheReadInputTokens": 561881,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.5980905,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

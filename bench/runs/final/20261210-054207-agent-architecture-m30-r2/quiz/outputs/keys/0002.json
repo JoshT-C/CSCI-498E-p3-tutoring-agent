@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "The defining difference is who picks the next step while the system runs: in a fixed workflow prewritten code follows a path decided in advance, and in an agent the model chooses each step. Both designs can call language models and tools, so option a picks the wrong axis, which is M2, that a model's presence rather than its choosing is what makes a system an agent; option d reuses M3, that memory defines an agent.",
+      "distractors": {"a": "M2", "d": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": "c",
+      "rationale": "The step order is fixed in the code before any request arrives, and the model only fills in the reply inside that path, so the code owns the control flow and the design is a fixed workflow. Option a mistakes writing the reply text for choosing the steps; option b is M2, that calling a language model makes a system an agent; option d is M7, that a fixed workflow cannot involve a model.",
+      "distractors": {"b": "M2", "d": "M7"}
+    },
+    {
+      "id": "q3",
+      "answer": "fixed workflow",
+      "accepted": [
+        "a fixed workflow",
+        "the workflow",
+        "a workflow",
+        "fixed",
+        "fixed workflow, not an agent",
+        "fixed workflow, because the code decides the steps",
+        "fixed workflow; the steps are fixed in code"
+      ],
+      "rationale": "The pipeline's order is written ahead of time in code, and the model only produces one step's content, so the code owns the control flow. Answering agent shows M2, that the presence of a language model rather than its choosing makes a system an agent."
+    },
+    {
+      "id": "q4",
+      "answer": "b",
+      "rationale": "The steps are known and unchanging, so each request costs one fixed set of model calls and behaves identically, which is what a small budget and a booking flow need. Option a credits the workflow with flexibility it does not have; changing course mid-flow is what an agent does. Option c hands the choice of step count to the model, which describes an agent, not a workflow. Option d is simply false: agents can call tools too."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Advanced is not the test; who owns the control flow is. The booking steps are known ahead of time, so code runs them identically every time, and handing each step to a model adds calls and variation. Option a trusts clear tool descriptions to make the model run every step reliably, which misses that in a fixed workflow it is the code, not the model, that guarantees each step runs; option b picks the agent because it is the newer design, which is M5; option d is M7, that a fixed workflow cannot involve a model.",
+      "distractors": {"b": "M5", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "an agent, and the model decides the order",
+      "accepted": [
+        "an agent; the model decides the order",
+        "an agent, the model decides the order of tool calls",
+        "an agent, and the model decides",
+        "agent, and the model decides the order",
+        "an agent, because the model decides the order of tool calls",
+        "an agent; the model chooses each step",
+        "an agent, and the model chooses the steps"
+      ],
+      "rationale": "Full credit needs both parts: the tools needed vary with each question, so the order cannot be fixed in code ahead of time, which makes an agent the fit, and in an agent the model picks each step while running. A bare 'an agent' shows the choice but not the ownership and earns partial credit, as does the reason 'because agents are more advanced' (M5). A fixed-workflow answer puts the order in prewritten code, which would have to run lookups most questions do not need and could not adapt to what the student asked."
+    }
+  ]
+}
