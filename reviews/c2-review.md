@@ -80,94 +80,97 @@ What still has no review is the feedback on graded answers. grade writes verdict
 
 ## Major review
 
-**Run:** bench/runs/c2-review/TODO
+**Run:** bench/runs/c2-review/20261210-022432-agent-architecture-m30-r1
 
 **Live tries:**
 
-bench/runs/_live/20261209-235552-agent-architecture-m30-r1
+bench/runs/_live/20261209-235552-agent-architecture-m30-r1, the teach-only run whose lesson and review records I rated, and
+bench/runs/_live/20261210-022407-agent-architecture-m30-r1, where the same job with the planner wrote 4608 words and still ran out of clock
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4
 
-TODO
+The lesson I can rate from this step is the one in the live teach-only run, because teach in the scored run ran past its 45 minutes and left `RESOURCES.md` and a draft. Its fact-check record has 10 findings on the first pass and 5 on the second, an analogy that taught a false mechanism among them, and every factual claim in the page carries the source the plan named, which is what my c1 review said was missing. Not a 5, because a lesson that never gets written down has no facts in it either.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 3
 
-TODO
+Retrieval practice in every section, feedback that says what a wrong answer is confusing instead of restating the right answer, and figures whose captions state a point rather than list their parts, the visual reviewer's record has 13 findings then 8, two declined with the reason written down. Held at 3 because that page is 3442 words, an estimated 22.95 minutes of the 30 that were asked for, so a learner working through it runs out of lesson before they run out of time.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+Objective O3's facts are all covered, the win is written in Riley's words out of `MISSION.md`, and the makerspace thread runs through the examples instead of sitting on top of them. The horn and DevOps analogies are the ones `PREFERENCES.md` asks for, and the exception is named wherever there is a rule, which Round 3 of c1-skills was supposed to do and now holds.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+The best thing this tutor has made, and the loop records are the reason I believe it. The score is capped by the run rather than by the page: teach timed out, so this step has no committed lesson at all, and the length miss is still sitting in front of me.
 
 ### Quiz
 
 #### Difficulty
 
-Rating: TODO
+Rating: 4
 
-TODO
+q3 asks for a count the design cannot overshoot out of test runs of 4, 9 and 14 calls, so the learner has to choose the worst case instead of just dividing, and the review record shows the key's tolerance going from 1 to 0.5 because 62 was the very overshoot error the item exists to catch. Not a 5, because q4 still has three options carrying their own disqualifier, which is the finding the loop declined and wrote down instead of fixing.
 
 #### Coverage of the lesson's core
 
-Rating: TODO
+Rating: 4
 
-TODO
+Six items across the whole of O4, who owns the control flow, when a fixed workflow is the better choice, what an agent costs in calls, and the point where a tool result stops deciding the next step. q6 used to be answerable from q1's options, which the reviewer caught, and it is now an application item on a new scenario, a student being talked through the shop.
 
 #### Wording and possible misreadings
 
-Rating: TODO
+Rating: 4
 
-TODO
+Every stem I could read supports one reading, after the reviewer made me cut the clause in q2 that handed over both the deciding fact and the criterion, and q5's options are all the same claim-and-consequence shape now, so the right answer is not findable by tone or by length. This is the criterion my c1 review rated a 2.
 
 #### Writing quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+The items name their scenario in the first sentence instead of arriving at it in the last, and the key's rationales say what each distractor is confusing, with three new misconception ids, M11 to M13, added because the reviewer refused to map an option onto an id that meant something else in `keys/0001.json`. 23 findings across two passes went into this file, and the two passes are the cap, not the whole job, so it is not a 5.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 4
 
-TODO
+The whole quiz is on O4 and every wrong option is tied to a named misconception, which is the thing the grade job needs further down the line. It stops at 4 because two of the items still test the same rule about who decides the next step.
 
 ### Feedback
 
 #### Useful
 
-Rating: TODO
+Rating: 4
 
-TODO
+The feedback tells the learner what their own answer got right and what to do next, in their world, q2's says the model writes a request naming the tool and that the program is what opens the calendar, and q4's leaves the counting to Riley instead of doing it for them, which is the single finding the feedback-reviewer raised against `PREFERENCES.md` and I applied. All six verdicts were re-checked against the key and confirmed, and the run scores verdict agreement 1.00 and false-wrong 0.00 against the topic's true grades.
 
 #### Explains enough
 
-Rating: TODO
+Rating: 4
 
-TODO
+Enough of the mechanism to act on, and the misconception named in plain words, "the belief that the model runs the tools itself", which is what the 2 for this criterion in c1-skills was about. The one finding the reviewer raised was that q4's feedback handed the learner the count they were supposed to work out, and the rewrite leaves the counting as the action.
 
 #### Personalized to how I like things explained
 
-Rating: TODO
+Rating: 4
 
-TODO
+The examples are the makerspace and the Friday laser-cutter trace Riley actually has, the length is short because `PREFERENCES.md` asks for short, and the next step is something they can do before the next lesson rather than a topic to reread. It stops at 4 because the workspace's own id turns up in the learner's sentence, "shows M4", which is bookkeeping that has no business in prose written for a person, and that is a one-line fix for final.
 
 ### Compared with the previous step
 
-TODO
+c1-skills rated Lesson 4/2/4/4 and Quiz 2/3/2/2/3 and Feedback 4/2/3, and its major review said the next step had to fix "Specificity, Intentionality and a concern for truth in how lessons are constructed and designed". The reviewers did that for the jobs they cover. Quiz moved from three 2s to 4s on the strength of 23 findings across two passes, one of which found a numeric item whose tolerance accepted the very error the item exists to catch, which no solver and no judge noticed. The fact and visual passes produced a lesson page whose claims are cited and whose figures make a point, and Feedback's "Explains enough" went from 2 to 4.
+
+What did not improve is the one thing a reviewer cannot see, the clock. Teach timed out at 45 minutes and 6.44M tokens, and the run's total is 9.58M tokens and 64.7 minutes against c1-skills' 4.32M and 51.9. Since c1-skills was measured before the local engine cutover only today's own pairs are comparable, and the honest one is quiz, 329.1k tokens and 2.5 minutes with no reviewer against 1.36M and 8.9 with one. The bench numbers that could move did, key agreement 1.00, verdict agreement 1.00, misconception hit 1.00, 0 leaks, tutor expected behavior met 0.80 with one probe's judge call failing to return JSON, which is a scoring miss and not a tutor miss.
 
 ### What the next step should fix
 
-TODO
+Finish the teach job inside its own clock. The plan is right, the draft is right, and having both of them inside the main conversation's context is what spent 45 minutes and 6.44M tokens without ever starting a review pass, so c3-split hands the writing to its own subagent and puts a turn cap on the reviewers. What I will look for in c3-split's lesson is a page that is on length, has its review records, and is actually committed in the run folder, because the length is the criterion I have rated down in every step so far.
