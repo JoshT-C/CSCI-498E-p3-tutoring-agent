@@ -46,7 +46,7 @@ The loop that earned its cost is the quiz one, and the one that did not is the v
 Did the lesson get better by your own ratings, and what did the split cost against `c2-review`?
 Say in one sentence whether you would pay that price again.
 
-TODO: your answer to prompt 3.
+Yes on my own ratings, no on the run. The page went from 3442 words at a length ratio of 0.765 to 4714 words at 1.048, an estimated 31.43 minutes against the 30 asked for, its pedagogy rating moved from 3 to 4 because the retrieval and the figures are decided in the plan before any prose exists, and its alignment with the learning goal got the first 5 I have given anywhere in this project. The split cost teach 4.63M tokens and its whole 45 minutes, against the 6.44M and 45 minutes of the step before it, so it gave back about 1.8M tokens and still never put a lesson into `lessons/`, and the run's total came down from 9.58M tokens to 7.70M with the jobs the split did not touch sitting where they were, quiz at 6.8 minutes and key agreement 1.00 where it had been 8.9 and 1.00. I would pay that price again, and in `final` I did, by keeping the planner and the writer and taking both review passes out of the job, because the plan is what fixed the length and the writing in its own context is what made the cost go down rather than up, while the passes were the only part of teach that had never once finished.
 
 ---
 

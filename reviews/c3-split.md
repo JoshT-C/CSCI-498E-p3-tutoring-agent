@@ -46,42 +46,44 @@ The scenario still timed out at 45 minutes, 6.44M tokens, no final lesson, and t
 
 ## Major review
 
-**Run:** bench/runs/c3-split/TODO
+**Run:** bench/runs/c3-split/20261210-033054-agent-architecture-m30-r1
 
 **Live tries:**
 
-TODO
+bench/runs/_live/20261210-022407-agent-architecture-m30-r1, the teach-only run with the planner and no writer, whose `drafts/plan-0001.md` is the artifact this round is about, and bench/runs/_live/20261209-235552-agent-architecture-m30-r1 for the c2 lesson I rated against it
 
 ### Lesson
 
 #### Technical correctness and facts
 
-Rating: TODO
+Rating: 4
 
-TODO
+The page cites 36 sources and every section of `drafts/plan-0001.md` names the line in `RESOURCES.md` its claims come from, which is the mechanism the fact-checker used to supply in a second read. The fact check itself never ran in this run, the clock ran out first, so correctness here rests on the plan's source column and on my own reading of the two sections that carry mechanism claims, the resend between steps and the curation section that says more context is not better. Both match the Anthropic and Claude Code pages in `RESOURCES.md`, and the numeric claims are labelled as illustrative, so 4 and not 5.
 
 #### Pedagogy
 
-Rating: TODO
+Rating: 4
 
-TODO
+The warm-up is two reveal-on-click recalls pointed at learning records 0001 and 0002 by id, there are 27 buttons in the page doing retrieval work, four figures each with a caption that states what to notice, and the practice feedback names the misconception it expects instead of restating the answer. It is a 4 and not a 5 because two `Check your answer` blocks in a 30 minute lesson is thin, the plan promised practice in more sections and the writer ran out of room for them.
 
 #### Alignment with the learning goal
 
-Rating: TODO
+Rating: 5
 
-TODO
+The page names objective O3 in its header, puts the win in Riley's own words from `MISSION.md`, "what to keep in context, what to save between sessions, and how to find the right page", says which two sessions it builds on, and ends where the mission goes, the design review in five weeks. Nothing on the page is there because it is interesting rather than because O3 needs it, which is the thing the plan was built to enforce.
 
 #### Overall quality
 
-Rating: TODO
+Rating: 4
 
-TODO
+4714 words, an estimated 31.43 minutes against the 30 asked for, a length ratio of 1.048, against 0.765 in the step before it. It is the best page this tutor has made and it is still a draft in `drafts/`, because teach spent its 45 minutes on the plan, the writing and the check and never got to place it in `lessons/`, so the score is capped by the run the same way the previous step's was.
 
 ### Compared with the previous step
 
-TODO
+c2-review rated Lesson 4/3/4/4 on a page that came in at 3442 words, 0.765 of the length, and said the next step had to finish teach inside its own clock. The split did the first half of that. The same job with a planner and a writer wrote 4714 words at a ratio of 1.048, the pedagogy rating moved from 3 to 4 because the interactivity is now planned rather than bolted on, and teach's cost fell from 6.44M tokens to 4.63M. It did not do the second half, teach timed out at 45 minutes again, and the run's lesson is a draft, which is the one thing the step promised.
+
+The jobs the split did not touch stayed where they were, quiz 6.8 minutes and key agreement 1.00 against 8.9 minutes and 1.00 in the previous step, both grades 1.00 verdict agreement and 0.00 false-wrong, 0 leaks. Tutor expected behavior met fell to 0.40 from 0.80, and that is a scoring artifact, two of the eight scoring calls came back with "no JSON object in the reply" and a probe whose judge failed is scored as not met, so I am reading it as a bench miss rather than a tutor miss, which is the same kind of thing as my own reviewer loop counting a pass that never ran.
 
 ### What the next step should fix
 
-TODO
+Teach has to put the file where the learner can read it. `final` takes the two review passes out of the job entirely and makes the check one read of the draft against the plan's source column, on the rule I wrote in DECISIONS.md, that a component goes when its cost is the clock and its findings are the kind I can make myself in one read. What I will look for in `final`'s two runs is a lesson in `lessons/` at a length ratio near 1.0 with its review record beside it, and a teach scenario that finishes inside 30 minutes, because the split proved the plan and the writing are cheap enough and the passes are what is left. The other thing to fix is my own reading habit, the tutor probes need replies I can judge, and a scoring call that fails should not be counted as a tutor failing to answer.
