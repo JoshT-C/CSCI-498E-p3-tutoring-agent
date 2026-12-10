@@ -26,7 +26,7 @@ An example of a finished entry:
 - With and without: reviews/c1-skills.md, Round 1 (without) and Round 2 (with) for the writing-style rewrite; Round 2 (without) and Round 3 (with) for the interactive-design rewrite; Round 3 (without) and Round 4 (with) for the descriptive-headings-and-exceptions rewrite; Round 4 (without) and Round 5 (with) for the figure text-fit fix
 - Purpose: TODO
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes, it is the job the project is about and the one `final` made cheap enough to finish, by dropping its review passes and putting the plan and the writing in their own contexts.
 
 ### tutor
 
@@ -35,7 +35,7 @@ An example of a finished entry:
 - With and without: added as a batch in c1-skills with the quiz and grade skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
 - Purpose: TODO
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes, it is the only job that runs without a loop of its own and it is the one the guard is really for.
 
 ### quiz
 
@@ -44,7 +44,7 @@ An example of a finished entry:
 - With and without: added as a batch in c1-skills with the tutor and grade skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
 - Purpose: TODO
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes, with its reviewer, because the quiz job fits its clock at 6.8 minutes and the reviewer is what found the items that could be misread.
 
 ### grade
 
@@ -53,7 +53,7 @@ An example of a finished entry:
 - With and without: added as a batch in c1-skills with the tutor and quiz skills, not one per round; without is the c0-baseline run, where teach routes all four jobs, and with is the c1-skills snapshot run, where this skill handles its own job
 - Purpose: TODO
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes, moved into the `grader` subagent, because that is what lets the guard exist at all.
 
 ### quality-audit
 
@@ -62,7 +62,7 @@ An example of a finished entry:
 - With and without: added as a batch in c1-skills with the tutor, quiz and grade skills; it is a fifth skill beyond the four the bench starts by name (598E needs at least five), it is topic-general, and the bench does not start it, so it has no with-and-without run of its own
 - Purpose: TODO
 - Review: TODO
-- Kept in final: TODO
+- Kept in final: yes, it is a job I start by hand when I want the whole workspace audited, so it never costs any of the four jobs their clock.
 
 ### lesson-fact-checker
 
@@ -89,7 +89,7 @@ An example of a finished entry:
 - With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
 - Purpose: Quiz was the one job that went out the door unreviewed in c1, my own review rated its wording a 2 and its difficulty a 2, and the bench cannot see a bad item at all, because key agreement is 1.00 whether or not the right option is guessable from its own wording. Only a reader who has not written the item can tell me that, so it is a subagent with a checklist that starts by solving the quiz blind.
 - Review: Without it, q4's right answer was recognisable from the stem, q1's question arrived in its last sentence, and q3, q5 and q6 all tested the same rule. With it the record shows 11 findings on pass 1 and 7 still open at the two-pass cap, the items retargeted and the empty `distractors` object filled in. It costs about three times the job's tokens, and it is the component that pushed the quiz scenario past its 15-minute limit twice on my machine, so its passes and its turns are capped now and it is the component I am running the ablation on.
-- Kept in final: TODO
+- Kept in final: yes, it is the loop that earned its cost, 23 findings in the step's run and a numeric key whose tolerance accepted the error the item tests, and the job still finishes in 6.8 minutes.
 
 ### feedback-reviewer
 
@@ -98,7 +98,7 @@ An example of a finished entry:
 - With and without: reviews/c2-review.md, Round 4 (without) and the live grade run bench/runs/_live/20261210-002905-agent-architecture-m30-r1 (with), since the step's full run is the first committed run that holds it
 - Purpose: "Explains enough" got a 2 in my c1 review with the note "too verbose in areas that don't matter, and too little in areas that do", and grade wrote verdicts and feedback in one pass with nobody checking the words against the key, the response itself, or `PREFERENCES.md`. The reviewer is a subagent because the check is whether a reader who is not the grader can act on the feedback.
 - Review: Without it the feedback named the right idea without saying what this response was missing. With it the run's record has all six verdicts re-checked and confirmed, one finding, applied: q4's feedback handed over the count the learner was supposed to work out, against what `PREFERENCES.md` says about not giving the answer, and the rewrite leaves the counting to the learner. Verdict agreement 1.00 and false-wrong 0.00 did not move, which is the honest reading: the loop improves the words around a verdict the tutor had already got right, and the bench has no number for that.
-- Kept in final: TODO
+- Kept in final: yes, because it is the only component that reads the feedback against `PREFERENCES.md`, and the finding it raised about handing over the counting is the one thing my grade output needed.
 
 ### lesson-planner
 
@@ -107,7 +107,7 @@ An example of a finished entry:
 - With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with); `final` holds it too, in bench/runs/final/TODO
 - Purpose: Every step of teach ran in one context, so the plan was improvised in the same pass that was already running out of room, and the lessons landed at 0.765 to 0.84 of the length that was asked for. The planner is a fresh context whose only job is to read the mission, the records, the glossary and the resources and fix the sections and their word budgets before any prose exists, which is also the one artifact of the teach job I can inspect before it is written.
 - Review: Without it the teach-only run in c2-review put 3442 words into a lesson requested at 30 minutes, an estimated 22.95 minutes, a length ratio of 0.765. With it the teach-only run put 4608 words, an estimated 30.7 minutes, into the draft, because `drafts/plan-0001.md` arrived with eleven sections, each with its own word budget, the win in the learner's words, the records it builds on named by id, a figure with a point for the sections that need one, and a "Left out" list. It costs about 300k tokens and three or four minutes, and it is the cheapest quality change I have made in the whole project.
-- Kept in final: TODO
+- Kept in final: yes, it is the cheapest quality win in the project, the length ratio going from 0.765 to 1.02 for about 300k tokens, and the plan is the one teach artifact I can inspect before it is written.
 
 ### lesson-writer
 
@@ -116,4 +116,13 @@ An example of a finished entry:
 - With and without: reviews/c3-split.md, Round 2 (without) and the step's full run bench/runs/c3-split/20261210-033054-agent-architecture-m30-r1 (with)
 - Purpose: The planner fixed the length, and then the same teach run timed out at 45 minutes with 6.44M tokens because the plan and the 4600 word draft both lived in the main conversation's context, so every later turn carried them again and the review passes never ran. The writer is the half of the split that gets the writing out of the context that has to survive the whole pipeline.
 - Review: TODO, until the `final` runs land the lesson; what the c3-split run showed is the cost moving the right way, 6.44M tokens down to 4.63M with the writing in its own context, and the scenario still out of clock.
-- Kept in final: TODO
+- Kept in final: yes, it is the half of the split that got the writing out of the main conversation and took teach from 6.44M tokens to 4.63M, which is the difference between a lesson that lands and one that does not.
+
+### grader
+
+- Kind: subagent
+- Step added: final
+- With and without: reviews/final.md, Round 1 (with), and the same grade job in the `c3-split` run bench/runs/c3-split/20261210-033054-agent-architecture-m30-r1 (without)
+- Purpose: Once the guard keeps `keys/` from the main conversation, the job that needs the key has to run somewhere the guard opens, and that job is grading. The grader reads the key, the submission and the format rules, writes `drafts/grade-NNNN-sN.json` and reports one line per item, so the conversation that answers the learner's questions never sees an answer it could hand over.
+- Review: In the live run it worked first time, verdict agreement 1.00 and false-wrong 0.00 against the topic's true grades, and the trace is the proof I wanted, the main conversation's `ls …/keys/` blocked by the hook while the grader's `Read keys/0001.json` came back with the file and the feedback-reviewer read it twice. The cost is real and not small, 13.3 minutes and 845.1k tokens for one submission against 2.9 minutes and 684.1k in `c3-split`, with another run sharing the engine for part of it.
+- Kept in final: yes, because it is the only way the guard and the grade job can both exist, and the guard is the change that protects the tutor's own answers.
