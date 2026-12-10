@@ -30,10 +30,12 @@ Read `FORMATS.md` too. It is the contract for the files you write.
 
 Read the grading guide at `.claude/skills/teach/references/GRADING.md`, then:
 
-1. Grade every item against the key, with a verdict and feedback per item.
-2. Write the grade to `grades/NNNN.json` in the format `FORMATS.md` shows.
-3. Write a learning record for what the grade showed, in the format at `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`.
-4. Give feedback that says what was right, what was wrong and why, at the learner's level and the tone `PREFERENCES.md` asks for.
+1. Grade every item against the key, with a verdict and feedback per item, and **draft** it to `drafts/grade-NNNN-sN.json` in the format `FORMATS.md` shows for `grades/NNNN-sN.json`. The draft stays in `drafts/`; the final grade is written once, in step 4.
+2. **Review the draft:** start the `feedback-reviewer` subagent with the Agent tool, passing `subagent_type: feedback-reviewer` so its own checklist loads. Its task message must name the draft grade's path, the quiz, its key and the submission it grades, and the paths of `PREFERENCES.md`, `NOTES.md` and the lesson on the quiz's objective to read. Wait for its report before you go on: do not write the final grade or the learning record while it runs.
+3. **Revise from the findings** in `drafts/`: fix every finding, or write in the record why you did not. Start the reviewer again only when a pass changed a verdict or an item's feedback: the loop runs at most two passes in total, and stops early when a review returns no findings.
+4. **Write the final grade** to `grades/NNNN-sN.json`, once, with your file-writing tool, never with a shell command. Then write `review-records/NNNN-sN-grade.md`: how many passes the reviewer ran, what each flagged (finding ids, one line each), and what you changed or declined and why.
+5. Write a learning record for what the grade showed, in the format at `.claude/skills/teach/references/LEARNING-RECORD-FORMAT.md`.
+6. Keep the feedback the reviewer was built to ask for: what this response got right, which part is missing or wrong and why, the misconception it shows when one applies, and one concrete next step, at the learner's level and the tone `PREFERENCES.md` asks for.
 
 ## Writing style
 
@@ -52,4 +54,5 @@ Write for the learner in plain, direct prose, in your feedback and every file th
 The current directory is the workspace root, and every path here is relative to it.
 Work only inside this folder, and never write anything under `.claude/`.
 The learner's files are `MISSION.md`, `NOTES.md`, `PREFERENCES.md` and the folders `learning-records/`, `lessons/`, `quizzes/`, `keys/`, `submissions/`, `grades/`, `assets/` and `cheatsheets/`.
+Your own working folders are `drafts/`, where a grade lives before the review loop has run on it, and `review-records/`, where what each review loop did is written down; neither is read by anything but you.
 `FORMATS.md` is the contract for any file you write that a script reads; follow it exactly.

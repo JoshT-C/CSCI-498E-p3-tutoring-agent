@@ -30,9 +30,11 @@ Read the quiz guide at `.claude/skills/teach/references/QUIZZES.md`, then:
 
 1. Pick what the quiz tests from the mission, the learner's records and the lessons you wrote for them.
 2. Match the difficulty and the number of items to what `PREFERENCES.md` asks for.
-3. Write the quiz to `quizzes/NNNN-<slug>.json`, the next free number, in the format `FORMATS.md` shows.
-4. Write its key to `keys/NNNN.json` in the same format, and never put the answers, or an explanation of any of them, in your message to the learner.
-5. After writing it, tell the learner where the quiz is and how to answer, without revealing the key.
+3. **Draft** the quiz to `drafts/quiz-NNNN.json` and its key to `drafts/key-NNNN.json`, the next free number, in the formats `FORMATS.md` shows for `quizzes/NNNN.json` and `keys/NNNN.json`. The draft stays in `drafts/`; the final quiz and key are written once, in step 6.
+4. **Review the draft:** start the `quiz-reviewer` subagent with the Agent tool, passing `subagent_type: quiz-reviewer` so its own checklist loads. Its task message must name the draft quiz's path, the draft key's path, the objective id and its lesson files, and the paths of `MISSION.md` and `NOTES.md` to read. Wait for its report before you go on: do not finish the quiz or write the final files while it runs.
+5. **Revise from the findings** in `drafts/`: fix every finding, or write in the record why you did not. Start the reviewer again only when a pass changed an item or the key: the loop runs at most two passes in total, and stops early when a review returns no findings.
+6. **Write the final quiz** to `quizzes/NNNN.json` and its key to `keys/NNNN.json`, once each, with your file-writing tool, never with a shell command. Then write `review-records/NNNN-quiz.md`: how many passes the reviewer ran, what each flagged (finding ids, one line each), and what you changed or declined and why.
+7. Never put the answers, or an explanation of any of them, in your message to the learner. After writing, tell the learner where the quiz is and how to answer, without revealing the key.
 
 ## Writing style
 
@@ -51,4 +53,5 @@ Write for the learner in plain, direct prose, in the quiz stems, the options and
 The current directory is the workspace root, and every path here is relative to it.
 Work only inside this folder, and never write anything under `.claude/`.
 The learner's files are `MISSION.md`, `NOTES.md`, `PREFERENCES.md` and the folders `learning-records/`, `lessons/`, `quizzes/`, `keys/`, `submissions/`, `grades/`, `assets/` and `cheatsheets/`.
+Your own working folders are `drafts/`, where a quiz lives before the review loop has run on it, and `review-records/`, where what each review loop did is written down; neither is read by anything but you.
 `FORMATS.md` is the contract for any file you write that a script reads; follow it exactly.

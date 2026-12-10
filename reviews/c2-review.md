@@ -39,13 +39,49 @@ Written words and aspects seem more clear now, with a direct c2a on many questio
 - Files: tutor/.claude/agents/lesson-visual-reviewer.md, tutor/.claude/skills/teach/SKILL.md
 - Why: the thoughts named a visual review agent as what the lessons still lack, and the annotated figure in `reviews/image.png` shows the two failures it must catch, a connector label colliding with its arrow and a diagram that lists its parts without carrying a point, so the teach loop now runs a visual pass after the fact-check pass and records its findings beside the fact-checker's.
 
+### Round 3
+
+**Run:** bench/runs/_live/20261210-001703-agent-architecture-m30-r1, a quiz-only run
+
+**My thoughts:**
+
+The visual pass did help, the teach-only run bench/runs/_live/20261209-235552-agent-architecture-m30-r1 records 13 findings on its first pass (F2 is the connector label crossing its arrow, the thing I marked up in reviews/image.png) and 8 more on the second, so the figures are now the strongest part of what this tutor makes. What has no review at all now is the quiz. The quiz-only run bench/runs/_live/20261210-001703-agent-architecture-m30-r1 scores fine, key agreement 1.00 and neither solver flags an ambiguous item, and that is exactly the problem: the bench only checks that two solvers agree with the key, not whether an item tests anything at all.
+
+q1 spends three sentences on Design X and Design Y before "Which difference makes Y an agent and X a workflow?" arrives, which is the same buried question I marked down in c1. q4's right answer is (d) "always these three steps in this order", which is the stem's own phrase "fixed workflow" wearing a different hat, so a student who never read the lesson can still pick it. And q3, q5 and q6 are the same rule, can the steps be fixed in advance, three times over, so O4's first half "tell workflows and agents apart by who owns the control flow" is carried by q1 and q2 alone while the second half gets four items.
+
+I want a reviewer for the quiz as a subagent, that answers the quiz itself before it is allowed to read the key, and reports the items where a second option is also defensible, the options that can be recognised from their shape instead of from the material, the stems whose question arrives in the last sentence, and which items are repeating a rule another item already tested.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/skills/quiz/SKILL.md
+- Why: the thoughts found the quiz the one job left with no review, with q4's right answer recognisable from its own wording, q1's question arriving in its last sentence and q3, q5 and q6 repeating a single rule; the quiz job now drafts to drafts/, has the quiz-reviewer answer the draft blind before it reads the key, revises at most two passes, and then writes the quiz, its key and `review-records/NNNN-quiz.md` once.
+
+### Round 4
+
+**Run:** bench/runs/_live/20261210-001942-agent-architecture-m30-r1, a quiz-only run
+
+**My thoughts:**
+
+The quiz reviewer earned its place, and it caught things the bench cannot see. Its first pass returned 11 findings, and the two that matter are Q1, "correct option restated the stem near-verbatim", which is the spot-the-difference problem I scored 3 on in c1, and Q4 of pass 2, that q1's correct option (c) pre-stated the "known in advance" criterion that q3 then asks the learner to produce itself, so the MCQ hands away the free response's answer. The final quiz is visibly better built, q1 now describes only what the two designs did and its right option makes the learner supply the link. It also caught a contract error no checker in the bench looks at, an empty `distractors` object on a numeric entry.
+
+The price is real though, 964.6k tokens and 8.6 minutes against 329.1k and 2.5 for the same job with no reviewer, almost three times, and the loop never converged, it hit the two-pass cap with 7 findings still open, so I am keeping the cap at two and watching what the full run's quiz actually looks like.
+
+What still has no review is the feedback on graded answers. grade writes verdicts and feedback in one pass, which is why "Explains enough" got a 2 in my c1 review, "too verbose in areas that don't matter, and too little in areas that do". I want a reviewer for that as a subagent too, reading a draft grade against the key, the submission and PREFERENCES.md, and reporting item by item what this learner would actually take away from the words they are given.
+
+**What changed:**
+
+- Kind: new subagent
+- Files: tutor/.claude/agents/feedback-reviewer.md, tutor/.claude/skills/grade/SKILL.md
+- Why: the thoughts named the grade job as the last one with no review, after the quiz loop proved a reviewer catches what the bench cannot; grading now drafts to drafts/, has the feedback-reviewer check every item's verdict and feedback against the key, the response and `PREFERENCES.md`, revises at most two passes, and then writes the grade file and `review-records/NNNN-grade.md` once.
+
 ## Major review
 
 **Run:** bench/runs/c2-review/TODO
 
 **Live tries:**
 
-TODO
+bench/runs/_live/20261209-235552-agent-architecture-m30-r1
 
 ### Lesson
 
