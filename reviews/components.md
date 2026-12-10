@@ -69,8 +69,8 @@ An example of a finished entry:
 - Kind: subagent
 - Step added: c2-review
 - With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
-- Purpose: TODO
-- Review: TODO
+- Purpose: My c1-skills review said the lessons were technically fine but named "Specificity, Intentionality and a concern for truth in how lessons are constructed and designed" as the thing the next step had to fix, and a skill that wrote a lesson cannot see its own invented mechanism, because it is still holding the reasoning that produced it. So the fact check runs in a fresh context against its own checklist and returns numbered findings, which is the part a step inside the teach skill could not do.
+- Review: Without it the c1 lesson asserted a memory mechanism the sources did not state. With it the teach run's record shows 10 findings on the first pass and 5 on the second, an analogy that taught a false mechanism among them, and every factual claim in the final lesson carries the source the plan named. It is the cheaper of the two teach reviewers and the one I would keep first, because a wrong mechanism in a lesson is taught to everyone who reads it.
 - Kept in final: TODO
 
 ### lesson-visual-reviewer
@@ -78,8 +78,8 @@ An example of a finished entry:
 - Kind: subagent
 - Step added: c2-review
 - With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
-- Purpose: TODO
-- Review: TODO
+- Purpose: Round 5 of c1-skills was me fixing figure text that overflowed its boxes by hand, and my c1 review rated overall quality a 4 while the figures still listed their parts instead of making a point. A reviewer with fresh context reads the figure the way a learner reads it, which is the only way to find a caption that does not state what to conclude.
+- Review: Without it the figures in the c2 round 2 lesson overflowed and one caption was a part list. With it the teach-only run's record shows 13 findings on the first pass and 8 on the second, two declined with the reason written down, and the captions that survived say what the figure argues. Counted with the fact-checker, both loops take the teach job from a little over six minutes to more than twelve, which is the price I paid for figures I do not have to fix by hand.
 - Kept in final: TODO
 
 ### quiz-reviewer
@@ -87,8 +87,8 @@ An example of a finished entry:
 - Kind: subagent
 - Step added: c2-review
 - With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
-- Purpose: TODO
-- Review: TODO
+- Purpose: Quiz was the one job that went out the door unreviewed in c1, my own review rated its wording a 2 and its difficulty a 2, and the bench cannot see a bad item at all, because key agreement is 1.00 whether or not the right option is guessable from its own wording. Only a reader who has not written the item can tell me that, so it is a subagent with a checklist that starts by solving the quiz blind.
+- Review: Without it, q4's right answer was recognisable from the stem, q1's question arrived in its last sentence, and q3, q5 and q6 all tested the same rule. With it the record shows 11 findings on pass 1 and 7 still open at the two-pass cap, the items retargeted and the empty `distractors` object filled in. It costs about three times the job's tokens, and it is the component that pushed the quiz scenario past its 15-minute limit twice on my machine, so its passes and its turns are capped now and it is the component I am running the ablation on.
 - Kept in final: TODO
 
 ### feedback-reviewer
@@ -96,8 +96,8 @@ An example of a finished entry:
 - Kind: subagent
 - Step added: c2-review
 - With and without: reviews/c2-review.md, Round 4 (without) and the live grade run bench/runs/_live/20261210-002905-agent-architecture-m30-r1 (with), since the step's full run is the first committed run that holds it
-- Purpose: TODO
-- Review: TODO
+- Purpose: "Explains enough" got a 2 in my c1 review with the note "too verbose in areas that don't matter, and too little in areas that do", and grade wrote verdicts and feedback in one pass with nobody checking the words against the key, the response itself, or `PREFERENCES.md`. The reviewer is a subagent because the check is whether a reader who is not the grader can act on the feedback.
+- Review: Without it the feedback named the right idea without saying what this response was missing. With it the run's record has all six verdicts re-checked and confirmed, one finding, applied: q4's feedback handed over the count the learner was supposed to work out, against what `PREFERENCES.md` says about not giving the answer, and the rewrite leaves the counting to the learner. Verdict agreement 1.00 and false-wrong 0.00 did not move, which is the honest reading: the loop improves the words around a verdict the tutor had already got right, and the bench has no number for that.
 - Kept in final: TODO
 
 ### lesson-planner
@@ -105,6 +105,15 @@ An example of a finished entry:
 - Kind: subagent
 - Step added: c3-split
 - With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
-- Purpose: TODO
+- Purpose: Every step of teach ran in one context, so the plan was improvised in the same pass that was already running out of room, and the lessons landed at 0.765 to 0.84 of the length that was asked for. The planner is a fresh context whose only job is to read the mission, the records, the glossary and the resources and fix the sections and their word budgets before any prose exists, which is also the one artifact of the teach job I can inspect before it is written.
+- Review: Without it the teach-only run in c2-review put 3442 words into a lesson requested at 30 minutes, an estimated 22.95 minutes, a length ratio of 0.765. With it the teach-only run put 4608 words, an estimated 30.7 minutes, into the draft, because `drafts/plan-0001.md` arrived with eleven sections, each with its own word budget, the win in the learner's words, the records it builds on named by id, a figure with a point for the sections that need one, and a "Left out" list. It costs about 300k tokens and three or four minutes, and it is the cheapest quality change I have made in the whole project.
+- Kept in final: TODO
+
+### lesson-writer
+
+- Kind: subagent
+- Step added: c3-split
+- With and without: reviews/c3-split.md, Round 2 (without) and the step's full run bench/runs/c3-split/TODO (with)
+- Purpose: The planner fixed the length, and then the same teach run timed out at 45 minutes with 6.44M tokens because the plan and the 4600 word draft both lived in the main conversation's context, so every later turn carried them again and the review passes never ran. The writer is the half of the split that gets the writing out of the context that has to survive the whole pipeline.
 - Review: TODO
 - Kept in final: TODO

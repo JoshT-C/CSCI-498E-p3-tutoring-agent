@@ -3,7 +3,7 @@ name: lesson-visual-reviewer
 description: Reviews a draft lesson's figures, layout and interactive elements for clarity and quality, and returns numbered findings. Use after the fact-check loop and before writing the final lesson; it only reports, it never edits.
 tools: Read, Glob, Grep
 model: sonnet
-maxTurns: 25
+maxTurns: 14
 ---
 
 # Lesson visual reviewer

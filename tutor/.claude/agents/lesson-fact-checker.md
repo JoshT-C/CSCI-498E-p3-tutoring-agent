@@ -3,7 +3,7 @@ name: lesson-fact-checker
 description: Fact-checks a draft lesson against named sources and returns numbered findings with evidence. Use it after drafting a lesson and before writing the final lesson; it only reports, it never edits.
 tools: Read, Glob, Grep, WebSearch, WebFetch
 model: sonnet
-maxTurns: 30
+maxTurns: 14
 ---
 
 # Lesson fact-checker
