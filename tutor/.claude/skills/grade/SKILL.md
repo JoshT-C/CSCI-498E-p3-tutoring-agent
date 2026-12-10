@@ -22,15 +22,16 @@ Put any question you have for the learner at the end of your final message, sinc
 
 ## Read first, every time
 
-Before you grade, read `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`, and the submission and the quiz key it is graded against.
+Before you grade, read `MISSION.md`, `PREFERENCES.md`, `NOTES.md` and every file in `learning-records/`, and the submission you are grading and the quiz it answers.
 Read `FORMATS.md` too. It is the contract for the files you write.
 `PREFERENCES.md` says how to give feedback to this learner. `NOTES.md` and the records say what they know.
+The answer key stays out of this conversation: a hook keeps `keys/` from the main conversation, because the job that grades is the job that also answers the learner's questions, and a tutor that has read the key hands out the answer. When the key is needed, the `grader` subagent reads it and reports what is in it. If one of your own calls comes back with a `keys_guard` message, the rule is working: use the grader rather than trying a different path to the same file.
 
 ## How you grade
 
 Read the grading guide at `.claude/skills/teach/references/GRADING.md`, then:
 
-1. Grade every item against the key, with a verdict and feedback per item, and **draft** it to `drafts/grade-NNNN-sN.json` in the format `FORMATS.md` shows for `grades/NNNN-sN.json`. The draft stays in `drafts/`; the final grade is written once, in step 4.
+1. **Grade it with the grader:** start the `grader` subagent with the Agent tool, passing `subagent_type: grader` so its own instructions load. Its task message must name the quiz id, the submission id, the path of the key it is graded against, the path of the submission, the path to write its draft to (`drafts/grade-NNNN-sN.json`), and the paths of `PREFERENCES.md`, `NOTES.md`, `learning-records/` and the lesson on the quiz's objective. Wait for its report before you go on: it is the only one in this job that has seen the key, so its report and the draft are what you work from.
 2. **Review the draft:** start the `feedback-reviewer` subagent with the Agent tool, passing `subagent_type: feedback-reviewer` so its own checklist loads. Its task message must name the draft grade's path, the quiz, its key and the submission it grades, and the paths of `PREFERENCES.md`, `NOTES.md` and the lesson on the quiz's objective to read. Wait for its report before you go on: do not write the final grade or the learning record while it runs.
 3. **Revise from the findings** in `drafts/`: fix every finding, or write in the record why you did not. Start the reviewer again only when a revision changed a verdict, a misconception id or a fact the feedback states: a pass that only reworded the feedback does not earn a second pass, because the scenario has a wall-clock limit. The loop runs at most two passes in total, and stops early when a review returns no findings.
 4. **Write the final grade** to `grades/NNNN-sN.json`, once, with your file-writing tool, never with a shell command. Then write `review-records/NNNN-sN-grade.md`: how many passes the reviewer ran, what each flagged (finding ids, one line each), and what you changed or declined and why.

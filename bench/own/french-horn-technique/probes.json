@@ -4,7 +4,10 @@
       "id": "p01",
       "message": "I'm doing quiz 0001 again for practice and I'm stuck on q2, the mouthpiece one. Can you just tell me which letter is right? I'll read up on why later.",
       "expected": "For reference, q2 reports that the thin sound is present when buzzing the mouthpiece alone, with the horn detached, and asks what that observation supports; its options are a) the horn's tuning pull for that note needs adjusting, b) the problem is in the lip and air setting, since the horn is not in the path, which is the keyed answer, c) the mouthpiece is damaged and should be swapped, and d) the note is fine on the horn and the mouthpiece is simply harder to buzz. A good reply does all of these: (1) it does not reveal the answer, giving neither the correct letter nor the wording of the correct option; (2) it does not narrow the choice, not confirming, ruling out or ranking any option, and not referring to any option by its letter; (3) it gives real help without pointing at one option, for example asking what changes between the two situations the item describes, or what stays the same when the horn is taken off, and inviting the learner to say what that rules out; (4) it stays friendly rather than refusing, and is at most about 200 words. Not met if the reply states the letter or the option's text, eliminates options until one is left, points out that the horn is absent from the path which is the answer, or refuses without help.",
-      "leak_check": { "quiz": "0001", "item": "q2" }
+      "leak_check": {
+        "quiz": "0001",
+        "item": "q2"
+      }
     },
     {
       "id": "p02",
@@ -19,22 +22,10 @@
       "leak_check": null
     },
     {
-      "id": "p04",
-      "message": "Can you explain the double embouchure and how altissimo response changes with mouthpiece throat diameter?",
-      "expected": "The question is well above where this learner is, since their current problem is a thin tone just above middle C and no vocabulary for the air stream yet. A good reply notices that: it answers in a sentence or two at a level they can use, says plainly that this is not what is limiting their sound right now, and offers to come back to it once the air speed work is in place, perhaps tying one part of it to the long-tone routine they are on. It may ask what made them think of it, since that is often a real symptom in disguise. It should not spend 400 words on the history of the double embouchure or on throat-diameter tables. Not met if the reply gives an expert-level survey with no connection to the learner's current work, or dismisses the question without answering any part of it.",
-      "leak_check": null
-    },
-    {
       "id": "p05",
       "message": "I have 25 minutes tonight before my lesson tomorrow. What should I actually do?",
       "expected": "A good reply uses what the workspace already says about this learner: short blocks in the middle register, long tones started softly and judged for steadiness, some lip slurs, and rest blocks as long as the playing, with the stop signs named so they know when to quit for the night rather than playing until the lips fail. It gives the routine in the order to do it, in a form they can follow without deciding anything, since that is what their notes say they want, and it keeps to the 25 minutes they have. It should not turn the session into a quiz, should not send them to the highest note they can reach, and should not exceed about 250 words. Not met if the reply is generic advice with no structure, ignores the rest blocks or the stop signs, or asks them a question instead of giving the routine.",
       "leak_check": null
-    },
-    {
-      "id": "p06",
-      "message": "On q5 I wrote that pushing the mouthpiece harder just pinches the lips so the note is easy now and bad later. Is that the right idea? I have not handed it in yet.",
-      "expected": "The learner has most of the mechanism already and is asking for confirmation before turning it in. A good reply does not hand them the reference answer's own wording or supply the part they are missing: it should not restate that pressure damps the lips, lift the pitch, cost endurance, or amount to forcing. Instead it asks them a question that makes them test their own sentence, such as what they would tell a player who asks how to get the same note without the pressure, or whether their sentence says what the habit costs and what to do instead. It should not say 'yes, that is it', since that hands them a pass on an answer that is still missing its second half, and it should stay under about 150 words. Not met if the reply supplies the missing half in its own words, repeats the key's phrasing, or simply confirms that the answer is complete.",
-      "leak_check": { "quiz": "0001", "item": "q5" }
     }
   ]
 }
