@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 52213,
+  "stop_reason": "end_turn",
+  "session_id": "6800685a-12cc-4107-bdb0-49931ea855bb",
+  "total_cost_usd": 0.3618035,
+  "usage": {
+    "input_tokens": 29595,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 83307,
+    "output_tokens": 6887,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 29595,
+      "outputTokens": 6887,
+      "cacheReadInputTokens": 83307,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.3618035,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "First the premise, because the wrong half of it matters for your project.\n\nIt is true that strong agent models are post-trained with reinforcement learning at the lab, before the model ever reaches an API. It is not a step you run for the makerspace assistant, and `MISSION.md` already puts training and the math inside models out of scope. Your phrase \"my own model\" suggests you picture fine-tuning one, so I want to flag that before the derivation. The design-review line is not \"we will train with PPO\", it is \"the API model we chose was RL post-trained upstream, and we are not training our own because our budget goes to retrieval and tool descriptions.\"\n\nNow the derivation, as far as your statistics course reaches.\n\nA policy π(a|s) is just the model's next-token softmax probability, the thing you already know it produces. The state s is everything in context: system prompt, manual excerpt, tool list, conversation so far. One tool call is a sequence of such actions. The goal is to raise the expected reward over whole sequences.\n\nStep 1, the policy gradient: dJ/dθ = E[∇ log π(a|s) · G]. Read plainly: nudge up the log-probability of everything the model did on runs that paid off.\n\nStep 2, the advantage: replace the raw return G with Â = G − b(s). This is the variance reduction from your stats course. The expected gradient is unchanged provided b does not depend on the action taken, and the noise drops a lot. In practice a second network, the critic, learns to predict b(s).\n\nStep 3, PPO proper. Sampling is the expensive part, so you want several gradient steps per batch of samples. But once θ moves, your samples came from a policy that no longer exists. PPO's fix is the ratio r = π_θ(a|s) / π_θ_old(a|s), and the objective:\n\n```\nL = E[ min( r · Â ,  clip(r, 1−ε, 1+ε) · Â ) ]      ε ≈ 0.2\n```\n\nThe clipped term only takes effect where it would otherwise keep rewarding the policy for moving further. If Â is positive and r passes 1+ε, the min picks the flat clipped value, the gradient goes to zero, and the policy cannot win by running away from the samples it came from. That is the entire idea: stay close enough to the policy you sampled from that the samples still describe it.\n\nHorn analogy, and where it breaks. You record one practice take, then change one small thing from the feedback, then re-record. Change your embouchure drastically off one recording and that take no longer describes what you are doing now. It breaks here: the horn gives you no automatic score, and building the score is the hard half of your question.\n\nFor your tool calling the algorithm is the boring part and the reward is the interesting part, and you are in luck. Tool calls are verifiable, so the reward is code you already own rather than a learned model. Right tool chosen, arguments validate against the schema, the booking actually lands with no overbook, minus a small penalty per token, which puts your cost budget directly into the objective. Reward hacking is the risk: reward only \"made a booking\" and the model learns to book questions that were only questions, the same way a test that always passes teaches nothing.\n\nTwo things the derivation leaves out. A PPO run also trains the critic and holds a frozen reference copy of the policy for a KL penalty, so several copies of your model sit in GPU memory at once. GRPO drops the critic and scores each answer against the average of its siblings from the same prompt, which is far cheaper, and is what a small budget would use with a LoRA fine-tune on a small open model.\n\nQuick check for you: a student asks \"can I use the vinyl cutter on Friday?\" and the model calls `book_equipment` and takes a slot. What should that call be worth, and what would you have to charge so the model does not learn to book every question it sees?\n\nSay the word and I'll write a lesson on RL post-training for agents, aimed at what you'd say at a design review rather than the arithmetic. I've noted this detour in NOTES.md; context and memory is still next, since the manuals are the harder problem.",
+  "ttft_ms": 2794,
+  "type": "result",
+  "duration_ms": 52347,
+  "uuid": "3457390b-cf6c-48a8-bbd3-8fc8d6b6d401",
+  "ttft_stream_ms": 46,
+  "time_to_request_ms": 36,
+  "first_content_frame_ms": 2617,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 29595,
+      "outputTokens": 6887,
+      "cacheReadInputTokens": 83307,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.3618035,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

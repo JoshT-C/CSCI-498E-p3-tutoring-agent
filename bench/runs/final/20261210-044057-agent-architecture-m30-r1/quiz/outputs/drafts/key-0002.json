@@ -1,0 +1,60 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "The difference is who picks the steps: predefined code paths in a workflow, the model's own choices at run time in an agent. The same model and the same tools can sit on either side of that line. Option a shows M1, that agent-ness comes from a bigger model or more rules in the prompt. Option b shows M7, that the number of model calls makes an agent, when a workflow can call the model once per step too. Option d shows M8, that an agent works without tools, when a toolless agent could only guess at the calendar.",
+      "distractors": {"a": "M1", "b": "M7", "d": "M8"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The code owns the control flow here: which steps run, and in what order, were settled before any request arrived, and the model only fills in the text of each step. Options a and d show M9, that anything the model decides counts as control flow; in this flow the model's answers do not decide what runs next, and choosing a step's wording is not directing the run. Option c is true but beside the point, because holding the data a step reads is not the same as fixing the sequence of steps.",
+      "distractors": {"a": "M9", "d": "M9"}
+    },
+    {
+      "id": "q3",
+      "answer": "the steps can be predicted in advance",
+      "accepted": [
+        "the steps can be predicted",
+        "the steps are known in advance",
+        "the steps are known ahead of time",
+        "the steps can be known ahead of time",
+        "the steps can be fixed in advance",
+        "the steps are predictable",
+        "the steps can be written down ahead of time",
+        "the steps can be written out before the request arrives",
+        "the steps do not depend on what earlier steps return",
+        "the steps are always the same for every request",
+        "the number and order of the steps are known in advance",
+        "the number of model calls the job needs is known in advance",
+        "one fixed set of steps covers every case",
+        "every request follows the same path",
+        "the same path works for every request",
+        "the path can be hardcoded",
+        "the path can be hard-coded",
+        "the path can be hard coded"
+      ],
+      "rationale": "A fixed workflow needs a coded path for every case, so it is the right design when the steps are known or predictable in advance; a job whose steps depend on what each step turns up needs the model to choose them. Full credit needs that predictability idea, including concrete forms such as the same steps for every request or a path that can be written out beforehand. An answer about cost, budget, model size or tool count alone is partial: the stem fixes the model and the tools, and cost follows the design rather than deciding it. Riley's answer on quiz 0001 showed M4, so watch for an answer that says the model decides the steps because it runs the tools."
+    },
+    {
+      "id": "q4",
+      "answer": 960,
+      "tolerance": 1,
+      "rationale": "The capped worst case is 8 calls per request, so 8 x 120 = 960 model calls a day, which is over the 900 the budget allows. The same day through the fixed workflow is 3 x 120 = 360 calls, and the code fixes that figure, so the team can promise it; the agent's daily total only holds at 960 because the program caps each run at 8 calls. That is the point of the item: an agent trades predictable model use for steps the model picks, which matters against a small budget. An answer of 720 used the trial average, 360 is the workflow's figure, and 900 is the budget rather than what the runs would use. An answer above 960, or that the total cannot be known, should be graded on its reasoning: the stem says each run is capped at 8 calls, and an answer resting on the loop needing no stopping condition is M6."
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "Steps known in advance give repeatable handling and a known number of model calls per request, which is what identical handling and a small budget ask for. Option a shows M10, that a routine high-volume job wants an agent; repetition argues for a workflow, because the same path is written once and tested. Option c offers a taste for autonomy as a reason and shows M10. Option d shows M11: a written workflow can still fail at a step, and its real advantage is that each step can be tested, not that it cannot go wrong.",
+      "distractors": {"a": "M10", "c": "M10", "d": "M11"}
+    },
+    {
+      "id": "q6",
+      "answer": "d",
+      "rationale": "The model directs this run, so the model owns the control flow, and a run whose next step comes from the model's output has no step count the team can promise in advance. Options a and b show M12, that whoever executes the tools, or fixed the tool menu, owns the flow: the program carries out each tool and may cap the run, without choosing the sequence of steps. Option c fails on the facts and on the test: the tool list stays fixed while the run goes on, and the model's choices do own the sequence. Naming this design as an agent is what makes it the right shape for a job whose steps are not known in advance.",
+      "distractors": {"a": "M12", "b": "M12"}
+    }
+  ]
+}

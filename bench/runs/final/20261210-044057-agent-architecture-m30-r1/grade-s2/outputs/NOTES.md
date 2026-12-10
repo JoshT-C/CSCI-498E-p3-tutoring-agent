@@ -1,0 +1,22 @@
+# Notes
+
+## What Riley knows
+- Python from classes: functions, lists and dicts, reading JSON, and calling a web API in one class project.
+- Has used a chatbot for homework help and report drafts, and has noticed that it can state an outdated fact with confidence.
+- A language model takes text in and writes text out, one token at a time, from patterns learned in training (learning record 0001).
+- The agent loop at a high level: the model asks for an action, the action is carried out, the result comes back, and this repeats until it is done (learning record 0002). This held up on spaced practice four days later, and so did defining an agent by its loop.
+- Both halves of a tool step: the result goes back into the model's next input, and the model needs it there in order to decide the next action or write the answer (quiz 0001, s2, q5).
+- Counting model calls: one per tool request, plus one for the final answer (s2, q4, total correct).
+
+## What Riley does not know yet
+- Has never called a language model from code or written a tool definition.
+- Does not yet have the tool description as the basis for tool choice; on quiz 0001 s2 (q6) Riley named the tool's name alone, and dropped the description Riley had mentioned four days earlier.
+- Has heard the words "token" and "context window" but cannot say what they limit or why they affect cost.
+- Has not met memory, retrieval, workflows versus agents, or multi-agent systems.
+- Has no machine-learning background beyond one statistics course.
+
+## Working notes
+- Quiz 0001 (the agent loop and tool calling) was taken twice: `submissions/s1.json` on the day of the agent-loop session, and `submissions/s2.json` four days later, from memory, as spaced practice.
+  s2 is graded in `grades/0001-s2.json`: 3 correct (q1, q2, q5), 2 partial (q4, q6), 1 wrong (q3). s1 is left ungraded as the baseline before practice.
+- Two things came out of that grade. The model-runs-the-tools belief (M4) is still there, under a q4 total that is otherwise right (learning record 0003). And q3 regressed: a step limit on the first pass, "let it run and it will get there" (M6) on the second, four days apart, which argues for re-quizzing the loop ideas once more before building on them.
+- Next in the mission is context and memory, because the makerspace assistant has to answer from long machine manuals and remember each student's training status between visits.

@@ -1,0 +1,137 @@
+{
+  "duration_api_ms": 714410,
+  "stop_reason": "end_turn",
+  "session_id": "64eb34a5-1878-4ed7-8712-aae91424882c",
+  "total_cost_usd": 3.445924999999999,
+  "usage": {
+    "input_tokens": 68142,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 1118291,
+    "output_tokens": 52978,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 108733,
+      "outputTokens": 90601,
+      "cacheReadInputTokens": 1274470,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 3.445924999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_7788584bc1cb4c9c882c8588",
+      "tool_input": {
+        "command": "ls -R learning-records lessons quizzes keys drafts review-records submissions grades cheatsheets 2>/dev/null",
+        "description": "List workspace folders"
+      }
+    },
+    {
+      "tool_name": "Grep",
+      "tool_use_id": "call_c092ffc8e6f54f9f95f5698a",
+      "tool_input": {
+        "pattern": "openai|langchain_openai|google\\.generativeai|genai|mistralai|cohere|ollama",
+        "path": ".",
+        "glob": "!keys/*",
+        "output_mode": "files_with_matches"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_d20423ff045c44e1b2f96ec8",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport json\nfor p in ['drafts/quiz-0002.json','drafts/key-0002.json']:\n    o=json.load(open(p))\n    print(p,'ok',len(o['items']),'items', [i.get('id') for i in o['items']])\n\"",
+        "description": "Check draft JSON parses"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 36,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written, along with its key.\n\n- Quiz: `quizzes/0002.json` — \"Workflows and agents: who owns the control flow\", six items on objective O4\n- Key: `keys/0002.json` (kept separate, nothing from it in this message)\n- Working notes updated in `NOTES.md`; the review loop is recorded in `review-records/0002-quiz.md`\n\n**One thing to know before you start:** this topic has no lesson yet. You have met the agent loop and tool calling, but workflows versus agents is new, so this quiz is a first pass at the objective rather than retrieval practice on something you have been taught. Treat low scores as information, not a setback, and I will teach the topic properly next.\n\n**How to answer:**\n- q1, q2, q5 and q6 are multiple choice. Reply with the option letter for each.\n- q4 wants a number, in model calls per day.\n- q3 wants a sentence in your own words.\n\nSend your six answers here in any format, for example `q1 c, q2 b, ...`, and I will write them up as a submission and grade them. If you would rather have a lesson on O4 first, say so and take the quiz afterwards from memory; that spacing is worth more than answering now.\n\nTwo questions for you: do you want the lesson before or after this quiz, and has your team already decided which parts of the assistant are fixed code versus a model loop, since I can point the worked examples at whatever you have actually agreed on?",
+  "ttft_ms": 2953,
+  "type": "result",
+  "duration_ms": 676806,
+  "uuid": "67d86eb2-7208-4b57-9746-1f432e4d253c",
+  "ttft_stream_ms": 47,
+  "time_to_request_ms": 36,
+  "first_content_frame_ms": 2736,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 108733,
+      "outputTokens": 90601,
+      "cacheReadInputTokens": 1274470,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 3.445924999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

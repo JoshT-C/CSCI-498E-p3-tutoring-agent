@@ -1,0 +1,68 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team sketches two designs for the assistant's booking job. Both call the same model. What makes one a workflow and the other an agent?",
+      "options": [
+        {"id": "a", "text": "A workflow needs the model to be given more rules in its prompt, while an agent needs fewer"},
+        {"id": "b", "text": "A workflow calls the model a single time per request, while an agent calls it several times"},
+        {"id": "c", "text": "A workflow fixes the steps in code, while an agent lets the model choose each next step"},
+        {"id": "d", "text": "A workflow uses tools to reach outside data, while an agent relies on what the model already knows"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The assistant runs the same flow for every booking request: the model reads the student's message and writes down a machine name, the program looks that name up in the machine list, and the program hands the result back for the model to write the reply. Who owns the control flow in this design?",
+      "options": [
+        {"id": "a", "text": "The model, because it chooses the words of the reply and the machine name to look up"},
+        {"id": "b", "text": "The code, because it settles which steps run and in what order before the request arrives"},
+        {"id": "c", "text": "The code, because it holds the machine list that every step of the flow depends on"},
+        {"id": "d", "text": "The model, because the answers it writes decide which step runs next in the flow"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your team is deciding whether to build the booking flow as a fixed workflow. It would use the same model and the same tools as the agent version. What must be true of the booking job's steps for the fixed workflow to be the right design?"
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your team must pick one design for the 120 booking requests it expects each day, and its budget allows 900 model calls a day. The fixed workflow makes exactly 3 model calls per booking request. The agent version is capped in code at 8 calls per request, and in trials it averaged 6 calls per request. How many model calls a day would the agent version use if every request took its capped worst case?",
+      "unit": "model calls"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At the design review the team must justify how the booking flow is built. Its two requirements are that identical requests get identical handling, and that model use stays inside a small budget. Which assessment of the booking flow fits both requirements?",
+      "options": [
+        {"id": "a", "text": "An agent fits better, because a job repeated hundreds of times a day is exactly what an agent is for"},
+        {"id": "b", "text": "A workflow fits, because its steps are known in advance, so behavior and daily model use stay predictable"},
+        {"id": "c", "text": "An agent fits better, because it chooses its own steps, and that flexibility is the newer and better approach"},
+        {"id": "d", "text": "A workflow fits, because a workflow cannot go wrong once it is written, while an agent can go wrong"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "For the troubleshooting job the team tries a different shape: the model is given the goal of finding out why a 3D print failed, and as the run goes on it chooses the next tool to call and decides when the run has finished. Which statement about who owns the control flow in this design is right?",
+      "options": [
+        {"id": "a", "text": "The code owns it, because the program is the part that carries out each tool"},
+        {"id": "b", "text": "The code owns it, because the tool list was fixed before the run started"},
+        {"id": "c", "text": "Neither owns it, because the tool list and the model's answers both change from step to step"},
+        {"id": "d", "text": "The model owns it, so the team cannot promise a fixed number of steps for this job"}
+      ]
+    }
+  ]
+}

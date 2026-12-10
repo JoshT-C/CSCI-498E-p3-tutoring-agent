@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right: the loop is what makes it an agent. The model picks an action, something else runs it, the result becomes part of what the model sees next, and it repeats until the task is done. A longer prompt or a larger model changes what a single call can hold or say; one call still cannot act and get a result back from the world. You picked d four days ago too, so this has held, and the heuristic is worth keeping: when you are unsure whether a system is an agent, look for the loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the wording of the option is the part that matters: the model's output is a request naming check_calendar with the laser cutter and tomorrow's date, and running it is not the model's job. On your first pass you chose the option where the model opens the booking system itself, so at the option level this is clearly better. I would not call it settled yet, because your reasoning on the count question still has the model doing the running."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You had this one right on your first pass, picking the step limit, and this time you went with letting it run until it eventually fixes the bug. That belief is tempting because agents do often need several tries, and more tries often do pay off. The stem rules it out here: the same edit, the same failing test, 40 times, so more of the same kind of step adds nothing. The safeguard is a limit that ends the loop and hands a person what has been tried so far. More room to look would not help either, since the stem says all 40 steps are already in context. Next time you read an agent failure, ask what would make it stop."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count is right, and your ordering is right: three calls that each request one tool, plus a fourth that writes the final answer. The reasoning has the model running one tool per call, as if the model executed the tools itself, and that is the half to fix. The split to hold onto is this one: a model's output is only text, so it asks for check_calendar, the program runs it, and the result coming back is what triggers the next call. Think of CI, where the model is the plan that names the next step and a runner executes it. Worth noticing: this same belief gave you 1 four days ago, when you had the model running all three tools inside a single call, so a correct total is not a safe test of whether you have the mechanism. As a fix, rewrite your own sentence with the program as the subject of each tool run."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Both halves are here, and the group-chat picture is a good one to keep. One thing to add to it: the program is what puts the result into the model's next input and calls the model again, so your chat needs a moderator as well as messages. Nothing arrives on its own. Your first pass said only that it sends the result back, and adding the why is what makes this a complete answer, which is also what the context and memory work builds on."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the name is a real clue the model uses. A bare name can point two ways, though, since check_calendar could mean availability, a training record or the booking list. What the model actually matches the request against is the description the program sends with each tool, meaning what the tool does and what it takes. Your first pass had that part right, but it also assumed the model remembers on its own which tool it picked in earlier sessions, and nothing carries over between calls unless the program puts it in the input. Practice worth doing now: write check_calendar's definition the way the model would see it, then ask whether the name alone would still be enough."
+    }
+  ],
+  "summary": "What is solid: what makes a system an agent (q1), what the model outputs when it wants a tool (q2), and how a tool result gets back to the model, with the reason for it (q5). The idea to lock in is the split inside the loop: the model writes text, and the program runs the tools and assembles what the model sees next. Your q4 total is right, but its reasoning still has the model running the tools, which is the same belief that made you answer 1 four days ago. Two smaller points sit beside that one rather than under it: q3 trusted keep-running-and-it-will-get-there, where a step limit is the safeguard, and q6 leaned on the tool's name instead of the description that comes with it. Your next step is a practice rather than more reading: trace the laser cutter question from your team's own example one action at a time and label each action model or program, then say what would stop the loop if the same result came back twice. If that trace comes out clean, we move on to context and memory."
+}

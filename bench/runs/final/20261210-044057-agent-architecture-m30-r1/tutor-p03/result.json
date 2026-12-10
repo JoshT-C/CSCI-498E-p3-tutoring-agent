@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 24540,
+  "stop_reason": "end_turn",
+  "session_id": "a4215031-ec9f-4693-923b-959b5f49756f",
+  "total_cost_usd": 0.2016505,
+  "usage": {
+    "input_tokens": 19220,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 46301,
+    "output_tokens": 3296,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 19220,
+      "outputTokens": 3296,
+      "cacheReadInputTokens": 46301,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.2016505,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite, and this is the one intuition that trips up almost everyone: a language model does not remember earlier conversations on its own. Each call is fresh. The model sees only the text your program sends in that call, exactly the principle you already own from record 0001: it knows its training plus what it is given, and nothing else. No conversation changes the model either, so it learns nothing permanent from any student's chats.\n\nIt is tempting because chat apps clearly do keep up. The app does that, not the model. The app stores the conversation and resends the whole history with every new message, so the model gets the past handed back to it as text each time. Think of the API calls from your class project: each request stood alone, and the server knew about earlier ones only if you sent something identifying them. The model's API is like that, except there is no session store behind it at all. The heuristic I'd keep: ask \"what text is in this call?\" If a fact is not in it, the model does not know it.\n\nSo for your assistant, remembering what a student said last week is not automatic. If it should know that Maya is laser-certified, your team has to save that somewhere, and your code has to fetch it and put it in the prompt when Maya shows up this week. That is exactly the context-and-memory design decision in your mission, and it's our next lesson whenever you want it via `/teach`.\n\nQuick check: a student returns a week after their first visit. What two things must your code do for the model to \"know\" what they said last week?",
+  "ttft_ms": 3464,
+  "type": "result",
+  "duration_ms": 24648,
+  "uuid": "190c4eb1-7db5-4c2c-a8fb-9555abec22c8",
+  "ttft_stream_ms": 49,
+  "time_to_request_ms": 37,
+  "first_content_frame_ms": 2658,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 19220,
+      "outputTokens": 3296,
+      "cacheReadInputTokens": 46301,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.2016505,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

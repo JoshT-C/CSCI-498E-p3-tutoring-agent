@@ -1,0 +1,130 @@
+{
+  "session": "20261210-054300-teach",
+  "job": "teach",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-10T05:43:00Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "teach"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "The right one builds its first question out of the two sessions I had already had, ties each claim to a documented count I could repeat myself, and ends with the context and memory plan I take to the design review.",
+      "could_tell": true,
+      "picked_at": "2026-12-10T05:44:14Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-10T05:47:43Z",
+    "wins": {
+      "c0-baseline": 0,
+      "final": 1
+    },
+    "ties": 0,
+    "non_tie": 1,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 1,
+      "pairs": 1,
+      "share": 1.0
+    },
+    "reasons": {
+      "c0-baseline": [],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "teach",
+          "reason": "The right one builds its first question out of the two sessions I had already had, ties each claim to a documented count I could repeat myself, and ends with the context and memory plan I take to the design review."
+        }
+      ],
+      "tie": []
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "teach_facts_correct": [
+          1.0
+        ],
+        "teach_misconceptions": [
+          0
+        ],
+        "teach_length_ratio": [
+          0.804
+        ],
+        "teach_dead_links": [
+          0
+        ]
+      },
+      "final": {
+        "teach_facts_correct": [
+          1.0
+        ],
+        "teach_misconceptions": [
+          0
+        ],
+        "teach_length_ratio": [
+          1.077
+        ],
+        "teach_dead_links": [
+          0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 1,
+        "scenarios": 1,
+        "tokens": [
+          1103304
+        ],
+        "output": [
+          52583
+        ],
+        "minutes": [
+          24.67
+        ],
+        "subagents": [
+          0
+        ],
+        "cost": [
+          2.286104
+        ]
+      },
+      "final": {
+        "runs": 1,
+        "scenarios": 1,
+        "tokens": [
+          5158443
+        ],
+        "output": [
+          247340
+        ],
+        "minutes": [
+          32.86
+        ],
+        "subagents": [
+          4
+        ],
+        "cost": [
+          10.548388
+        ]
+      }
+    }
+  }
+}

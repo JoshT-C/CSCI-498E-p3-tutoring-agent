@@ -1,0 +1,356 @@
+{
+  "session": "20261210-054301-grade",
+  "job": "grade",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-10T05:43:01Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q1"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q2"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q3"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q4"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q5"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s1/q6"
+    },
+    {
+      "pair_id": "007",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q1"
+    },
+    {
+      "pair_id": "008",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q2"
+    },
+    {
+      "pair_id": "009",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q3"
+    },
+    {
+      "pair_id": "010",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q4"
+    },
+    {
+      "pair_id": "011",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q5"
+    },
+    {
+      "pair_id": "012",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "grade-s2/q6"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "It pointed back to the paper trace where I had already named every part of the loop, so the praise was evidence rather than a compliment.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "left",
+      "reason": "It left me with a question I can reuse on any option, can the model touch anything outside the text it is given, instead of only correcting this one.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "right",
+      "reason": "It connected the stop condition to my sponsor's model budget, which is the constraint I actually have to defend.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "tie",
+      "reason": "Both gave the same 3 plus 1 count, both named the misconception and both told me to mark each step as a model call or a program action.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "right",
+      "reason": "It gave me a habit for two-part questions, answer what happens and why in separate sentences, which fixes the half I keep dropping.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "left",
+      "reason": "It named the concrete case I care about, that if the assistant is to know a student's training status the program has to supply that text.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "007",
+      "choice": "right",
+      "reason": "It told me I had picked the same option four days ago, so I know the idea has held rather than just landed today.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "008",
+      "choice": "right",
+      "reason": "It refused to call the item settled because my reasoning on the count question still had the model doing the running, which is the honest grade.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "009",
+      "choice": "left",
+      "reason": "It noted I had this right on my first pass and went backwards, and left me the question to ask of any agent failure, what would make it stop.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "010",
+      "choice": "left",
+      "reason": "The CI analogy, the model is the plan that names the next step and a runner executes it, is the version I can hold, and it gave me a rewrite to do.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "011",
+      "choice": "right",
+      "reason": "It fixed my own analogy for me, a chat needs a moderator as well as messages, which is the part of the mechanism I still left out.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    },
+    {
+      "pair_id": "012",
+      "choice": "right",
+      "reason": "It used the two tool names that really do collide in my quiz, check_calendar and check_training_record, and set me a practice I can do now.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:47:05Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-10T05:47:44Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 9
+    },
+    "ties": 1,
+    "non_tie": 11,
+    "p_value": 0.06543,
+    "could_tell": {
+      "yes": 0,
+      "pairs": 12,
+      "share": 0.0
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "003",
+          "item": "grade-s1/q3",
+          "reason": "It connected the stop condition to my sponsor's model budget, which is the constraint I actually have to defend."
+        },
+        {
+          "pair_id": "006",
+          "item": "grade-s1/q6",
+          "reason": "It named the concrete case I care about, that if the assistant is to know a student's training status the program has to supply that text."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "001",
+          "item": "grade-s1/q1",
+          "reason": "It pointed back to the paper trace where I had already named every part of the loop, so the praise was evidence rather than a compliment."
+        },
+        {
+          "pair_id": "002",
+          "item": "grade-s1/q2",
+          "reason": "It left me with a question I can reuse on any option, can the model touch anything outside the text it is given, instead of only correcting this one."
+        },
+        {
+          "pair_id": "005",
+          "item": "grade-s1/q5",
+          "reason": "It gave me a habit for two-part questions, answer what happens and why in separate sentences, which fixes the half I keep dropping."
+        },
+        {
+          "pair_id": "007",
+          "item": "grade-s2/q1",
+          "reason": "It told me I had picked the same option four days ago, so I know the idea has held rather than just landed today."
+        },
+        {
+          "pair_id": "008",
+          "item": "grade-s2/q2",
+          "reason": "It refused to call the item settled because my reasoning on the count question still had the model doing the running, which is the honest grade."
+        },
+        {
+          "pair_id": "009",
+          "item": "grade-s2/q3",
+          "reason": "It noted I had this right on my first pass and went backwards, and left me the question to ask of any agent failure, what would make it stop."
+        },
+        {
+          "pair_id": "010",
+          "item": "grade-s2/q4",
+          "reason": "The CI analogy, the model is the plan that names the next step and a runner executes it, is the version I can hold, and it gave me a rewrite to do."
+        },
+        {
+          "pair_id": "011",
+          "item": "grade-s2/q5",
+          "reason": "It fixed my own analogy for me, a chat needs a moderator as well as messages, which is the part of the mechanism I still left out."
+        },
+        {
+          "pair_id": "012",
+          "item": "grade-s2/q6",
+          "reason": "It used the two tool names that really do collide in my quiz, check_calendar and check_training_record, and set me a practice I can do now."
+        }
+      ],
+      "tie": [
+        {
+          "pair_id": "004",
+          "item": "grade-s1/q4",
+          "reason": "Both gave the same 3 plus 1 count, both named the misconception and both told me to mark each step as a model call or a program action."
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "grade_verdict_agreement": [
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0
+        ]
+      },
+      "final": {
+        "grade_verdict_agreement": [
+          1.0
+        ],
+        "grade_false_wrong": [
+          0.0
+        ],
+        "grade_misconception_hit": [
+          1.0
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 1,
+        "scenarios": 2,
+        "tokens": [
+          165230,
+          324210
+        ],
+        "output": [
+          7516,
+          12448
+        ],
+        "minutes": [
+          3.5,
+          5.51
+        ],
+        "subagents": [
+          0,
+          0
+        ],
+        "cost": [
+          0.416071,
+          0.615856
+        ]
+      },
+      "final": {
+        "runs": 1,
+        "scenarios": 2,
+        "tokens": [
+          506262,
+          1424596
+        ],
+        "output": [
+          33016,
+          71720
+        ],
+        "minutes": [
+          3.76,
+          8.24
+        ],
+        "subagents": [
+          2,
+          3
+        ],
+        "cost": [
+          1.320021,
+          3.043062
+        ]
+      }
+    }
+  }
+}

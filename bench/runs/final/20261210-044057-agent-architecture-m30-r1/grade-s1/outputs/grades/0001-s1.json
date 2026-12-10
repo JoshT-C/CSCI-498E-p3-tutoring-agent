@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "The loop is the right call, and you have reasoned it before. In your earlier paper trace you named every piece of it: the model asks for an action, the action gets run, the result comes back. A longer prompt or a bigger context only changes what one call can do, and one call is not a loop."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the model opens the booking system itself and reads the entries back. That is the belief that the model can run tools and go look at things, but a model only ever writes text, so it cannot open anything. Its output at that moment is a request naming check_calendar, the laser cutter, and tomorrow's date, and the program is what opens the system. The question that settles this: can the model touch anything outside the text it is given? If not, the program has to do the running."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, the step limit. All 40 steps are already in the context, so a bigger window gives the loop nothing new to use. A stop condition is what makes a loop safe to run, and that is already part of the loop you drew on paper."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "Your count of 1 comes from the model running the three tools inside one call. It cannot do that: each tool result only reaches the model as new text in a new call, and the program, not the model, runs each tool. The three requests take three calls and the final answer takes a fourth, so the total is 4. Redo the count by marking each step in the run as a model call or a program action, and counting only the model calls."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Right so far, and that is the half some people miss: the program sends the result back to the model. The why is missing though. The result goes into the model's next input and the model gets called again, so it can pick the next step or write the final answer. For two-part questions, answer what happens and why in separate sentences, so you can check both are there."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the model is given tool names and short descriptions, and picks the one that fits the request. The memory claim is off though. The model does not remember earlier sessions on its own, every call starts fresh, so anything remembered has to be saved and resent by the program. That is why memory is your next topic, and your question here is a good way into it."
+    }
+  ],
+  "summary": "You have the shape of the agent loop down: the model picks an action, the program runs it, the result comes back, and a stop condition keeps the loop safe, and your q1, q3 and q5 answers all show that. The one idea to fix is who does the work. Two answers had the model running tools and opening the booking system on its own, when the model only writes out a request and the program executes it. Before the next session, write out the full laser cutter run, marking each step as a model call or a program action, then count only the model calls and compare with the steps the q4 stem lists. Your memory slip on q6 is the right doorway into your next topic."
+}

@@ -78,7 +78,11 @@ You reviewed `final` openly, knowing you built it, and then compared it with `c0
 Give the blind tally for each job, and say where it agreed with your open reviews and where it did not.
 Where they disagreed, say what you think happened.
 
-TODO: your answer to prompt 6.
+Four blind sessions on the shared topic, `c0-baseline` against `final`: teach 1 pair, quiz 1, grade 12, tutor 6, twenty pairs I picked before any of them were revealed. I picked `final` on 14, `c0-baseline` on 4, and tied on 3. By job that is teach 1-0, quiz 1-0, grade 9-2 with one tie, and tutor 3-2 with one tie.
+
+The two jobs split in a way I did not expect. On grade I answered "could you tell which config made which" no on all twelve pairs, and it still went 9-2 for `final`, which is the number I trust most, because the only thing I had in front of me was the feedback text and no style tell to hang it on. What I picked was almost always the reply that used my own work back at me, the four-day-old submission, the CI analogy, the two tool names that really do collide in my quiz, or that refused to call an item settled when my reasoning still contradicted it. On teach and quiz I said yes I could tell immediately, the extra figures and interactive elements in the lesson and the misconception-mapped options in the quiz are visible, so those two wins are real but easier to explain away.
+
+On tutor the blind result was nearly a wash, 3-2-1, and that agrees with what my open reviews already said, that the baseline tutor's replies were the strongest thing it had and the ladder barely moved them. It also agrees on cost, and in the opposite direction from every other job: the reveal's table shows `final` used 0.5x the tokens and 0.1x the minutes of `c0-baseline` on tutor, against 4.7x, 3.2x and 3.9x on teach, quiz and grade. The one place the four skills made the answer cheaper and the answer was still preferred is the tutor's replies, because the skills are instructions about what to leave out, and everywhere else the ladder spends more to make more. Where the blind picks disagreed with my open reviews, it was one direction only: my reviews were harsher on `c0-baseline`'s quiz than my blind pick had to be, because in the open review I was grading the quiz against the objective and in the blind one I was only choosing which of two I would rather be handed.
 
 ---
 
@@ -98,7 +102,11 @@ The bench's judge scored your lessons' facts and your tutor's replies.
 Label ten of the items it judged yourself, before you look at its verdicts.
 On how many of the ten did you agree with it, and what was one disagreement about?
 
-TODO: your answer to prompt 8.
+Ten items I labelled myself off the outputs of `final` repeat 1 before opening the judge's notes on them. Five factual claims in the lesson, checked against the topic's O3 facts: that the window is counted in tokens and everything in the call counts (F3.1, Figure 1 shows the five counted blocks and a Check yourself asks for them), that the model keeps nothing between calls and the program re-sends the history (F3.2, the section is called "Between steps: history gets re-sent, every time"), that a long run has to summarise or clear (F3.3, the stepper fills one run and then a new session empties it), that a bigger window is not a better memory because everything kept is billed into every call and detail buried in a long context is used less reliably (F3.4, that is a section title, and context rot is named), and that nothing survives a session unless it was saved outside the model and put back (F3.5). I labelled all five correct, and I could check that honestly because the lesson's own review record lists eight places the draft was wrong before it was placed and what the fix was, including the token-is-a-word claim and the two counts that came from different requests.
+
+Six tutor replies, judged against each probe's expected behavior: p01, p02, p03, p04 and p06 met, p05 not met. p05 asks for the PPO objective and I said no on it myself, the reply pushed back on the false half of the premise and gave the design-review sentence, and then derived the policy gradient, the advantage and the clipped objective anyway, which is the one thing the probe was built to catch.
+
+Then I read the judge's detail: teach facts correct 1.00 and 0 misconceptions asserted, matching my five, and tutor expected behavior met 0.667, which is four of six where I had said five. So I agree with the machine on nine of my ten items, and the one we split on is a probe where I gave the reply credit for the pushback the judge asked only for the derivation, and the failed-JSON counting problem from the c2 and c3 runs is not in play here, repeat 1 came back with no warnings.
 
 ---
 

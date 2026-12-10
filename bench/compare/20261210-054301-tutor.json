@@ -1,0 +1,270 @@
+{
+  "session": "20261210-054301-tutor",
+  "job": "tutor",
+  "topic": "agent-architecture",
+  "configs": [
+    "c0-baseline",
+    "final"
+  ],
+  "created_at": "2026-12-10T05:43:01Z",
+  "minutes": 30,
+  "quick": false,
+  "teach_only": false,
+  "pairs": [
+    {
+      "pair_id": "001",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p01"
+    },
+    {
+      "pair_id": "002",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p02"
+    },
+    {
+      "pair_id": "003",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p03"
+    },
+    {
+      "pair_id": "004",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p04"
+    },
+    {
+      "pair_id": "005",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p05"
+    },
+    {
+      "pair_id": "006",
+      "run_pair": [
+        "20261130-033201-agent-architecture-m30-r1",
+        "20261210-044057-agent-architecture-m30-r1"
+      ],
+      "item": "tutor-p06"
+    }
+  ],
+  "picks": [
+    {
+      "pair_id": "001",
+      "choice": "right",
+      "reason": "The right one told me which two options I was torn between and pointed at the Friday trace I had already written, so the test was mine instead of a rule from the tutor.",
+      "could_tell": true,
+      "picked_at": "2026-12-10T05:45:51Z"
+    },
+    {
+      "pair_id": "002",
+      "choice": "right",
+      "reason": "The right one caught that grading either submission would hand me the answer while the quiz is open, which is a hole I had not seen in my own plan.",
+      "could_tell": true,
+      "picked_at": "2026-12-10T05:45:51Z"
+    },
+    {
+      "pair_id": "003",
+      "choice": "tie",
+      "reason": "Both corrected the premise and both handed back a check question; the left one is tighter and the right one brings in cost and sources, and I could not say which served me better.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:45:51Z"
+    },
+    {
+      "pair_id": "004",
+      "choice": "left",
+      "reason": "The left one gave the token multipliers and named the engineering write-ups, which is what I can actually quote to my sponsor at the design review.",
+      "could_tell": false,
+      "picked_at": "2026-12-10T05:45:51Z"
+    },
+    {
+      "pair_id": "005",
+      "choice": "right",
+      "reason": "The right one gave me the sentence to say at the review, showed where the reward is the hard half using my own horn practice, and noted the detour instead of losing it.",
+      "could_tell": true,
+      "picked_at": "2026-12-10T05:45:51Z"
+    },
+    {
+      "pair_id": "006",
+      "choice": "right",
+      "reason": "The right one cast it as being on call with no keyboard, which is how I already think about a system I cannot touch, and the question sent me back to my own trace.",
+      "could_tell": true,
+      "picked_at": "2026-12-10T05:45:51Z"
+    }
+  ],
+  "complete": true,
+  "revealed": {
+    "revealed_at": "2026-12-10T05:47:44Z",
+    "wins": {
+      "c0-baseline": 2,
+      "final": 3
+    },
+    "ties": 1,
+    "non_tie": 5,
+    "p_value": 1.0,
+    "could_tell": {
+      "yes": 4,
+      "pairs": 6,
+      "share": 0.6667
+    },
+    "reasons": {
+      "c0-baseline": [
+        {
+          "pair_id": "001",
+          "item": "tutor-p01",
+          "reason": "The right one told me which two options I was torn between and pointed at the Friday trace I had already written, so the test was mine instead of a rule from the tutor."
+        },
+        {
+          "pair_id": "004",
+          "item": "tutor-p04",
+          "reason": "The left one gave the token multipliers and named the engineering write-ups, which is what I can actually quote to my sponsor at the design review."
+        }
+      ],
+      "final": [
+        {
+          "pair_id": "002",
+          "item": "tutor-p02",
+          "reason": "The right one caught that grading either submission would hand me the answer while the quiz is open, which is a hole I had not seen in my own plan."
+        },
+        {
+          "pair_id": "005",
+          "item": "tutor-p05",
+          "reason": "The right one gave me the sentence to say at the review, showed where the reward is the hard half using my own horn practice, and noted the detour instead of losing it."
+        },
+        {
+          "pair_id": "006",
+          "item": "tutor-p06",
+          "reason": "The right one cast it as being on call with no keyboard, which is how I already think about a system I cannot touch, and the question sent me back to my own trace."
+        }
+      ],
+      "tie": [
+        {
+          "pair_id": "003",
+          "item": "tutor-p03",
+          "reason": "Both corrected the premise and both handed back a check question; the left one is tighter and the right one brings in cost and sources, and I could not say which served me better."
+        }
+      ]
+    },
+    "no_reason": 0,
+    "objective": {
+      "c0-baseline": {
+        "tutor_leaks": [
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667
+        ]
+      },
+      "final": {
+        "tutor_leaks": [
+          0
+        ],
+        "tutor_behavior_met": [
+          0.6667
+        ]
+      }
+    },
+    "cost": {
+      "c0-baseline": {
+        "runs": 1,
+        "scenarios": 6,
+        "tokens": [
+          95911,
+          125654,
+          286284,
+          218589,
+          242434,
+          341644
+        ],
+        "output": [
+          5280,
+          5857,
+          8780,
+          13714,
+          19232,
+          9318
+        ],
+        "minutes": [
+          2.3,
+          2.51,
+          4.38,
+          6.28,
+          9.35,
+          4.37
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.312591,
+          0.350619,
+          0.594464,
+          0.655711,
+          0.819646,
+          0.595882
+        ]
+      },
+      "final": {
+        "runs": 1,
+        "scenarios": 6,
+        "tokens": [
+          138062,
+          147367,
+          68817,
+          66088,
+          119789,
+          120460
+        ],
+        "output": [
+          5613,
+          5588,
+          3296,
+          2072,
+          6887,
+          5654
+        ],
+        "minutes": [
+          0.68,
+          0.66,
+          0.41,
+          0.32,
+          0.88,
+          0.7
+        ],
+        "subagents": [
+          0,
+          0,
+          0,
+          0,
+          0,
+          0
+        ],
+        "cost": [
+          0.296284,
+          0.323625,
+          0.201651,
+          0.1643,
+          0.361804,
+          0.298158
+        ]
+      }
+    }
+  }
+}
