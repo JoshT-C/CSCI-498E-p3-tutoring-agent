@@ -74,6 +74,9 @@ What still has no review is the feedback on graded answers. grade writes verdict
 - Kind: new subagent
 - Files: tutor/.claude/agents/feedback-reviewer.md, tutor/.claude/skills/grade/SKILL.md
 - Why: the thoughts named the grade job as the last one with no review, after the quiz loop proved a reviewer catches what the bench cannot; grading now drafts to drafts/, has the feedback-reviewer check every item's verdict and feedback against the key, the response and `PREFERENCES.md`, revises at most two passes, and then writes the grade file and `review-records/NNNN-grade.md` once.
+- Kind: modified skill
+- Files: tutor/.claude/skills/quiz/SKILL.md, tutor/.claude/skills/grade/SKILL.md, tutor/.claude/agents/quiz-reviewer.md, tutor/.claude/agents/feedback-reviewer.md
+- Why: the step's first two runs had the quiz scenario hit its 15-minute wall-clock limit, once at `--jobs 3` and once at `--jobs 2`, with the quiz still in `drafts/`, so a second pass now needs a change of substance, an answer, an option's meaning, a verdict or a stated fact, rather than a rewording, and both reviewers are told the scenario has a clock and to answer each item once.
 
 ## Major review
 

@@ -32,6 +32,10 @@ Each check is a rule you can answer from the quiz and the key. Work through all 
 8. **The key holds.** For each key entry: the answer is right against the lesson and the sources it cites, the explanation matches the item that was asked, and a free-response key states enough that a correct answer phrased differently is still recognisable as correct. Flag any key answer you cannot justify from the lesson.
 9. **Difficulty for this learner.** From `PREFERENCES.md` and `NOTES.md`: items answerable by rereading the lesson once, and items that need two ideas from it combined. Flag a quiz that is all of one kind, and name which items to change.
 
+## Working against the clock
+
+The scenario you are running inside has a wall-clock limit, and a quiz that runs past it has no quiz at all. Answer every item once and go on: do not re-read a draft you have already read, do not re-solve an item you have settled, and do not search the web. If the pass cannot cover everything, say which checks you skipped rather than going round the items a second time.
+
 ## How you report
 
 One report, and nothing else:

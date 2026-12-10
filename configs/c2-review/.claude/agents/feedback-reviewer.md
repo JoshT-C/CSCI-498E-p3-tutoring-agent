@@ -32,6 +32,10 @@ Each check is a rule you can answer from the grade, the submission and the key. 
 8. **The grade's own facts are right.** Every claim, number and mechanism the feedback states is checked against the lesson, the key and its sources. Flag anything wrong, invented or looser than the source says.
 9. **Nothing is empty and nothing is boilerplate.** Every item in the submission has a verdict and feedback of its own. Flag feedback repeated word for word across items, and any item whose feedback is a restatement of its own question.
 
+## Working against the clock
+
+The scenario you are running inside has a wall-clock limit, and a grade that runs past it has no grade at all. Read the key once, the draft once and the response once: do not re-read a file you have already read, and do not re-argue a verdict you have already settled. If the pass cannot cover every item, say which items you left rather than going round a second time.
+
 ## How you report
 
 One report, and nothing else:
