@@ -26,7 +26,7 @@ They are about what you chose and what you saw, and the Builder and the Guide ne
 Of everything you changed while building `c1-skills`, which one change to a skill made the biggest difference, and how do you know?
 Name the round, and give the evidence: a rating that moved, a check in `REPORT.md` that moved, or a quote from an output before and after.
 
-TODO: your answer to prompt 1.
+Round 1, the Writing style section in the teach skill, is the change that mattered most, because every later round inherited it. The baseline lessons are padded and dashy, `c0-baseline`'s run starts its O3 lesson with "Deciding what stays in context, what is saved between sessions, and how the right page gets found is one of the success criteria in your mission — and every choice here is a budget choice, because your sponsor pays per token", while the `c1-skills` lesson answers its own warm-up with "The program. The model's output is a structured request naming the tool and its arguments; your Python code runs the tool and sends the result back." The number that says it worked is teach time: 28.0 minutes on average over the six `c0-baseline` runs against 20.7 for `c1-skills` at the same 30-minute request, with the length ratio moving from 0.78 to 0.84, so the same lesson is being said in fewer words rather than being cut down. Round 2's interactive elements changed what a learner can do in the page, which the objective checks cannot see, and my own Pedagogy rating stayed at 2 after it, so on the evidence I have the style rules did more than the interactivity did.
 
 ---
 
