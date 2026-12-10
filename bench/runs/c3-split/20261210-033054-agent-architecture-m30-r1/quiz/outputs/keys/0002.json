@@ -1,0 +1,49 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "In Design A the code fixes the order of the steps, and in Design B the model chooses each step at run time, and that difference is the line between a fixed workflow and an agent. The other three questions get the same answer for both designs: each design calls a language model (a), in each one a model writes the reply (b), and in each one the program is what runs the tool, since the model only asks for it (d). Answering a shows M8, the belief that a design which calls a model cannot be a workflow. Answering d shows M4, the belief that the model runs the tools themselves.",
+      "distractors": {"a": "M8", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The steps and their order are written down before the first run, so the safety report is a fixed workflow, and it stays one even though two of its steps call a model: a model call is just another step that the code has decided to run. A workflow may call a model as often as its code says. Answering a, c or d treats model use as the tell, which is M8, and c states that belief outright.",
+      "distractors": {"a": "M8", "c": "M8", "d": "M8"}
+    },
+    {
+      "id": "q3",
+      "answer": "Code fixes the steps, so the workflow makes the same number of model calls every time, while the agent chooses how many steps to take.",
+      "accepted": [
+        "code fixes the number of steps, so the model calls per request are fixed",
+        "the workflow always makes the same number of model calls because the code picks the steps",
+        "the agent decides how many steps to take, so the model calls per request vary"
+      ],
+      "rationale": "Full credit says who picks the step count. Code fixes the four steps, so the workflow's model calls per request never change and cost per request is known; the agent picks its own steps at run time, so one request costs 4 calls and the next 9. An answer of only 'the cost is predictable' is partial, because it names the result and not the cause. Blaming the agent's larger tool set is wrong: both designs have the same tools."
+    },
+    {
+      "id": "q4",
+      "answer": "a",
+      "rationale": "Steps that are always the same let code write the order once, and the fixed number of model calls per request is what a small model budget and a design review both need. Answers b and c are usually a misreading of the stem rather than a misconception: wording that varies, and a step count that varies, are the argument for an agent, which is the opposite of what the item asks for. Answer d is true of both designs, since neither of them can read the calendar without a tool, so it argues for neither one."
+    },
+    {
+      "id": "q5",
+      "answer": "d",
+      "rationale": "Code can only fix steps that can be listed in advance, so requests whose steps vary from one to the next are the reason to hand the control flow to the model. Answer a is M7: it assumes an agent costs less per request, when every extra step is another model call and an agent usually costs more. Answer b is M6: an agent still needs a stopping condition, because it keeps acting until the code ends the run. Answer c is M9: a workflow is ordinary code, so it can be edited, and branches or routing can be added to it.",
+      "distractors": {"a": "M7", "b": "M6", "c": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": "The booking path, because code can choose an order of steps that is already known.",
+      "accepted": [
+        "the booking path",
+        "the booking path, because its steps are known in advance",
+        "the booking path, because code can fix an order that never changes",
+        "the booking path, because code chooses its steps and the model chooses the manual path's"
+      ],
+      "rationale": "Full credit names the booking path and says who chooses its steps: the code, because that order is known in advance. Naming only the booking path is partial, and so is a reason that only says the cost is predictable, since that is the result of code owning the order rather than the cause. The manual path is the agent case, because which pages it needs and how many it needs only emerge during the run, which is what code written in advance cannot plan for. Naming the manual path is wrong, and it usually means the learner read 'open ended' as the point of the item instead of asking which path's steps can be written down."
+    }
+  ]
+}

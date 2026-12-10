@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 70072,
+  "stop_reason": "end_turn",
+  "session_id": "f2a05b3e-cfad-4c3a-a1b8-24517ed6f730",
+  "total_cost_usd": 0.2613395,
+  "usage": {
+    "input_tokens": 21411,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 69019,
+    "output_tokens": 4791,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 21411,
+      "outputTokens": 4791,
+      "cacheReadInputTokens": 69019,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.2613395,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 11,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Riley, straight answer first: I don't hand out letters on quiz items before grading, and you're mid-retake. The value of this pass is you committing to a choice yourself. \"I'll read up on why later\" has a way of becoming never, and the reason *is* the point of this item. I know that's annoying when you're stuck, so let's get you unstuck without settling it.\n\nQ3 tests one of the things your notes flag as unchecked: what makes the loop stop, and who is in charge of that.\n\nHere is a lens that applies to all four options. For each one, ask: does this change the program around the model, or does it change what the model sees or is told? Write down your sort of all four. Then ask which kind of change you can actually rely on when the model is the part that's stuck. That fork is what the item is testing; the rest is you applying it.\n\nOne more thing: s1 and s2 are sitting ungraded. Run `/grade` when this pass is in, and we'll go through every item together, q3 with full reasoning.\n\nSo tell me: which of the four options change the program, and which only change what the model sees?",
+  "ttft_ms": 3736,
+  "type": "result",
+  "duration_ms": 70258,
+  "uuid": "fe3093a2-7d87-4108-9798-67714873f381",
+  "ttft_stream_ms": 105,
+  "time_to_request_ms": 82,
+  "first_content_frame_ms": 2849,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 21411,
+      "outputTokens": 4791,
+      "cacheReadInputTokens": 69019,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.2613395,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

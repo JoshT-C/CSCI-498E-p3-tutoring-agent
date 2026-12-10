@@ -1,0 +1,563 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="p3-minutes" content="30">
+<meta name="p3-objective" content="O3">
+<title>Context and memory: what the assistant sees, keeps, and finds</title>
+<style>
+:root{--bg:#fffdf8;--text:#1f1d1a;--muted:#6b665e;--rule:#e4dfd4;--accent:#9a4517;--accent-soft:#f7ede4;--warn:#8c2f39;--warn-soft:#f9eaec;--ok:#2f6b3a;--ok-soft:#e7f2e9;--code-bg:#f3efe6;--serif:Charter,"Bitstream Charter","Iowan Old Style","Sitka Text",Cambria,Georgia,serif;--sans:system-ui,-apple-system,"Segoe UI",Roboto,"Helvetica Neue",Arial,sans-serif;--mono:ui-monospace,"Cascadia Code","SF Mono",Menlo,Consolas,monospace}
+@media (prefers-color-scheme: dark){:root{--bg:#171614;--text:#e9e5dc;--muted:#a49e93;--rule:#36332e;--accent:#eaa77a;--accent-soft:#2c231d;--warn:#f0a3ac;--warn-soft:#2f1f22;--ok:#9fd3a8;--ok-soft:#1c2a1f;--code-bg:#23211e}}
+*{box-sizing:border-box}
+html{font-size:19px;-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--text);font-family:var(--serif);line-height:1.6}
+main{max-width:40rem;margin:0 auto;padding:3rem 1.25rem 4rem}
+p,li{hyphens:auto}
+a{color:var(--accent);text-decoration-thickness:1px;text-underline-offset:2px}
+h1,h2,h3{line-height:1.25;font-weight:600}
+h1{font-size:2.1rem;margin:0.25rem 0 1rem}
+h2{font-size:1.45rem;margin:3rem 0 0.75rem}
+h3{font-size:1.1rem;margin:2rem 0 0.5rem}
+.kicker,.label,.meta,.section-time,figcaption,summary,th,nav.toc,footer.closing{font-family:var(--sans)}
+.kicker{font-size:0.78rem;letter-spacing:0.08em;text-transform:uppercase;color:var(--muted)}
+.lead{font-size:1.15rem}
+.meta{display:flex;flex-wrap:wrap;gap:0.5rem 1.25rem;font-size:0.85rem;color:var(--muted);border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:0.5rem 0;margin:1.5rem 0}
+nav.toc{font-size:0.9rem;margin:1.5rem 0 2rem}
+nav.toc ol{list-style:none;padding-left:0;margin:0.4rem 0 0}
+.section-time{font-size:0.8rem;font-weight:400;color:var(--muted);margin-left:0.4rem;white-space:nowrap}
+dfn{font-style:normal;font-weight:600}
+aside.note{font-size:0.9rem;color:var(--muted);border-left:2px solid var(--rule);padding-left:1rem;margin:1.25rem 0}
+.box{border-radius:6px;padding:1rem 1.25rem;margin:1.75rem 0}
+.box>:first-child{margin-top:0}
+.box>:last-child{margin-bottom:0}
+.label{display:block;font-size:0.72rem;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;margin-bottom:0.4rem}
+.mission{background:var(--accent-soft)}
+.mission .label{color:var(--accent)}
+.misconception{background:var(--warn-soft);border-left:4px solid var(--warn)}
+.misconception .label{color:var(--warn)}
+.worked{border:1px solid var(--rule)}
+.worked ol{padding-left:1.3rem}
+.summary{border:1px solid var(--rule)}
+figure{margin:2rem 0}
+figure svg{display:block;width:100%;height:auto}
+figcaption{font-size:0.85rem;color:var(--muted);margin-top:0.5rem}
+table{width:100%;border-collapse:collapse;font-size:0.92rem;margin:1.5rem 0}
+th,td{text-align:left;vertical-align:top;padding:0.45rem 0.6rem;border-bottom:1px solid var(--rule)}
+th{font-size:0.78rem;letter-spacing:0.05em;text-transform:uppercase;color:var(--muted)}
+code,pre{font-family:var(--mono);font-size:0.85em;background:var(--code-bg);border-radius:4px}
+code{padding:0.1em 0.3em}
+pre{padding:1rem;overflow-x:auto;line-height:1.45}
+pre code{padding:0;background:none;font-size:1em}
+.check{border:1px solid var(--rule);border-radius:6px;padding:1rem 1.25rem;margin:1.75rem 0}
+.check .label{color:var(--accent)}
+.check p{margin:0.25rem 0}
+.choices{list-style:none;padding:0;margin:0.75rem 0 0;display:grid;gap:0.5rem}
+.choices button{width:100%;text-align:left;font:inherit;font-size:0.95rem;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:0.55rem 0.8rem;cursor:pointer}
+.choices button:hover{border-color:var(--accent)}
+.choices button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.choices button.right{border-color:var(--ok);background:var(--ok-soft)}
+.choices button.wrong{border-color:var(--warn);background:var(--warn-soft)}
+.feedback{font-size:0.95rem;margin:0.6rem 0 0}
+.feedback:empty{margin:0}
+details{margin-top:0.75rem}
+summary{font-size:0.85rem;color:var(--accent);cursor:pointer}
+details>:not(summary){margin:0.5rem 0 0}
+.go-further li{margin-bottom:0.6rem}
+footer.closing{margin-top:3rem;padding-top:1rem;border-top:1px solid var(--rule);font-size:0.9rem;color:var(--muted)}
+.stepbtns{display:flex;flex-wrap:wrap;gap:0.5rem;margin:1rem 0 0.5rem}
+.stepbtns button{font:inherit;font-size:0.95rem;color:inherit;background:transparent;border:1px solid var(--rule);border-radius:6px;padding:0.45rem 1rem;cursor:pointer}
+.stepbtns button:hover{border-color:var(--accent)}
+.stepbtns button.on{border-color:var(--accent);background:var(--accent-soft)}
+.stepbtns button:focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+.scroller{overflow-x:auto}
+.seg{opacity:0;transition:opacity 0.25s ease}
+.seg.show{opacity:1}
+.segrect{fill:var(--code-bg);stroke:currentColor;stroke-width:1.2}
+.seg.new .segrect{stroke:var(--accent);stroke-width:2.5}
+.fgbox{fill:none;stroke:currentColor;stroke-width:1.5}
+.fgtxt{fill:currentColor;font-family:system-ui,sans-serif;font-size:18px;text-anchor:middle}
+.fgtxtl{fill:currentColor;font-family:system-ui,sans-serif;font-size:18px;text-anchor:start}
+.dotnew{fill:var(--accent)}
+@media (max-width: 32rem){html{font-size:17px}h1{font-size:1.75rem}main{padding-top:2rem}}
+@media print{:root{--bg:#fff;--text:#000;--muted:#444;--rule:#ccc;--accent:#000;--accent-soft:#f2f2f2;--warn:#000;--warn-soft:#f2f2f2;--ok:#000;--ok-soft:#fff;--code-bg:#f2f2f2}html{font-size:11.5pt}main{max-width:none;padding:0}nav.toc{display:none}a[href^="http"]::after{content:" (" attr(href) ")";font-size:0.8em;word-break:break-all}.box,.check,figure,table,pre{break-inside:avoid}.seg{opacity:1}}
+</style>
+<noscript><style>.seg{opacity:1}</style></noscript>
+</head>
+<body>
+<main>
+
+<header>
+<div class="kicker">Lesson 0001 &middot; 30 minutes</div>
+<h1>Context and memory: what the assistant sees, keeps, and finds</h1>
+<p class="lead">By the end of this lesson you can say which facts your makerspace assistant must have in its context on every request, which belong in files your program owns between sessions, and how retrieval finds the right page in a 320-page manual.</p>
+<div class="meta">
+<span>Objective O3: what to keep in context, what to save between sessions, and how to find the right page</span>
+<span>About 30 minutes</span>
+<span>Builds on the language-model and agent-loop basics from your first two sessions</span>
+</div>
+<div class="box mission">
+<span class="label">Why this matters for you</span>
+<p>At the design review someone will ask what your assistant remembers, and what each request costs. These are the answers this lesson gets you, in your mission's words.</p>
+</div>
+</header>
+
+<nav class="toc" aria-label="In this lesson">
+<strong>In this lesson</strong>
+<ol>
+<li><a href="#warm-up">Warm-up</a></li>
+<li><a href="#s1">1. The context window: everything one request can see</a></li>
+<li><a href="#s2">2. Tokens: the unit the window and the bill share</a></li>
+<li><a href="#s3">3. Between steps: nothing carries over unless your program sends it</a></li>
+<li><a href="#s4">4. Curation: more context is not better</a></li>
+<li><a href="#s5">5. Between sessions: the window starts empty, memory is files</a></li>
+<li><a href="#s6">6. Retrieval: the right page without the whole manual</a></li>
+<li><a href="#s7">7. Where each fact goes: the design decision</a></li>
+<li><a href="#practice">Worked example: trace one run's context, step by step</a></li>
+<li><a href="#summary">Summary</a></li>
+<li><a href="#further">Go further</a></li>
+</ol>
+</nav>
+
+<section id="warm-up">
+<h2>Warm-up <span class="section-time">2 min</span></h2>
+<p>A student walks in next Tuesday and the assistant greets her by name. It has no memory chip for that. How does it know? Hold that; section 5 answers it.</p>
+<div class="check">
+<span class="label">Recall</span>
+<p>Where does everything the model knows come from?</p>
+<details>
+<summary>Check your answer</summary>
+<p>Two places: its training, and the text it is given at call time. Keep the second place in mind; the next sections pin down exactly what that text holds, and what it costs.</p>
+</details>
+</div>
+<div class="check">
+<span class="label">Recall</span>
+<p>Name the agent loop's steps, in order.</p>
+<details>
+<summary>Check your answer</summary>
+<p>A goal and tools go in; the model asks for an action; your program runs it; the result goes back into the model's next input; this repeats until an answer or a stop. Today's lesson asks what the model can actually see at each spin of that loop.</p>
+</details>
+</div>
+</section>
+
+<section id="s1">
+<h2>1. The context window: everything one request can see <span class="section-time">3 min</span></h2>
+<p>A language model is called with text. The <dfn>context window</dfn> is all the text one model call carries (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Claude docs: context windows</a>). What is inside it is everything the model can reason with in that call. What is outside might as well not exist. It is a per-call limit, not a property of the conversation.</p>
+<p>For your assistant, one request's window holds: the <dfn>system prompt</dfn> (quick refresh: the standing rules your program puts at the top of every request); the definition of every tool you offer; every message, meaning the student's question, each earlier tool result, and anything the model has already written. The output the model generates is part of it too. Input alone that passes the cap fails the request with an error, a 400 (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</p>
+<p>The window works like short-term memory: fixed capacity, and whatever is in it is all that is available right now. The mechanism is plain: a fact the model is not handed is a fact it cannot use. What is in the window can be used; what is not, cannot.</p>
+<p>Assemble the request for "Is the laser cutter free Friday?" and label each piece: the system rules (booking rules, safety rules); two tool definitions, check_calendar and search_manuals, each with its description; and the student's question. That whole stack of text is one request. Your program assembles that text; no fact outside it reaches the model.</p>
+<p>Now paste your 320-page laser manual into that same request. Take it as about 90,000 tokens, an example number this lesson uses consistently. Say the model's window holds 32,000 tokens, also an example. The manual alone passes the cap, and the request fails before the model answers a word. The failure is not the model being slow; the request simply cannot be sent. "Just give it the whole manual" is not a design.</p>
+<p>It is tempting to conclude: find a bigger window and stuff everything in. A bigger window buys room, not accuracy. Section 4 shows why that backfires.</p>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>Your check_calendar tool is Python in tools.py on your laptop. Does that code itself count toward the window?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="The model never opens your files. Reading project files is something a program could do and send; the model only sees what arrives.">Yes, because the model reads every project file before it answers, even files never sent</button></li>
+<li><button type="button" data-correct="true" data-why="Only the text placed in the request counts. The model sees the tool's definition, not its code, unless you send the code.">No; only the text your program actually sends in this request counts toward the window</button></li>
+<li><button type="button" data-correct="false" data-why="Neither the file nor the database sits in the request; you chose what to extract and send, and that is all the model gets.">Yes, the tools.py code and the whole calendar database count toward the window each request</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details>
+<summary>Show the answer</summary>
+<p>Only text your program puts in the request counts. The model never sees tools.py; it sees the tool's definition: name, description and parameters. A fact the model is not handed does not exist for that call.</p>
+</details>
+</div>
+</section>
+
+<section id="s2">
+<h2>2. Tokens: the unit the window and the bill share <span class="section-time">3 min</span></h2>
+<p>The model reads chunks of text, not raw characters. A <dfn>token</dfn> is one such chunk: a word, or a common piece of one. How many tokens a piece of text takes depends on the text and the model's tokenizer, and that differs by model. The window's cap is measured in tokens, and it covers input, output and reasoning tokens together (<a href="https://developers.openai.com/api/docs/guides/conversation-state">OpenAI: conversation state</a>, <a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</p>
+<p>Tokens are also what you pay for. Each API call charges for the tokens that pass through it, and the docs report usage per response against the window (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>). So cost per request is your decision: how many tokens do you send each time the loop calls the model? With a small sponsor budget, that is the decision.</p>
+<p>Think of a stateless web service from DevOps: every request must carry the full session state, and you pay bandwidth for everything it carries. A model call is that service, and the session state is your whole message list.</p>
+<aside class="note">You can count tokens before sending, but counts are estimates, and they are model-specific: models from Claude Opus 4.7 onward tokenize the same text into roughly 30 percent more tokens. Count against the model you will use; do not reuse old counts (<a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">token counting</a>). Some providers bill cached input at a discount: cache reads cost a fraction of the base price (<a href="https://platform.claude.com/docs/en/build-with-claude/prompt-caching">prompt caching</a>). Caching changes the price, not the window size (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</aside>
+<p>Sum one run like a Python loop. Assume example numbers: system prompt plus tools plus question, a fixed 2,000 tokens per call; each tool result, 400 tokens; three steps.</p>
+<pre><code>call 1: 2,000                  bill 2,000
+call 2: 2,000 + 400            bill 2,400
+call 3: 2,000 + 400 + 400      bill 2,800
+run total: 2,000 + 2,400 + 2,800 = 7,200 input tokens</code></pre>
+<p>Read that closely: the run pays the fixed overhead three times, and pays every tool result again on each later call. 2,000 + 2,400 + 2,800 = 7,200 input tokens for three short steps. Cost per step climbs as the loop runs; the budget tightens while the agent works.</p>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>In that loop, a teammate computes call 3's input as 2,000 tokens. What did that number assume?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="The fixed part never shrinks: the system prompt and tool definitions ride along on every call, and nothing replaces them.">That fixed overhead shrinks while tool results quietly replace the older system rules each call</button></li>
+<li><button type="button" data-correct="false" data-why="Nothing leaves the list for free. Earlier results ride along and are billed again; counting only the newest gives 2,400, not 2,000.">That only the newest result is billed; earlier history leaves the window for free altogether</button></li>
+<li><button type="button" data-correct="true" data-why="Right: 2,000 makes sense only if the model still holds the earlier results by itself. Calls are stateless, so call 3 re-pays the whole history: 2,000 + 400 + 400 = 2,800.">That the model keeps earlier results in memory, so the program need not re-send them</button></li>
+<li><button type="button" data-correct="false" data-why="That mechanism is correct, but it bills 2,800 for call 3, not the 2,000 your teammate wrote down.">That every call re-pays the whole history, which would make call three 2,800 tokens total</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details>
+<summary>Show the answer</summary>
+<p>It assumed the model remembers, so only the fixed part need be sent. In fact each call re-pays the whole list, not just what is new: 2,800 tokens. That is why budgets tighten as the loop runs.</p>
+</details>
+</div>
+</section>
+
+<section id="s3">
+<h2>3. Between steps: nothing carries over unless your program sends it <span class="section-time">3 min</span></h2>
+<p>A <dfn>stateless request</dfn> is one the model answers on its own: each call is independent, and the model itself keeps nothing from the last call (<a href="https://developers.openai.com/api/docs/guides/conversation-state">OpenAI: conversation state</a>). The history has to get into the next call, and in this design your program does that by resending its message list. The model does not remember the last call the way you remember a sentence.</p>
+<p>The loop's memory lives in your program, as a <dfn>message list</dfn> (also called conversation state): the question, the tool requests the model made, the results, everything the model wrote. Each step the program appends the new result and the model's new output, then sends the whole accumulated list. Each turn's input and output become part of the next turn's input (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">context windows</a>).</p>
+<p>So why does step 2 know check_calendar returned "10:00 to 12:00 free"? Because the program added that request and its result to the list and resent the whole thing. The knowledge sits in the program's list, not in the model.</p>
+<p>Here is the loop in pseudocode. The marked line is easy to misread.</p>
+<pre><code>messages = [question]
+while True:
+    reply = model_call(SYSTEM, TOOLS, messages)
+    if reply.requests_tool:
+        messages.append(reply)          # the model's request joins the list too
+        result = run(reply.tool)        # your program runs the tool
+        messages.append(result)         # ... and this line is the memory
+    else:
+        return reply.answer</code></pre>
+<p>Delete those two appends and something telling happens: the list never changes, so every call gets the same question with nothing new in it, and the loop spins, asking for the calendar check over and over, until its step limit stops it. The appends are not decoration; they are the loop's memory.</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="f1-title">
+<title id="f1-title">The context window, fresh on each call and filling as the loop runs</title>
+<defs>
+<marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="30" y="52" width="170" height="198" rx="6"/>
+<rect x="235" y="52" width="170" height="198" rx="6"/>
+<rect x="440" y="52" width="170" height="198" rx="6"/>
+<line x1="200" y1="150" x2="231" y2="150" marker-end="url(#f1-arrow)"/>
+<line x1="405" y1="150" x2="436" y2="150" marker-end="url(#f1-arrow)"/>
+</g>
+<g class="segrect" fill-opacity="0.7">
+<rect x="40" y="222" width="150" height="20"/><rect x="40" y="196" width="150" height="20"/><rect x="40" y="164" width="150" height="26"/><rect x="40" y="136" width="150" height="22"/>
+<rect x="245" y="222" width="150" height="20"/><rect x="245" y="196" width="150" height="20"/><rect x="245" y="140" width="150" height="50"/><rect x="245" y="112" width="150" height="22"/>
+<rect x="450" y="222" width="150" height="20"/><rect x="450" y="196" width="150" height="20"/><rect x="450" y="120" width="150" height="68"/><rect x="450" y="92" width="150" height="22"/>
+</g>
+<g class="fgtxt">
+<text x="115" y="238">system rules</text><text x="115" y="212">2 tools</text><text x="115" y="183">messages</text><text x="115" y="153">output</text>
+<text x="320" y="238">system rules</text><text x="320" y="212">2 tools</text><text x="320" y="171">messages</text><text x="320" y="129">output</text>
+<text x="525" y="238">system rules</text><text x="525" y="212">2 tools</text><text x="525" y="160">messages</text><text x="525" y="109">output</text>
+<text x="115" y="276">call 1 window</text><text x="320" y="276">call 2 window</text><text x="525" y="276">call 3 window</text>
+</g>
+</svg>
+<figcaption>Figure 1. Each column is a fresh context window for one call, cap 32,000 tokens (the example from section 1). The arrows show why the stack grows: your program resends the whole list, and the previous call's output joins it. Capacity stays fixed, and segment sizes here are not to scale.</figcaption>
+</figure>
+<div class="box misconception">
+<span class="label">A common mix-up (M3, mid-loop case)</span>
+<p>It feels like the model remembers the last step, the way you remember a sentence mid-conversation. The resent list re-presents the history, so the effect looks like memory. But the model itself keeps nothing. Drop one append from the program and the fact is gone from the model's world. The loop's continuity belongs to your program, not to the model.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>A junior dev's loop sends the model only the newest tool result each time. The model keeps re-asking which machine was meant. What is wrong?</p>
+<ul class="choices">
+<li><button type="button" data-correct="true" data-why="Exactly: the model is stateless, so newest-result-only hands over a fragment with no context. The program must resend the accumulated list.">The model keeps nothing between calls; your program re-sends the whole accumulated list each time</button></li>
+<li><button type="button" data-correct="false" data-why="Nothing dropped for size: sending one result per call cannot overflow a window. The bug is what never got sent.">The window filled up, so old messages dropped out before the model could read them</button></li>
+<li><button type="button" data-correct="false" data-why="The system prompt holds fixed rules; which machine the student meant belongs in the messages, and the messages are the part going missing.">The system prompt must restate the machine name, or the model cannot use tool results</button></li>
+<li><button type="button" data-correct="false" data-why="Temperature changes how output is sampled, not what the model was given. No setting invents missing history.">The model forgot, so the program should raise the temperature until the memory returns again</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details>
+<summary>Show the answer</summary>
+<p>The model has no memory of earlier calls, so a lone new result has nothing to attach to. The program must resend the question, prior requests and prior results; then the model can connect the calendar entry to the laser cutter.</p>
+</details>
+</div>
+</section>
+
+<section id="s4">
+<h2>4. Curation: more context is not better <span class="section-time">3 min</span></h2>
+<p>Anthropic's context-engineering article gives the reason the cap is not the only limit (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>). A model has an <dfn>attention budget</dfn>: its attention is a finite spread shared across everything in the window, and each token you add competes for a slice. <dfn>Context rot</dfn> is the result the article names: recall drops as the window fills. The same model reading 100,000 tokens uses them worse than the same model reading 10,000.</p>
+<p>So aim for the smallest set of high-signal tokens that still lets the model act. Near the cap, run <dfn>compaction</dfn>: have the model summarize the older turns, save what matters, and restart on that summary (same article; your program can do this itself, and some APIs now offer it server-side).</p>
+<p>Compaction is situational, not a rule for every session. Skip it while the task still needs exact wording from recent turns: a clearance figure from a manual, the precise text of a booking rule. A summary that turns "keep 100 mm clearance" into "some clearance" threw the fact away.</p>
+<p>It is like a music stand: one open score turns pages fast and reliably; pile on twelve and page turns get slow and wrong. Clear the stand, keep pencil marks of the hard bars, and play from one page.</p>
+<p>The same in your assistant: stuff the window with the ventilation and safety sections from all 14 manuals plus 30 unrelated calendar entries, and a laser-cutter question gets answered with the 3D printer's training rule. Not a bad model: the page it needed was buried under thirteen manuals' worth of pages it did not need.</p>
+<div class="box misconception">
+<span class="label">A common mix-up (M7)</span>
+<p>A bigger window feels like a better agent; surely seeing more cannot hurt. That is the mix-up, and it fails twice. Recall drops as the window fills, not rises. And every stuffed token is billed on every call. A 200,000-token window crammed with manual pages can answer worse than a small window holding one relevant page, and bills far more while doing it.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>Your team proposes: keep all 14 machine manuals in context, always. Which reply critiques that proposal best?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="That is the intuition being tested: more text does not mean more known. Recall and cost both move the wrong way.">Strong: seeing more manuals means the model knows more, so recall and cost both improve steadily</button></li>
+<li><button type="button" data-correct="false" data-why="Stable documents do not enter the weights by sitting in a window; each call still starts from the same trained model.">Strong: manuals rarely change, so the model will train on them and stop forgetting their rules</button></li>
+<li><button type="button" data-correct="false" data-why="14 manuals are far from short; that is precisely the pile that fills a window and degrades recall.">Weak: each manual is short, so the window never fills and recall cannot degrade at all</button></li>
+<li><button type="button" data-correct="true" data-why="Yes: name the harm (degraded recall, higher cost on every call) and the alternative (retrieve the page, or compact old turns).">Strong: recall degrades as the window fills and every token bills; retrieve the page needed now</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details>
+<summary>Show the answer</summary>
+<p>A bigger window fixes neither problem. Stuffing the window degrades recall and raises every call's cost. Pull only the needed manual pages, or compact old turns.</p>
+</details>
+</div>
+</section>
+
+<section id="s5">
+<h2>5. Between sessions: the window starts empty, memory is files <span class="section-time">4 min</span></h2>
+<p>Now zoom out from one loop. When Maya closes the chat and a fresh session starts Tuesday, the window starts empty. A conversation cannot change the model's <dfn>weights</dfn>: the numbers training set, fixed while the model merely produces text. Lilian Weng's survey maps this exactly: the in-context window is the agent's short-term memory, and long-term memory has to be an external store the program queries (<a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents</a>).</p>
+<p>So durable memory is text your program writes outside the window and reads back in. Call that a <dfn>memory file</dfn>: a file your program owns, whose contents go into the window when needed. The Anthropic article names the habit structured note-taking: the agent keeps a running notes file, much like this workspace's NOTES.md, persisted outside the window (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>).</p>
+<p>The memory tool docs show a protocol your program could run (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool</a>): the file lives outside the context window, and your own program executes the reads and writes. Three habits, straight from that protocol: check memory first; record progress as you go; assume your context may reset. Its multisession pattern is a <dfn>progress log</dfn>, structured notes kept across sessions: an initializer session creates the log, and each later session reads the log first and updates it before it ends.</p>
+<p>Applied to Maya: her session ends, and your program appends one line to training-log.json: "Maya: laser training done Dec 2, logged at session end Dec 9". Tuesday's session starts empty; the model has never met Maya. The assistant knows she is trained only once your program reads the file and places that line in the new window.</p>
+<p>It is like pencil marks in your own score: they survive between rehearsals because you wrote them, and the library's copy never carries a mark. The notes file is your own score: marks you wrote stay available to the next performance.</p>
+<p>That closes the hook from the top. The assistant knew the student's name because your program read it from a file before the first call. A file read, not a model that remembers.</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="f2-title">
+<title id="f2-title">Three homes for a fact: weights, window, disk</title>
+<defs>
+<marker id="f2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="25" y="95" width="180" height="130" rx="8"/>
+<rect x="230" y="95" width="180" height="130" rx="8"/>
+<rect x="435" y="95" width="180" height="130" rx="8"/>
+<line x1="115" y1="38" x2="115" y2="92" marker-end="url(#f2-arrow)"/>
+<path d="M320,95 L320,62 L525,62 L525,92" marker-end="url(#f2-arrow)"/>
+<path d="M525,225 L525,258 L320,258 L320,228" marker-end="url(#f2-arrow)"/>
+</g>
+<g class="fgtxt">
+<text x="115" y="26">training</text>
+<text x="422" y="52">your program writes it</text>
+<text x="422" y="280">your program sends it</text>
+<text x="115" y="123" class="dotnew">Weights</text>
+<text x="115" y="151">set by training,</text>
+<text x="115" y="177">not by chats</text>
+<text x="320" y="123" class="dotnew">Context window</text>
+<text x="320" y="151">this call:</text>
+<text x="320" y="177">Maya's question,</text>
+<text x="320" y="203">calendar result</text>
+<text x="525" y="123" class="dotnew">Notes file</text>
+<text x="525" y="151">Maya: trained,</text>
+<text x="525" y="177">Dec 2</text>
+</g>
+</svg>
+<figcaption>Figure 2. Nothing moves between these homes on its own: training set the weights, and only your program writes a fact to disk or sends it back into a new window. Section 7 uses this as the checklist.</figcaption>
+</figure>
+<div class="box misconception">
+<span class="label">A common mix-up (M3)</span>
+<p>When a chatbot greets you by name, it feels like the model itself remembers you. But no conversation ever wrote itself into the weights, and between calls the model keeps nothing. What "remembers you" describes is a program that saved a file and reads it back. Split the job in your head: the model turns given text into new text; your program decides what gets given, across days.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>Next week the assistant tells Marcus his printer booking went through. Where does that knowledge live between sessions, and what must happen for the new session to use it?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="A conversation cannot write the weights; training does that, slowly and in batches. Nothing about one chat changes the numbers.">In the weights, updated when the booking conversation ended, so Tuesday's model already knows it</button></li>
+<li><button type="button" data-correct="true" data-why="Right: a booking record or a log line, owned by your program, counts only once it is read back into the empty window.">In a file your program wrote; the session must read it back into the window</button></li>
+<li><button type="button" data-correct="false" data-why="Even if a service kept the transcript, the model cannot use it until it gets into the next call as text, and is billed as input; in this design your program does that by reading a file and sending its text.">In a provider-side cache of the chat, reloaded for you when each new week starts</button></li>
+<li><button type="button" data-correct="false" data-why="The window is per call: a new session starts with an empty one, not a reopened old one.">In the context window itself, which stays open all week even when nobody is chatting</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details>
+<summary>Show the answer</summary>
+<p>In a file your program wrote, such as a booking record or a line in the log. The new session starts empty; the fact counts once your program reads it back into the window.</p>
+</details>
+</div>
+</section>
+
+<section id="s6">
+<h2>6. Retrieval: the right page without the whole manual <span class="section-time">4 min</span></h2>
+<p>Retrieval is how the assistant gets one page out of 320 without pasting. <dfn>Retrieval</dfn> here means: your program finds relevant text at run time and puts only that in the window. In Weng's map, this is the agent's long-term memory, an external store queried per request, while the window stays the short-term part (<a href="https://lilianweng.github.io/posts/2023-06-23-agent/">survey</a>).</p>
+<p>The mechanism, in words and with no math. Split the manual into <dfn>chunks</dfn>, a section or a page each. An embedding model turns each chunk into an <dfn>embedding</dfn>: a list of numbers that lands at a position where similar text lands nearby. Collecting every chunk's embeddings gives a <dfn>vector store</dfn>. At run time your program embeds the question the same way and asks the store for the chunks whose positions sit closest: an approximate <dfn>nearest-neighbor match</dfn> (<a href="https://lilianweng.github.io/posts/2023-06-23-agent/">survey</a>).</p>
+<figure>
+<svg viewBox="0 0 640 300" role="img" aria-labelledby="f3-title">
+<title id="f3-title">A question finds the nearest chunks; only those enter the window</title>
+<defs>
+<marker id="f3-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="currentColor"/></marker>
+</defs>
+<g fill="none" stroke="currentColor" stroke-width="1.5">
+<rect x="15" y="118" width="150" height="56" rx="8"/>
+<rect x="185" y="118" width="95" height="56" rx="8"/>
+<rect x="310" y="45" width="180" height="210" rx="8"/>
+<rect x="520" y="118" width="105" height="56" rx="8"/>
+<rect x="505" y="232" width="120" height="50" rx="8"/>
+<line x1="165" y1="146" x2="181" y2="146" marker-end="url(#f3-arrow)"/>
+<line x1="280" y1="146" x2="306" y2="146" marker-end="url(#f3-arrow)"/>
+<line x1="490" y1="146" x2="516" y2="146" marker-end="url(#f3-arrow)"/>
+<line x1="572" y1="174" x2="572" y2="228" marker-end="url(#f3-arrow)"/>
+</g>
+<g fill="currentColor" opacity="0.55">
+<circle cx="335" cy="105" r="6"/><circle cx="360" cy="140" r="6"/><circle cx="345" cy="185" r="6"/><circle cx="370" cy="225" r="6"/>
+<circle cx="395" cy="110" r="6"/><circle cx="405" cy="170" r="6"/><circle cx="390" cy="240" r="6"/><circle cx="430" cy="130" r="6"/>
+<circle cx="445" cy="205" r="6"/><circle cx="460" cy="160" r="6"/><circle cx="450" cy="95" r="6"/><circle cx="420" cy="244" r="6"/>
+</g>
+<g class="dotnew">
+<circle cx="455" cy="140" r="6"/><circle cx="440" cy="175" r="6"/><circle cx="470" cy="118" r="6"/>
+</g>
+<g fill="none" stroke="var(--accent)" stroke-width="2.5">
+<circle cx="455" cy="140" r="11"/><circle cx="440" cy="175" r="11"/><circle cx="470" cy="118" r="11"/>
+</g>
+<g class="fgtxt">
+<text x="90" y="140">question:</text><text x="90" y="164">acrylic cuts</text>
+<text x="232" y="152">embed</text>
+<text x="400" y="70">vector store</text>
+<text x="572" y="140">top 3</text><text x="572" y="164">chunks</text>
+<text x="565" y="263">window</text>
+<text x="380" y="285">nearest 3: wrong manual?</text>
+</g>
+</svg>
+<figcaption>Figure 3. Retrieval matches number positions, not words it reads: the window receives only the matched chunks (the ringed dots), never the manual. A near match can still come from the wrong manual, which is why the answer must cite the page it came from.</figcaption>
+</figure>
+<p>Numbers for your manual, assumed examples: all 320 pages, about 90,000 tokens. The top 3 passages retrieved for "ventilation for cutting acrylic?", about 600 tokens. The same guidance, one hundred and fifty times less context to carry and to pay for.</p>
+<p>Notice what retrieval did: it compared number positions and never read a word. That is why retrieved context is weaker than putting the whole text in front of attention, and Weng flags it directly. So treat a passage as a good guess with a source attached. Label every retrieved passage with its manual and page, and make the answer cite that page: a wrong-manual match then surfaces, cheaply and early.</p>
+<p>The Anthropic article adds a lighter flavor: <dfn>just-in-time retrieval</dfn>. Keep light identifiers in the window instead of full text: a manuals.json of filenames and one-line summaries. When the model needs a page, your program opens it at run time and sends only that (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">context engineering</a>). Embedding pre-retrieval pulls matches up front; just-in-time loads on demand; the article says mix the two. For 14 manuals, the summary list plus embedding search is the usual shape.</p>
+<div class="box misconception">
+<span class="label">A common mix-up (M8)</span>
+<p>Retrieval feels like reading: your assistant "looked it up", so it must know the manual. It does not. The window only ever received the matched chunks; nothing else entered. The printer manual's ventilation passage can beat the laser's on similar words alone. Trust retrieval like a helpful librarian: excellent at finding, no judgment about whether the book fits the question.</p>
+</div>
+<div class="check" data-check>
+<span class="label">Check yourself</span>
+<p>Search returns a ventilation passage from the printer manual for a laser-cutter question. What does that say about trusting retrieval, and what should the program do?</p>
+<ul class="choices">
+<li><button type="button" data-correct="false" data-why="Nearest means similar wording, not the right machine. That is exactly the error the example shows, not proof it is fine.">Nothing is wrong: that passage was nearest, so it must be right for the laser</button></li>
+<li><button type="button" data-correct="false" data-why="Nothing read anything. Retrieval compared embeddings, which is matching, and a match can name the wrong document.">Retrieval read both manuals, weighed them, and chose that page, so trust the choice fully</button></li>
+<li><button type="button" data-correct="false" data-why="The alternative is worse: the full manual may not fit the window at all, and it buries the one page that matters.">Drop retrieval entirely: only a window holding the full manual can safely answer machine questions</button></li>
+<li><button type="button" data-correct="true" data-why="Yes: name what it is (similarity, not reading) and the fix (source labels and cited pages, so wrong-document matches surface).">Matching is similarity, not reading; label each source and make answers cite the exact page</button></li>
+</ul>
+<p class="feedback" aria-live="polite"></p>
+<details>
+<summary>Show the answer</summary>
+<p>Similarity matching picked words, not the right machine, so the match is a guess. Label passages with their source, make answers cite pages, and let the wrong-machine match get caught.</p>
+</details>
+</div>
+</section>
+
+<section id="s7">
+<h2>7. Where each fact goes: the design decision <span class="section-time">2 min</span></h2>
+<p>Here is the decision the whole lesson walks toward. Every fact your assistant needs has one of three homes, and Figure 2 is your checklist. The weights: no conversation changes them. The window: this call only, finite, billed every call. The disk: persists only if your program writes it and re-reads it. For each fact, ask which home it belongs in and who moves it there (<a href="https://lilianweng.github.io/posts/2023-06-23-agent/">Weng's taxonomy</a>, <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">memory tool</a>). No fact moves by itself.</p>
+<p>Sort three facts aloud. The safety rules it must never break: window, as the system prompt, re-sent with every request. A student's booking history: disk, retrieved when asked. Captions from a 2021 training video: that one would need training, out of scope here; the fix today is putting the right manual page into context instead.</p>
+<div class="check">
+<span class="label">Say it in your own words</span>
+<p>Three new facts: the makerspace's opening hours; the result of last step's calendar call; Maya's training status. For each, name the home and who moves it. Write your three sentences before revealing the model answer. "The model just knows it" is not a home.</p>
+<details>
+<summary>Show a model answer</summary>
+<p>Opening hours: window, via the system prompt re-sent each request, since they change rarely; disk if they change weekly and you re-read them. Last step's calendar result: window, kept by your program re-sending the message list. Maya's training status: disk, a line in the notes file that your program reads into whatever session needs it. If you named the model as the mover anywhere, that is M3: between calls the model knows nothing until the program hands it text.</p>
+</details>
+</div>
+</section>
+
+<section id="practice">
+<h2>Worked example: trace one run's context, step by step <span class="section-time">4 min</span></h2>
+<div class="box worked">
+<span class="label">Worked example</span>
+<p>Request: "Can I use the laser cutter Friday at 3? I finished training last week." Assumed example tokens: system rules 600, two tool definitions 700, question 200, a tool request 100, the calendar result 200, a retrieved manual page 600, the final answer 150. The tools are check_calendar and search_manuals from section 1.</p>
+<ol>
+<li><strong>Step 1.</strong> Input: 600 + 700 + 200 = 1,500 tokens. The model reads the question and asks for check_calendar; asking is its output, your program does the running. The model cannot see Friday's calendar by itself; its only power here is text.</li>
+<li><strong>Step 2.</strong> The program appends the request (100) and the result "10:00 to 12:00 free" (200), and resends everything: 1,500 + 100 + 200 = 1,800. The model asks for search_manuals on ventilation for acrylic. Drop the resend here and step 3 no longer knows Friday was ever in question.</li>
+<li><strong>Step 3.</strong> Retrieval returns one page, 600 tokens, labeled laser-manual page 41. Input: 1,800 + 100 + 600 = 2,500. Paste the whole manual instead and it is 2,500 - 600 + 90,000 = 91,900. Same guidance, 2,500 versus 91,900. The page carries a label because retrieval guesses; that is section 6's rule.</li>
+<li><strong>Step 4, faded.</strong> That call writes the final answer (150): 10 to 12 is free, goggles on, extractor required. The answer is output, not input: no fourth call exists. Run input total: 1,500 + 1,800 + 2,500 = 5,800.</li>
+</ol>
+</div>
+<p>Now watch the window fill. Pick a step; the diagram shows what that call sees, with its new segments highlighted, and the line below shows the arithmetic. Go in order; the arithmetic is section 2's, one call at a time.</p>
+<div class="stepbtns" id="iw-btns">
+<button type="button" data-step="1" class="on" aria-pressed="true">Step 1</button>
+<button type="button" data-step="2" aria-pressed="false">Step 2</button>
+<button type="button" data-step="3" aria-pressed="false">Step 3</button>
+<button type="button" data-step="4" aria-pressed="false">Step 4 (output)</button>
+</div>
+<figure>
+<svg viewBox="0 0 640 250" role="img" aria-labelledby="iw-title">
+<title id="iw-title">The window contents at each step of one run</title>
+<rect class="fgbox" x="20" y="22" width="400" height="221" rx="8"/>
+<g class="seg show new" id="iw-sys"><rect class="segrect" x="28" y="216" width="384" height="24" rx="4"/><text class="fgtxtl" x="36" y="233">system rules: 600</text></g>
+<g class="seg show new" id="iw-tools"><rect class="segrect" x="28" y="183" width="384" height="30" rx="4"/><text class="fgtxtl" x="36" y="202">tool definitions: 700</text></g>
+<g class="seg show new" id="iw-q"><rect class="segrect" x="28" y="158" width="384" height="22" rx="4"/><text class="fgtxtl" x="36" y="173">question: 200</text></g>
+<g class="seg" id="iw-req1"><rect class="segrect" x="28" y="135" width="384" height="20" rx="4"/><text class="fgtxtl" x="36" y="149">calendar request: 100</text></g>
+<g class="seg" id="iw-res1"><rect class="segrect" x="28" y="108" width="384" height="24" rx="4"/><text class="fgtxtl" x="36" y="125">calendar result: 200</text></g>
+<g class="seg" id="iw-req2"><rect class="segrect" x="28" y="85" width="384" height="20" rx="4"/><text class="fgtxtl" x="36" y="99">search request: 100</text></g>
+<g class="seg" id="iw-page"><rect class="segrect" x="28" y="52" width="384" height="30" rx="4"/><text class="fgtxtl" x="36" y="72">manual page: 600</text></g>
+<g class="seg" id="iw-ans"><rect class="segrect" x="28" y="29" width="384" height="20" rx="4"/><text class="fgtxtl" x="36" y="43">final answer: 150</text></g>
+</svg>
+<figcaption>Figure 4. Pick a step: highlighted segments are new in that call, and everything below them was already there and gets re-sent. Segment sizes are not to scale.</figcaption>
+</figure>
+<p id="iw-info">Call 1 input: 600 + 700 + 200 = 1,500 tokens. Its output: a request to run check_calendar (100).</p>
+<p>Three things never entered this window: the manual, tools.py, and last week's session. Only files your program read could get here.</p>
+<div class="check">
+<span class="label">Your turn</span>
+<p>Same request, one change: your program reads the progress log first, so the line "Maya: laser training done Dec 2" (100 tokens) rides in call 1. Fill in steps 3 and 4. For each blank, name what joined the window, then give the input total.</p>
+<table>
+<tr><th>Step</th><th>What the window holds</th><th>Input tokens</th></tr>
+<tr><td>1</td><td>system, tools, question, notes line</td><td>1,600</td></tr>
+<tr><td>2</td><td>+ calendar request, calendar result</td><td>1,900</td></tr>
+<tr><td>3</td><td>+ search request, retrieved page</td><td>?</td></tr>
+<tr><td>4</td><td>call 3 writes the answer; sum the run</td><td>?</td></tr>
+</table>
+<details>
+<summary>Show a solution</summary>
+<p>Step 3: the search request (100) and the page (600) join the resent list: 1,900 + 100 + 600 = 2,700. Step 4: the answer (150) is call 3's output, and the run's input total is 1,600 + 1,900 + 2,700 = 6,200. Two traps: answering 700 for step 3 counts only the new pieces, but every call re-pays the whole list. Assuming the manual is all in the window is M7; assuming last week's training is "remembered" without a file read is M3.</p>
+</details>
+</div>
+</section>
+
+<section id="summary">
+<h2>Summary <span class="section-time">2 min</span></h2>
+<div class="box summary">
+<ul>
+<li>Model calls are stateless: the model itself keeps nothing between calls; your program puts the history into the next call's input.</li>
+<li>The window is working memory with a price: fixed capacity, counted in tokens, and the whole list is re-paid on every call.</li>
+<li>Attention is a budget: a full window recalls worse, so carry the smallest set of high-signal tokens, and compact near the cap.</li>
+<li>A new session starts with an empty window: durable memory is files your program writes, and facts count once read back in.</li>
+<li>Retrieval is approximate lookup: it finds nearby chunks, not truth, so label sources and make answers cite pages.</li>
+<li>Splitting the work across several agents is a later lesson; these homes are where that argument starts.</li>
+</ul>
+<p><strong>Say it in your own words:</strong> write the three sentences you would say at your design review: what stays in the assistant's context on every request, what goes into files between sessions, and how retrieval finds the right page of the 320-page manual. Those three sentences are the win; no answer key this time.</p>
+</div>
+</section>
+
+<section id="further" class="go-further">
+<h2>Go further</h2>
+<p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, the article behind sections 4 to 6; start with its parts on the attention budget and compaction.</p>
+<ul>
+<li><a href="https://lilianweng.github.io/posts/2023-06-23-agent/">LLM Powered Autonomous Agents (Weng)</a>: the memory survey, including vector stores and nearest-neighbor retrieval.</li>
+<li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Context windows (Claude docs)</a> and <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Memory tool (Claude docs)</a>: the exact window mechanics and the memory protocol.</li>
+<li><a href="https://developers.openai.com/api/docs/guides/conversation-state">Conversation state (OpenAI docs)</a>: the stateless-resend story from another vendor.</li>
+</ul>
+<p><strong>Test it with others:</strong> <a href="https://community.openai.com/">OpenAI Developer Community</a>; ask how builders structure agent state, memory and context on a small budget.</p>
+</section>
+
+<footer class="closing">
+<p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+<p>When you feel this is solid, quiz 0002 covers it; ask me for it and we will see what stuck.</p>
+</footer>
+
+</main>
+<script>
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+  (function () {
+    var segs = ["sys", "tools", "q", "req1", "res1", "req2", "page", "ans"];
+    var adds = {
+      1: ["sys", "tools", "q"],
+      2: ["req1", "res1"],
+      3: ["req2", "page"],
+      4: ["ans"]
+    };
+    var infos = {
+      1: "Call 1 input: 600 + 700 + 200 = 1,500 tokens. Its output: a request to run check_calendar (100).",
+      2: "Call 2 resends all of it, plus the request (100) and the calendar result (200): 1,800 tokens. Its output: a request for search_manuals (100).",
+      3: "Call 3 resends all of it, plus the search request (100) and the page (600): 2,500 tokens. With the whole manual pasted: 91,900.",
+      4: "Call 3 writes the final answer (150). Run input total: 1,500 + 1,800 + 2,500 = 5,800 tokens."
+    };
+    var info = document.getElementById("iw-info");
+    var btns = document.querySelectorAll("#iw-btns button");
+    function paint(n) {
+      var target = [], k;
+      for (k = 1; k <= n; k += 1) { target = target.concat(adds[k]); }
+      segs.forEach(function (id) {
+        var g = document.getElementById("iw-" + id);
+        if (!g) { return; }
+        var on = target.indexOf(id) >= 0;
+        g.classList.toggle("show", on);
+        g.classList.toggle("new", on && adds[n].indexOf(id) >= 0);
+      });
+      if (info) { info.textContent = infos[n]; }
+      btns.forEach(function (b) { b.classList.toggle("on", Number(b.getAttribute("data-step")) === n); });
+    }
+    btns.forEach(function (b) {
+      b.addEventListener("click", function () { paint(Number(b.getAttribute("data-step"))); });
+    });
+  })();
+</script>
+</body>
+</html>

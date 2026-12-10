@@ -70,8 +70,8 @@ An example of a finished entry:
 - Step added: c2-review
 - With and without: reviews/c2-review.md, Round 1 (without) and Round 2 (with)
 - Purpose: My c1-skills review said the lessons were technically fine but named "Specificity, Intentionality and a concern for truth in how lessons are constructed and designed" as the thing the next step had to fix, and a skill that wrote a lesson cannot see its own invented mechanism, because it is still holding the reasoning that produced it. So the fact check runs in a fresh context against its own checklist and returns numbered findings, which is the part a step inside the teach skill could not do.
-- Review: Without it the c1 lesson asserted a memory mechanism the sources did not state. With it the teach run's record shows 10 findings on the first pass and 5 on the second, an analogy that taught a false mechanism among them, and every factual claim in the final lesson carries the source the plan named. It is the cheaper of the two teach reviewers and the one I would keep first, because a wrong mechanism in a lesson is taught to everyone who reads it.
-- Kept in final: TODO
+- Review: Without it the c1 lesson asserted a memory mechanism the sources did not state. With it the teach run's record shows 10 findings on the first pass and 5 on the second, an analogy that taught a false mechanism among them, and every factual claim in the lesson carries the source the plan named. It is the better of the two teach reviewers on its own merits, because a wrong mechanism is taught to everyone who reads the page, but it reads 4600 words per pass and teach never finished with it on this machine.
+- Kept in final: no, because teach timed out at 45 minutes in three runs with it and the split only brought the cost from 6.44M to 4.63M tokens, so `final` replaced the pass with one read of the draft against the plan's source column, which is the same check with no fresh context and no second read.
 
 ### lesson-visual-reviewer
 
@@ -79,8 +79,8 @@ An example of a finished entry:
 - Step added: c2-review
 - With and without: reviews/c2-review.md, Round 2 (without) and Round 3 (with)
 - Purpose: Round 5 of c1-skills was me fixing figure text that overflowed its boxes by hand, and my c1 review rated overall quality a 4 while the figures still listed their parts instead of making a point. A reviewer with fresh context reads the figure the way a learner reads it, which is the only way to find a caption that does not state what to conclude.
-- Review: Without it the figures in the c2 round 2 lesson overflowed and one caption was a part list. With it the teach-only run's record shows 13 findings on the first pass and 8 on the second, two declined with the reason written down, and the captions that survived say what the figure argues. Counted with the fact-checker, both loops take the teach job from a little over six minutes to more than twelve, which is the price I paid for figures I do not have to fix by hand.
-- Kept in final: TODO
+- Review: Without it the figures in the c2 round 2 lesson overflowed and one caption was a part list. With it the teach-only run's record shows 13 findings on the first pass and 8 on the second, two declined with the reason written down, and the captions that survived say what the figure argues. It is the reviewer whose findings I valued least per token: I had fixed the same two problems by hand in c1-skills Round 5, and the plan now names each figure and the point it has to make before the writer draws it.
+- Kept in final: no, because its findings are caption and overflow findings the plan and the writer already prevent, and the pass cost the teach scenario the clock it needed to finish, so `final` checks the figures in the same single read that checks the facts.
 
 ### quiz-reviewer
 
@@ -104,7 +104,7 @@ An example of a finished entry:
 
 - Kind: subagent
 - Step added: c3-split
-- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
+- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with); `final` holds it too, in bench/runs/final/TODO
 - Purpose: Every step of teach ran in one context, so the plan was improvised in the same pass that was already running out of room, and the lessons landed at 0.765 to 0.84 of the length that was asked for. The planner is a fresh context whose only job is to read the mission, the records, the glossary and the resources and fix the sections and their word budgets before any prose exists, which is also the one artifact of the teach job I can inspect before it is written.
 - Review: Without it the teach-only run in c2-review put 3442 words into a lesson requested at 30 minutes, an estimated 22.95 minutes, a length ratio of 0.765. With it the teach-only run put 4608 words, an estimated 30.7 minutes, into the draft, because `drafts/plan-0001.md` arrived with eleven sections, each with its own word budget, the win in the learner's words, the records it builds on named by id, a figure with a point for the sections that need one, and a "Left out" list. It costs about 300k tokens and three or four minutes, and it is the cheapest quality change I have made in the whole project.
 - Kept in final: TODO
@@ -113,7 +113,7 @@ An example of a finished entry:
 
 - Kind: subagent
 - Step added: c3-split
-- With and without: reviews/c3-split.md, Round 2 (without) and the step's full run bench/runs/c3-split/TODO (with)
+- With and without: reviews/c3-split.md, Round 2 (without) and the step's full run bench/runs/c3-split/20261210-033054-agent-architecture-m30-r1 (with)
 - Purpose: The planner fixed the length, and then the same teach run timed out at 45 minutes with 6.44M tokens because the plan and the 4600 word draft both lived in the main conversation's context, so every later turn carried them again and the review passes never ran. The writer is the half of the split that gets the writing out of the context that has to survive the whole pipeline.
-- Review: TODO
+- Review: TODO, until the `final` runs land the lesson; what the c3-split run showed is the cost moving the right way, 6.44M tokens down to 4.63M with the writing in its own context, and the scenario still out of clock.
 - Kept in final: TODO

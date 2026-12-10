@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents in the makerspace assistant",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Which question tells one design apart from the other as a fixed workflow or an agent? Your team sketches two designs for the booking path. Design A: Python calls check_training, then check_calendar, then create_booking, in that order, and then one model call writes the reply. Design B: the model is given those same three tools, and at each turn it either asks for the next tool or writes the answer.",
+      "options": [
+        {"id": "a", "text": "Whether a language model is called anywhere during the run"},
+        {"id": "b", "text": "Whether the model or the program writes the reply to the student"},
+        {"id": "c", "text": "Whether the code or the model chooses which step runs next"},
+        {"id": "d", "text": "Whether the program or the model runs the tool itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Is the assistant's weekly safety report a fixed workflow or an agent, and why? The team writes its steps in a pipeline file: search_manuals for the pages marked safety, then a model call that drafts the summary, then a model call that rewrites the draft into a fixed format. The file runs those steps in that order every Monday, and nothing in a run can change the order.",
+      "options": [
+        {"id": "a", "text": "It is an agent, because two of its steps call a model"},
+        {"id": "b", "text": "It is a workflow, because code fixes its steps ahead of time"},
+        {"id": "c", "text": "It is not a workflow, because a workflow cannot call a model"},
+        {"id": "d", "text": "It is an agent, because a model decides the wording of the report"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Your booking path is a fixed workflow of four steps. An agent version of the same path has used anywhere from 4 to 9 model calls on a single request. In one sentence, why can the team budget model usage for the workflow but not for the agent?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is arguing over whether the assistant's booking path should be a fixed workflow or an agent. Which fact argues for building it as the fixed workflow?",
+      "options": [
+        {"id": "a", "text": "The steps are always the same, and the budget needs predictable cost"},
+        {"id": "b", "text": "Students word their booking requests in many different ways"},
+        {"id": "c", "text": "The number of steps a booking needs varies from student to student"},
+        {"id": "d", "text": "The model cannot read the calendar without a tool call"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "The booking path runs today as a fixed workflow. A month later, students ask multi-part questions that need different tools in different orders, and your team considers an agent for those requests. What is the best reason to switch to an agent?",
+      "options": [
+        {"id": "a", "text": "An agent spends fewer model calls on the same request"},
+        {"id": "b", "text": "An agent needs no stopping condition once its tools are clear"},
+        {"id": "c", "text": "A workflow's code cannot be changed once it is deployed"},
+        {"id": "d", "text": "The number of steps needed cannot be predicted in advance"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Which of these two paths should your team build as a fixed workflow this term, and why? Answer in one or two sentences, and give your reason in terms of who chooses the steps. The booking path: it checks the training record, then the calendar, then writes the booking, in that order every time. The manual path: it answers an open-ended question about a machine, and which manual pages it needs, and how many, only become clear as it goes."
+    }
+  ]
+}

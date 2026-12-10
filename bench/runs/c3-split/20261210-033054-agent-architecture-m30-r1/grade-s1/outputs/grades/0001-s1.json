@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and this is the test to keep using: a system is an agent when a model is called in a loop, picking an action, having it run, and getting the result back, until it stops or hits a limit. A longer prompt or a bigger context window changes what one call can do, not what the system is. When a product page calls something an agent, check whether that loop is there."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked the option where the assistant opens the booking system and reads the calendar entries itself. That is the belief that the model runs the tools, and it is tempting because the assistant talks as if it did. It cannot: a model only emits text, so at that moment its output is a request naming check_calendar with the machine and the date, and your Python is what opens the booking system. Like a MIDI controller and a synth: the controller sends names and numbers, and the engine makes the sound. Next, trace the laser cutter question on paper in two columns, 'what the model emits' and 'what the program does'."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the reason is worth holding onto: all 40 steps are already in the context, so the model is not missing anything, and a step limit is what ends the loop and hands the stuck run back to a person. A bigger window or a pushier prompt changes nothing about a repeated failing edit."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You were right that the model gets the question once, and right that the run ends in an answer. Counting 1 comes from the same belief as q2: that the model runs the three tools itself inside that one call. Each call ends with either one tool request or the final answer, and the program runs the tool between calls. To get the count yourself, list every input the model receives in that run, one per line, then count the lines."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "What you gave is correct and is exactly half of what the item asked for: the program sends the tool's result back to the model. What is missing is the why. Finish the answer with 'so that', and say what the model does with that result and what the loop could not do without it. That second half is where the design of your assistant lives, since it decides what goes in front of the model each step."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly what the item asked for, and by itself it is full credit: the model is given each tool's name and a description of what it does, and picks the one that fits the request. That is why writing tool descriptions is design work for your team, not a detail. The partial comes from the second sentence alone: the model does not remember earlier sessions on its own, and it carries nothing between calls unless the program puts it back into the input. Next, rewrite that sentence naming who would have to store the earlier tool choice, and where it gets read back."
+    }
+  ],
+  "summary": "Two items are right outright, and they are the two about the loop itself: an agent is a model called in a loop, and a step limit is the safeguard when that loop stalls. The gap runs through q2 and q4, and it is one idea, M4: the model is credited with running the tools, when the model only emits text and the program does the running. Fix that and the model-call count comes out right by itself. The last two misses are small and unrelated to each other. q5 stopped at what happens and skipped why the result goes back into the next call. q6 assumed the model remembers earlier sessions on its own, which is the automatic-memory belief, and that one is the door into the context and memory session coming next. Next step: trace the laser cutter question in two columns, what the model emits and what the program does, and try the same trace for a request that needs three tools. Bring it to the next session, and we will grade your second attempt against it to see whether this has stuck."
+}

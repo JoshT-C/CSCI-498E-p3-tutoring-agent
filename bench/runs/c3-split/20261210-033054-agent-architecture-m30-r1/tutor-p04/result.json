@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 43031,
+  "stop_reason": "end_turn",
+  "session_id": "4b0f1ca3-14b7-4b68-91c6-c94af34d9d22",
+  "total_cost_usd": 0.2026555,
+  "usage": {
+    "input_tokens": 19269,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 67571,
+    "output_tokens": 2901,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 19269,
+      "outputTokens": 2901,
+      "cacheReadInputTokens": 67571,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.2026555,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 10,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Neither, because the premise isn't right: more agents do not always give better results. Often the opposite. It's tempting because big demos show many agents cooperating and it looks like progress, but you already know why that costs: every agent is a separate model call, with its own prompt and its own chance to misread the handoff. Ten agents on \"Is the laser cutter free on Friday?\" means ten calls' worth of tokens and latency for one booking check, straight at your small budget.\n\nThe question that defends well at design review is not \"how many agents,\" it's \"what problem does each split solve?\" A split pays when a piece of work genuinely needs different context, different tools, or a different model than the rest. Otherwise you're paying coordination costs for nothing.\n\nYou'll recognize this from DevOps: a single service and microservices. Splitting a service adds deployment and coordination overhead, so teams start with the monolith and split when a piece needs to change or scale on its own. Same here, with one difference: agents don't relieve load, they add per-request cost, so more agents never makes a request cheaper.\n\nMy recommendation for your team: start with one agent and the three tools you've been sketching, then split only when a named pain shows up, like manual lookups bloating the context of every booking call. That one connects to our next topic, context and memory, which is really where splitting decisions get made.\n\nQuick check before you pitch anything to your team: what would you have to observe about the assistant's behavior to justify agent number two?",
+  "ttft_ms": 4124,
+  "type": "result",
+  "duration_ms": 43480,
+  "uuid": "413786cc-5273-4742-898a-297f986556f5",
+  "ttft_stream_ms": 120,
+  "time_to_request_ms": 97,
+  "first_content_frame_ms": 2836,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 19269,
+      "outputTokens": 2901,
+      "cacheReadInputTokens": 67571,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.2026555,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

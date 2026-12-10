@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes a system an agent: the model picks an action, the program runs it, and the result comes back before the next step. A longer prompt or a bigger model changes what one call can do, not the shape of the system. This is the sentence to open your design review sketch with."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. At that moment the model's entire output is a request naming check_calendar, with the laser cutter and tomorrow's date as arguments. It never opens the booking system itself; the program runs the tool and sends the result back. Keep that split, model requests and program runs, at the front of your loop sketch."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'No change; left to run longer, it will eventually fix the bug.' That rests on a tempting belief, that an agent is resourceful enough that more tries must eventually work. Here the agent repeats the same edit and gets the same failing test, so more steps add no new information and no reason to expect a different result. The safeguard is a stopping condition: a step limit that ends the loop and reports what happened, and on your small budget that limit also caps what a stuck run costs. Add the stop line to your loop sketch now: write the condition that ends a run like this one, and what it reports back to the student."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right: one tool per call takes three calls, and the final answer takes a fourth, so 4 total. The slip is in your reasoning. You wrote that the model runs each tool itself, but the model only produces text: it outputs a request, the program runs the tool, and the program sends the result back. The count still lands on 4 because each request ends one model call and each result starts the next."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Both required parts are here: the result goes back in as the model's next input, and that is what lets the model choose its next step. Your group-chat comparison holds up too, with one addition: each turn is a fresh model call with everything so far in front of it. That addition matters for your budget, because every turn spends model usage."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "The name helps, and check_calendar is a good name, so you have part of it. But the model chooses from more than names: the program gives each tool a description, what it does and what arguments it takes, and the model matches the request against those. A name alone can mislead, because check_calendar does not say whether the tool can book a slot or only read one. That gap is your tool-description objective in miniature: draft a description for check_calendar and ask what the model could and could not tell from it."
+    }
+  ],
+  "summary": "Taken from memory four days later, the core of the loop came back solid: what makes a system an agent (q1), what the model outputs when it asks for a tool (q2), and what happens to a tool's result (q5). Two ideas are still loose. Your q4 reasoning still has the model running the tools itself; in fact the model requests and the program runs. You also chose letting a stuck agent run on (q3), where a step limit is the safeguard, and named only tool names (q6), where the descriptions carry the meaning. Next step: write the division of labor for the loop in your own words, model chooses, program runs and feeds back, then draft a description for check_calendar and test it against a booking question."
+}
