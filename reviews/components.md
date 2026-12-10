@@ -81,3 +81,30 @@ An example of a finished entry:
 - Purpose: TODO
 - Review: TODO
 - Kept in final: TODO
+
+### quiz-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- With and without: reviews/c2-review.md, Round 3 (without) and Round 4 (with)
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO
+
+### feedback-reviewer
+
+- Kind: subagent
+- Step added: c2-review
+- With and without: reviews/c2-review.md, Round 4 (without) and the live grade run bench/runs/_live/20261210-002905-agent-architecture-m30-r1 (with), since the step's full run is the first committed run that holds it
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO
+
+### lesson-planner
+
+- Kind: subagent
+- Step added: c3-split
+- With and without: reviews/c3-split.md, Round 1 (without) and Round 2 (with)
+- Purpose: TODO
+- Review: TODO
+- Kept in final: TODO
