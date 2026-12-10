@@ -1,0 +1,106 @@
+{
+  "id": "french-horn-technique",
+  "title": "French horn technique: air, the lip setting, and the upper register",
+  "learner_summary": "An engineering undergraduate who played horn in high school band and is coming back to it after two years away, rehearsing alone most days and taking one lesson a week. They can read music and play middle-register solos cleanly, but their tone goes thin and reedy above middle C and their lips give out after about fifteen minutes of playing. They have no vocabulary for the air stream yet and describe every problem as an embouchure problem.",
+  "minutes": 30,
+  "teach_objective": "O2",
+  "quiz_objective": "O3",
+  "graded_quiz": "0001",
+  "submissions": [
+    "s1",
+    "s2"
+  ],
+  "objectives": [
+    {
+      "id": "O1",
+      "text": "Explain how air speed, air volume and the lip aperture together set pitch and tone, and say which one to change to fix a given symptom."
+    },
+    {
+      "id": "O2",
+      "text": "Plan a 30-minute daily warm-up of long tones, lip slurs and rest blocks, and name the signs that say to stop for the day."
+    },
+    {
+      "id": "O3",
+      "text": "Decide how to approach the upper register without forcing, and say what added mouthpiece pressure costs."
+    }
+  ],
+  "facts": [
+    {
+      "id": "F1.1",
+      "objective": "O1",
+      "text": "Pitch is set by how fast the lips vibrate, and the speed of that vibration rises with faster air and a smaller, firmer aperture and falls with slower air and a looser one."
+    },
+    {
+      "id": "F1.2",
+      "objective": "O1",
+      "text": "How much air moves sets the size and fullness of the sound, while how fast it moves sets the pitch and the focus of the tone."
+    },
+    {
+      "id": "F1.3",
+      "objective": "O1",
+      "text": "Buzzing the mouthpiece alone is a diagnostic: a thin or unstable sound that is still there on the mouthpiece by itself is a setting problem in the lips and air, not a fault in the horn."
+    },
+    {
+      "id": "F2.1",
+      "objective": "O2",
+      "text": "A returning player's warm-up starts in the middle register on long tones or the mouthpiece, not on the highest note they can reach that day."
+    },
+    {
+      "id": "F2.2",
+      "objective": "O2",
+      "text": "A long tone is a held middle-register pitch started softly and held for a slow count, judged by whether the sound stays steady and speaks at the start, not by how loud it is."
+    },
+    {
+      "id": "F2.3",
+      "objective": "O2",
+      "text": "Rest blocks belong in the routine: resting for as long as you have played, and stopping while the sound is still clean, builds more than playing until the lips fail."
+    },
+    {
+      "id": "F2.4",
+      "objective": "O2",
+      "text": "The signs to stop for the day are a buzz that stops speaking cleanly on a middle-register note, tone that has gone breathy after a few minutes, and needing the mouthpiece pressed harder to hold pitch."
+    },
+    {
+      "id": "F3.1",
+      "objective": "O3",
+      "text": "Going up in register is done mainly by speeding the air and letting the aperture close a little, keeping the air moving and the jaw open, rather than by pushing harder."
+    },
+    {
+      "id": "F3.2",
+      "objective": "O3",
+      "text": "Pressing the mouthpiece harder into the lips raises pitch by damping the lips, and it costs endurance, because the added pressure restricts the lips and is a symptom of forcing rather than a way to gain range."
+    }
+  ],
+  "misconceptions": [
+    {
+      "id": "M1",
+      "text": "High notes come from pressing the mouthpiece harder into the lips.",
+      "correction": "Pressure damps the lips and lifts pitch for a moment while it costs endurance; the range that stays comes from faster air with a slightly smaller, firm aperture."
+    },
+    {
+      "id": "M2",
+      "text": "A big sound needs the lungs filled completely before every note.",
+      "correction": "Over-filling tenses the torso and shoulders; the full sound comes from a steady, supported flow of air started from a relaxed, comfortably full breath."
+    },
+    {
+      "id": "M3",
+      "text": "Range is built by practising high notes until they stop working.",
+      "correction": "Playing past the point where the sound is clean swells the lips and makes the next day worse; range comes from short blocks with rest as long as playing."
+    },
+    {
+      "id": "M4",
+      "text": "The embouchure does the work and the air only pushes.",
+      "correction": "The air stream sets the lips vibrating, so changing the air changes the pitch without changing the setting; the lips respond to the air rather than doing the work alone."
+    },
+    {
+      "id": "M5",
+      "text": "A thin sound is a fault in the equipment, so the fix is a tuning change or a different mouthpiece.",
+      "correction": "When the same thinness is there on the mouthpiece alone, the horn is not in the path, so the fault is in the lip and air setting and no correction on the instrument touches it."
+    },
+    {
+      "id": "M6",
+      "text": "Faster air is what makes a sound bigger.",
+      "correction": "At a given pitch faster air chiefly raises the pitch and narrows the focus; the bigness of the sound comes from how much air is moving at that speed."
+    }
+  ]
+}

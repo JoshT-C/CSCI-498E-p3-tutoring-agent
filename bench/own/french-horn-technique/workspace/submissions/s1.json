@@ -1,0 +1,18 @@
+{
+  "quiz": "0001",
+  "learner": "Sam Ortiz",
+  "answers": [
+    { "id": "q1", "response": "a" },
+    { "id": "q2", "response": "b" },
+    { "id": "q3", "response": "2" },
+    { "id": "q4", "response": "d" },
+    {
+      "id": "q5",
+      "response": "They are using more air speed and the pressure helps them focus the note. It will probably make their lips sore after a while."
+    },
+    {
+      "id": "q6",
+      "response": "Air speed and how tight your lips are set the pitch, and how much air you use sets how big the sound is."
+    }
+  ]
+}

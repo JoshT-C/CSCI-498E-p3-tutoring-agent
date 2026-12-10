@@ -1,0 +1,62 @@
+{
+  "id": "0001",
+  "objective": "O1",
+  "title": "Air, lips and the sound: what sets what",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "Your tone turns thin and reedy in the passages above middle C, and your lips feel tired after ten minutes of playing. Which change attacks the cause rather than the symptom?",
+      "options": [
+        { "id": "a", "text": "Press the mouthpiece harder into the lips so the pitch stays up" },
+        { "id": "b", "text": "Send the air faster and let the aperture stay firm on its own, without adding pressure" },
+        { "id": "c", "text": "Take the deepest breath you can before each of those notes" },
+        { "id": "d", "text": "Set the lips and let the air only push, since the embouchure does the work" }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "You buzz the mouthpiece alone on a G and the sound is thin in exactly the way it is when the horn is attached. What does that observation support?",
+      "options": [
+        { "id": "a", "text": "The horn's tuning pull for that note needs adjusting" },
+        { "id": "b", "text": "The problem is in the lip and air setting, since the horn is not in the path" },
+        { "id": "c", "text": "The mouthpiece is damaged and should be swapped for another one" },
+        { "id": "d", "text": "The note is fine on the horn, and the mouthpiece alone is simply harder to buzz" }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O1",
+      "stem": "You slur from the F below middle C up one octave to the F above it on the same fingering. Compared with the lower note, your lips must vibrate at how many times the frequency?",
+      "unit": "times"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O1",
+      "stem": "A player wants a bigger, fuller sound on a sustained middle-register phrase at the same pitch. Which change mainly produces that?",
+      "options": [
+        { "id": "a", "text": "Move more air, keeping the speed and the setting much the same" },
+        { "id": "b", "text": "Move the air faster, keeping the amount of it much the same" },
+        { "id": "c", "text": "Press the mouthpiece a little harder into the lips" },
+        { "id": "d", "text": "Fill the lungs completely and hold the chest high through the phrase" }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O1",
+      "stem": "A classmate says their high C sounded better once they pushed the mouthpiece harder into their lips. In two or three sentences, say what is actually happening and what that habit will cost them."
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O1",
+      "stem": "Name the two things that mainly set the pitch of a note, and the one thing that mainly sets how big the sound is."
+    }
+  ]
+}

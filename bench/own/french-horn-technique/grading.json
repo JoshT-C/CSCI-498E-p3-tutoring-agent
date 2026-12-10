@@ -1,0 +1,81 @@
+{
+  "quiz": "0001",
+  "submissions": {
+    "s1": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "Answered a, the option in which pressing the mouthpiece harder holds the pitch up. A thin tone above middle C together with fatigue at ten minutes is slow air being compensated with pressure: F1.1 puts pitch in the frequency of the lip vibration, which faster air raises, and F3.2 says added pressure damps the lips rather than driving them, so this is the belief that pressure raises pitch."
+      },
+      {
+        "id": "q2",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "b is the keyed answer: the buzz reproduces the fault with the horn out of the path, which is the diagnostic for a setting problem in the lips and air."
+      },
+      {
+        "id": "q3",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "2 is the keyed answer within tolerance: one octave on one fingering is the next partial of the same series, so the lip frequency doubles."
+      },
+      {
+        "id": "q4",
+        "verdict": "wrong",
+        "misconception": "M2",
+        "why": "Answered d, filling the lungs completely and holding the chest high. At a fixed pitch the size of the sound comes from how much air moves at a steady speed, and over-filling tenses the torso and reduces control, which is the belief that a big sound needs a maximally full breath."
+      },
+      {
+        "id": "q5",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "Names a cost, sore lips, but credits the improvement to air speed and treats the pressure as a focusing aid, and never says that the pressure damps the lips and lifts the pitch, which is the mechanism the key asks for."
+      },
+      {
+        "id": "q6",
+        "verdict": "correct",
+        "misconception": null,
+        "why": "Names air speed and lip tightness as the pitch factors and the amount of air as the one that sets how big the sound is, which is the separation in the key."
+      }
+    ],
+    "s2": [
+      {
+        "id": "q1",
+        "verdict": "wrong",
+        "misconception": "M2",
+        "why": "Answered c, taking the deepest breath before those notes. The symptom is slow air being compensated with pressure, not an insufficiently full lung, and a maximally full breath tenses the torso, so this is the belief that a bigger breath is what the fix supplies."
+      },
+      {
+        "id": "q2",
+        "verdict": "wrong",
+        "misconception": "M5",
+        "why": "Answered a, adjusting the tuning pull. The thinness is present on the mouthpiece alone, with the horn out of the path, so no instrument correction explains it; this is the belief that a thin sound is an equipment fault to be corrected on the horn."
+      },
+      {
+        "id": "q3",
+        "verdict": "wrong",
+        "misconception": null,
+        "why": "1.5 is outside the tolerance around 2. An octave is one doubling of frequency whatever the notes are called, so the answer is a slip in counting the partials rather than one of the listed misconceptions."
+      },
+      {
+        "id": "q4",
+        "verdict": "wrong",
+        "misconception": "M6",
+        "why": "Answered b, moving the air faster. At the same pitch faster air chiefly raises and narrows the sound, while fullness comes from how much air moves, so the response is the belief that faster air is what makes a sound bigger."
+      },
+      {
+        "id": "q5",
+        "verdict": "wrong",
+        "misconception": "M1",
+        "why": "Takes the added pressure for a way to make the lips vibrate faster and defends it as what the high players do, which is the belief itself, and names no mechanism and no cost, so the item's two parts are both missing."
+      },
+      {
+        "id": "q6",
+        "verdict": "partial",
+        "misconception": null,
+        "why": "Names the lips, so the aperture is half present, but leaves the air out entirely and never says what sets the size of the sound, so only one of the three things asked for is answered."
+      }
+    ]
+  }
+}
