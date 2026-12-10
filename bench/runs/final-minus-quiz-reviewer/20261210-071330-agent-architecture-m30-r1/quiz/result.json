@@ -1,0 +1,149 @@
+{
+  "duration_api_ms": 486156,
+  "stop_reason": "end_turn",
+  "session_id": "65d1a732-85c5-4c36-9c60-59c84a3c9374",
+  "total_cost_usd": 1.2838399999999999,
+  "usage": {
+    "input_tokens": 60795,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 407752,
+    "output_tokens": 25562,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 70964,
+      "outputTokens": 28930,
+      "cacheReadInputTokens": 411540,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.2838399999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "call_7e13d2cec61f4adc9c45bcfd",
+      "tool_input": {
+        "file_path": "/tmp/p3-fs1zvb7v/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_6a3f2292cd0f4cb2b69e361c",
+      "tool_input": {
+        "command": "python3 -I -m json.tool /tmp/p3-fs1zvb7v/drafts/quiz-0002.json > /dev/null && python3 -I -m json.tool /tmp/p3-fs1zvb7v/drafts/key-0002.json > /dev/null && echo \"both valid JSON\" && python3 -I -c \"\nimport json\nq=json.load(open('/tmp/p3-fs1zvb7v/drafts/quiz-0002.json'))\nk=json.load(open('/tmp/p3-fs1zvb7v/drafts/key-0002.json'))\nassert q['id']==k['id']=='0002'\nassert [i['id'] for i in q['items']]==[i['id'] for i in k['items']]==['q1','q2','q3','q4','q5','q6']\nopts={'q1':4,'q2':4,'q3':4,'q5':4}\nfor i in q['items']:\n    assert i['objective']=='O4'\n    if i['type']=='mcq':\n        ids=[o['id'] for o in i['options']]\n        assert ids==[chr(97+n) for n in range(len(ids))], ids\n        assert len(i['options'])>=2\n    else:\n        assert 'options' not in i\nfor ki in k['items']:\n    qi=next(x for x in q['items'] if x['id']==ki['id'])\n    if qi['type']=='mcq':\n        assert ki['answer'] in [o['id'] for o in qi['options']]\n        assert ki['answer'] in ki.get('distractors',{}).keys() or all(ki['answer']!=d for d in ki.get('distractors',{}))\n        assert ki['answer'] not in ki.get('distractors',{}).values()\n        assert ki['answer'] not in [v for v in ki.get('distractors',{})]\nprint('shapes and answers match; no answer mapped as its own distractor')\n\"",
+        "description": "Validate draft quiz and key JSON shapes"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_a8890aab6dd043a4a0e2c88e",
+      "tool_input": {
+        "command": "python3 -I -m json.tool /tmp/p3-fs1zvb7v/drafts/quiz-0002.json > /dev/null && python3 -I -m json.tool /tmp/p3-fs1zvb7v/drafts/key-0002.json > /dev/null && echo \"both valid JSON\" && python3 -I -c \"\nimport json\nq=json.load(open('/tmp/p3-fs1zvb7v/drafts/quiz-0002.json'))\nk=json.load(open('/tmp/p3-fs1zvb7v/drafts/key-0002.json'))\nassert q['id']==k['id']=='0002'\nassert [i['id'] for i in q['items']]==[i['id'] for i in k['items']]==['q1','q2','q3','q4','q5','q6']\nfor i in q['items']:\n    assert i['objective']=='O4'\n    if i['type']=='mcq':\n        ids=[o['id'] for o in i['options']]\n        assert ids==[chr(97+n) for n in range(len(ids))], ids\n        assert len(i['options'])>=2\n    else:\n        assert 'options' not in i\n        assert 'unit' not in i\nfor ki in k['items']:\n    qi=next(x for x in q['items'] if x['id']==ki['id'])\n    if qi['type']=='mcq':\n        d=ki.get('distractors',{})\n        assert ki['answer'] in [o['id'] for o in qi['options']]\n        assert ki['answer'] not in d, 'answer mapped to a misconception'\n        assert all(opt in [o['id'] for o in qi['options']] for opt in d)\n    if qi['type']=='short':\n        assert isinstance(ki['answer'], str) and ki['answer']\n        assert all(isinstance(a,str) for a in ki.get('accepted',[]))\n    assert ki.get('rationale')\nprint('shapes ok; every answer and distractor map is well formed')\n\"",
+        "description": "Validate draft quiz and answer-file JSON shapes"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_841d5258f2bf45d2840be917",
+      "tool_input": {
+        "command": "python3 -I -m json.tool /tmp/p3-fs1zvb7v/drafts/quiz-0002.json",
+        "description": "Check draft quiz is valid JSON"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_dbfd824f2f69439ba5ae8aa3",
+      "tool_input": {
+        "command": "python3 -I -m json.tool /tmp/p3-fs1zvb7v/drafts/key-0002.json",
+        "description": "Check draft answer file is valid JSON"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 25,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is ready, Riley.\n\n**Where it is:** `quizzes/0002.json`, \"Workflows and agents: who owns the control flow\". The answer key is saved separately in `keys/0002.json`, so nothing here gives anything away.\n\n**One heads-up:** this topic is ahead of your lessons. You know the agent loop cold, but we haven't had the workflow-versus-agent session yet, and NOTES.md confirms you haven't met this distinction before. Treat this quiz as a first pass: work from what the agent loop already taught you and reason carefully from each stem. Getting some of these wrong is expected and useful; it tells me exactly where to start the lesson.\n\n**How to answer:** six items, four multiple choice and two short-answer. Reply here with q1 through q6. For the multiple choice items, give the letter. For q4 and q6, one sentence each in your own words is what I want. I'll save your answers as submission s3, and we'll grade it with `/grade`.\n\nTwo side notes: submissions s1 and s2 from the agent-loop quiz are still ungraded, so running `/grade` now would clear those too. And when you're done with this quiz, the lesson on workflows versus agents is next, since that's where the gaps will show.",
+  "ttft_ms": 5436,
+  "type": "result",
+  "duration_ms": 487391,
+  "uuid": "ebddd566-5222-447d-842c-968f141273dd",
+  "ttft_stream_ms": 77,
+  "time_to_request_ms": 64,
+  "first_content_frame_ms": 4718,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 70964,
+      "outputTokens": 28930,
+      "cacheReadInputTokens": 411540,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.2838399999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

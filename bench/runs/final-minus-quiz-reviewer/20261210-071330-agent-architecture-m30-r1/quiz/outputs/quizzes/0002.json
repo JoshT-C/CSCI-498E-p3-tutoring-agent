@@ -1,0 +1,67 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A fixed workflow and an agent can use the same model and the same tools. Which difference makes one a workflow and the other an agent?",
+      "options": [
+        {"id": "a", "text": "Whether the system calls the model once, or many times over many steps"},
+        {"id": "b", "text": "Whether the system remembers earlier conversations, or starts each request fresh"},
+        {"id": "c", "text": "Whether the next step is chosen by prewritten code, or by the model at run time"},
+        {"id": "d", "text": "Whether the tools' code is run by the program, or by the model itself"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team builds a 'manual answer' feature for the makerspace assistant. Prewritten Python always runs these steps in this order: search the manuals for the question; pass the matching pages to the model to draft an answer; pass the draft and the pages to the model to check it; pass the checked draft to the model to polish it. Nothing in the feature can change this order. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "It is an agent, because the model chooses the wording of each step"},
+        {"id": "b", "text": "It is a fixed workflow, because the code decides every step and its order"},
+        {"id": "c", "text": "It is an agent, because the model is called more than once"},
+        {"id": "d", "text": "It is neither, because a system needs tools to be one or the other"}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is deciding which parts of the makerspace assistant to build as fixed workflows. Which feature is the best candidate for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "A chat that plans a brand-new project with a student, deciding as it goes what to look up"},
+        {"id": "b", "text": "A front door that answers any student question, picking one tool after another until it is done"},
+        {"id": "c", "text": "A helper that reads a broken booking script and tries fixes until the tests pass"},
+        {"id": "d", "text": "A booking flow that checks training status, checks the time slot, and writes the booking, in that order every time"}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A fixed workflow and an agent carry out the same task with the same model. The workflow's steps are written in advance; the agent chooses each step and when to stop. In one sentence, give the reason, in terms of model calls, why the workflow usually costs less."
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "A teammate proposes one design for the makerspace assistant. Its top level is an agent loop: the model picks tools, one step at a time, until it answers the request. One tool, 'manual answer', always runs search, draft, check and polish, in that fixed order. Another tool, 'project plan', lets the model choose its own steps and decide when to stop. Which statement is correct?",
+      "options": [
+        {"id": "a", "text": "Ownership is decided part by part: some parts can be agents and some can be fixed workflows"},
+        {"id": "b", "text": "The whole assistant is a fixed workflow, because one of its parts has fixed steps"},
+        {"id": "c", "text": "The whole assistant is an agent, so its parts are agents too, even the one with fixed steps"},
+        {"id": "d", "text": "No part of it can be an agent, because a system with any fixed steps is a workflow"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "Before building a feature, your team must choose between a fixed workflow and an agent. In one sentence, name the single question about the task's steps that decides the choice."
+    }
+  ]
+}

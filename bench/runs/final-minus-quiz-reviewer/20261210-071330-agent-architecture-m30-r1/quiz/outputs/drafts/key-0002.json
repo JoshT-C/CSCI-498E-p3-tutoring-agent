@@ -1,0 +1,61 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "A workflow is a system whose steps are orchestrated through predefined code paths; an agent is one where the model dynamically directs its own process and tool use. The dividing line is who picks the next step at run time: prewritten code or the model. How many times the model is called (a) is a difference of degree, not of control. Remembering earlier conversations (b) is M3, and in both architectures the program, never the model, runs tool code (d), so that difference is M4.",
+      "distractors": {"b": "M3", "d": "M4"}
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "The code fixes every step and its order before any request arrives, and nothing at run time can change the path, so this is a fixed workflow. The model choosing words inside a step (a) or being called several times (c) does not hand the model control of the steps; that error is M5, reading model involvement as model control. Tools are not required for either category: the predefined steps make this a workflow (d), and thinking a system needs tools to be one or the other is M2.",
+      "distractors": {"a": "M5", "c": "M5", "d": "M2"}
+    },
+    {
+      "id": "q3",
+      "answer": "d",
+      "rationale": "Booking has a known, stable procedure that can be written down in advance, so code can own the steps: predictable, testable, and cheap, which fits the small model budget. The other three have steps that change from request to request and cannot be predicted in advance, which is exactly when model-owned control is the better fit. Picking b anyway is M8, the belief that an agent is automatically the better choice; an agent earns its cost only when the steps genuinely cannot be fixed.",
+      "distractors": {"b": "M8"}
+    },
+    {
+      "id": "q4",
+      "answer": "It makes a fixed, smaller number of model calls.",
+      "accepted": [
+        "it makes a fixed, smaller number of model calls",
+        "the number of model calls is fixed",
+        "the number of model calls is fixed and predictable",
+        "fewer model calls",
+        "it calls the model fewer times",
+        "the agent may call the model many more times",
+        "the agent can loop and add model calls",
+        "its model calls are bounded and the agent's are not"
+      ],
+      "rationale": "Every model call is billed, so the workflow's code-bounded call count caps the cost per request, while an agent that chooses its own steps can loop, retry and compound errors, which means more calls, higher cost and more latency. A one-sentence answer naming the bounded or smaller number of model calls is full credit; cost talk that never reaches the number of calls (for example only 'the workflow is simpler') is partial."
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "Control-flow ownership is a property of each part, not of the whole system: the top loop lets the model pick each step, the manual answer tool's code picks its steps, and the project plan tool hands steps back to the model. A system built this way is best described part by part. Forcing one label on the whole system (b, c, d) is M7, the belief that a system carries a single workflow-or-agent label inherited from its biggest part.",
+      "distractors": {"b": "M7", "c": "M7", "d": "M7"}
+    },
+    {
+      "id": "q6",
+      "answer": "Can the steps be known and fixed in advance?",
+      "accepted": [
+        "can the steps be known in advance",
+        "are the steps known in advance",
+        "can the steps be fixed in advance",
+        "can you write the steps down in advance",
+        "do you know the steps ahead of time",
+        "whether the steps can be predetermined",
+        "can the task be split into predetermined steps",
+        "are the steps predictable",
+        "how predictable are the steps",
+        "how stable are the steps"
+      ],
+      "rationale": "If the task decomposes cleanly into predetermined steps, code can own the path and the system is a workflow, which is the simpler and cheaper design; if the steps needed depend on each request and cannot be predicted, the model must own the path, which is an agent. Answers like 'how hard is the task' or 'how good is the model' miss the control-flow framing and are partial at best."
+    }
+  ]
+}
