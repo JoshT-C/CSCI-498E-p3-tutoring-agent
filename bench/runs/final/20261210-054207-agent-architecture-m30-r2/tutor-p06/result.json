@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 58001,
+  "stop_reason": "end_turn",
+  "session_id": "31e6e4c5-af80-4426-a45e-a7dcb562f667",
+  "total_cost_usd": 0.212621,
+  "usage": {
+    "input_tokens": 19525,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 46092,
+    "output_tokens": 3678,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 19525,
+      "outputTokens": 3678,
+      "cacheReadInputTokens": 46092,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.212621,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Here is the one thing to hold onto: the model never runs anything. It only writes down a request to run something. The code around it is what acts.\n\nPicture your DevOps world. A senior engineer who knows all the answers is locked in a room with no terminal and no browser, just a notepad and a runner who carries notes in and out. You are the runner, sitting at the terminal with the booking calendar open.\n\nA student's question arrives: \"Is the laser cutter free Friday?\" The engineer can't look it up. They write a note: \"run check_availability, machine=laser cutter, date=Friday\". You read it, you run the real calendar query yourself, and you write the result back on a note: \"free 2–4pm\". The engineer reads that and writes another note, either one more command or the final reply. The loop stops when they write plain English instead of a command. That is all tool calling is, the notes just use a fixed structure instead of prose.\n\nThe tool definition is the laminated sheet you taped to the room's door, listing which commands you will carry out and what each one needs. The engineer can't ask for `book_slot` if nobody told them you have it.\n\nTwo places the analogy breaks. The engineer could get up and run commands themselves, the model can't. And the engineer remembers the earlier notes, but the model doesn't. Each round is a fresh call, and your code resends the whole stack of notes every time, which is why cost per request climbs with each round.\n\nQuick check: when a student asks your assistant to book the laser cutter for Friday 2pm, who calls the booking API, and what does the model see afterward?",
+  "ttft_ms": 4084,
+  "type": "result",
+  "duration_ms": 58310,
+  "uuid": "59311ba6-11b0-4c10-898b-5d4800aa3b2e",
+  "ttft_stream_ms": 206,
+  "time_to_request_ms": 161,
+  "first_content_frame_ms": 3248,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 19525,
+      "outputTokens": 3678,
+      "cacheReadInputTokens": 46092,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.212621,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

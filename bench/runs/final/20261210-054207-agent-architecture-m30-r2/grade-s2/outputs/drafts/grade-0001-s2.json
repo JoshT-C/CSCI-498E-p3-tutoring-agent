@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and you have the core of it. An agent is the loop: the model picks an action, the program runs it, results come back, and this repeats until something stops it. A longer prompt or a bigger context window changes what one call can do, never whether the loop exists. That distinction is the whole difference between a chatbot and an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The model's own output is a structured request naming check_calendar and its arguments, nothing more. Opening the booking system and running Python are the program's jobs. Keep that split front and center, because q4 is where it matters most."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "You picked 'no change, it will eventually fix it', and that belief is tempting because loops do grind through hard problems. But the question shows 40 steps with the same edit and the same failing test, so more time just buys more of the same. The safeguard is a stopping condition in the program, something like a step limit that ends the loop and hands the situation to a person. Next time you trace a loop, ask what makes it exit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "Your count of 4 is right: three tool requests plus the final answer is four calls, exactly as the question sets it up. What is off is the reason. The model does not run any tool itself, not even one per call; its output is a request naming the tool and arguments, and the program around it runs the tool and calls the model again. Try rewriting your trace with 'the program runs it' wherever you wrote 'the model runs', and see where the code sits."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Both halves are there, so full credit: the result goes back in as the model's next input, the model gets another turn with it in front of it, and that is how it decides the next step or the final answer. The group chat comparison is a good one, because the model only ever knows what arrives in its input. Hold onto that, it is exactly what the context window lessons are about."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You are right that the model makes the choice, and names do carry information. But names alone can mislead: check_calendar might return bookings or a yes or no, and the model cannot tell from a name. Before the next session, write a short spec for check_calendar as if you were handing it to the model, and notice what else it would need besides the name."
+    }
+  ],
+  "summary": "Four of six, and the loop itself is solid four days on: you can say what makes a system an agent, what the model outputs, and how the result feeds back. The one idea to fix is who runs the tools. The model only ever emits a request, the program does the running, and that belief slipped into your q4 reason and also sits behind q3, where a loop left to itself feels like it should eventually win. Concrete next step: retrace the laser cutter walkthrough on paper, labeling each step 'model outputs X' or 'program does Y', and add a stopping condition at the end. Once that split is automatic, context and memory are ready to go."
+}

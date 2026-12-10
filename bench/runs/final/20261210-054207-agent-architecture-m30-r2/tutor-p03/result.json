@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 85627,
+  "stop_reason": "end_turn",
+  "session_id": "0a81ad49-c965-42c8-9c62-87119fbcf5c2",
+  "total_cost_usd": 0.1774105,
+  "usage": {
+    "input_tokens": 18643,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 47891,
+    "output_tokens": 2410,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 18643,
+      "outputTokens": 2410,
+      "cacheReadInputTokens": 47891,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.1774105,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Not quite, and it's worth catching this now because it shapes your whole architecture. The model does not remember earlier conversations on its own.\n\nYou already have the principle from our first session: a model knows only what it learned in training plus the text it is given at call time. Each call is fresh. The model has no memory of the last one.\n\nSo why does ChatGPT seem to remember you? The app remembers, not the model. It stores the conversation, then resends the whole transcript with every message. From the model's side, each turn is its first time seeing that conversation.\n\nThink of the web API you called in your class project. It was stateless: your second request knew nothing about your first unless you put that information in the request body yourself. A model call works the same way. Chat apps are just clients that keep pasting the transcript back in.\n\nWhat that means for your makerspace assistant: nothing is automatic. If Maya told it last week that she has never used the 3D printer, that fact exists next Thursday only if your program saved it somewhere, like a database, and includes it in her next request. Deciding what to save and what to feed back in is exactly the context-and-memory skill in your mission, and it's where your per-request cost lives, because what you resend each time is what you pay for.\n\nQuick check: Maya comes back Thursday and asks about the 3D printer. What has to be true, on your side of the API call, for the assistant to know she said she was a beginner last week?\n\nWhen you're ready, the context-and-memory lesson is the natural next one.",
+  "ttft_ms": 7042,
+  "type": "result",
+  "duration_ms": 86246,
+  "uuid": "19bf5517-7821-4d76-8e30-2b14da349b73",
+  "ttft_stream_ms": 142,
+  "time_to_request_ms": 113,
+  "first_content_frame_ms": 6587,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 18643,
+      "outputTokens": 2410,
+      "cacheReadInputTokens": 47891,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.1774105,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

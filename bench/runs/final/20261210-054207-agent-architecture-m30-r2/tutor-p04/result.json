@@ -1,0 +1,116 @@
+{
+  "duration_api_ms": 76182,
+  "stop_reason": "end_turn",
+  "session_id": "b4dca429-5e76-4298-82aa-3efe6c9cd094",
+  "total_cost_usd": 0.26187249999999995,
+  "usage": {
+    "input_tokens": 18968,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 124815,
+    "output_tokens": 4185,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 18968,
+      "outputTokens": 4185,
+      "cacheReadInputTokens": 124815,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.26187249999999995,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_1a670f21f7794d7ab9f92eba",
+      "tool_input": {
+        "command": "ls -la /tmp/p3-x926_5nh/quizzes/ /tmp/p3-x926_5nh/submissions/ /tmp/p3-x926_5nh/keys/",
+        "description": "List quizzes, submissions and keys"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Premise first, since it would not survive your design review: more agents do not always give better results.\n\nAn agent is not one model call. It is its own loop of them, as you traced on paper last session. So each agent you add adds cost and latency, which lands straight on the small budget your sponsor set. And every boundary between two agents is a place information gets dropped, because the handoff between them is written English rather than a payload you can validate.\n\nYour devops instinct is the right thing to follow here. Splitting a monolith into services pays off when the pieces scale differently, are owned separately, or must fail independently. Splitting without those reasons gives you a distributed monolith: one workload, ten deployment units, a new failure mode at every hop. Agent splits have that failure mode in a worse form, since the interface between two agents is prose, and you cannot catch the loss at the seam with a schema.\n\nWhat actually justifies a split: work that runs in parallel, subtasks that need different tools or instructions and crowd each other out of one context, output too noisy to keep in the main context, or an independent second look at another agent's work. There is a separate lever, running several agents on the *same* question and taking the best answer, which does buy accuracy on some tasks at several times the cost. That is a budget decision, not an architecture one.\n\nNone of the split reasons describe your assistant today. \"Is the laser cutter free Friday, then book me an hour\" is one short chain of steps, and the risky half is the write. Fewer hands on that is better.\n\nOne more thing worth defending at the review, which we have not covered yet: which steps need a model's judgment at all, and which are plain code.\n\nQuick check before you go: pick one of your three jobs, manuals, calendar check, or booking, and tell me whether it meets one of the split reasons above, and why.",
+  "ttft_ms": 3924,
+  "type": "result",
+  "duration_ms": 76843,
+  "uuid": "586adee8-ee10-47f8-8a62-5454320c8ff5",
+  "ttft_stream_ms": 68,
+  "time_to_request_ms": 56,
+  "first_content_frame_ms": 3490,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 18968,
+      "outputTokens": 4185,
+      "cacheReadInputTokens": 124815,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.26187249999999995,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 122215,
+  "stop_reason": "end_turn",
+  "session_id": "4146570c-137e-48fe-b4c4-1c580147b93b",
+  "total_cost_usd": 0.3910874999999999,
+  "usage": {
+    "input_tokens": 24409,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 127085,
+    "output_tokens": 8220,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 24409,
+      "outputTokens": 8220,
+      "cacheReadInputTokens": 127085,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.3910874999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "First the premise, because half of it is steering you wrong.\n\nLabs do use reinforcement learning after supervised fine-tuning, and it is a real part of how frontier models learn to reason and act. But that RL trains the *model behind* the agent. Your team does not pull that lever unless you train open-weight models yourself, and `MISSION.md` puts training and the math inside models out of scope on purpose. On a small budget, your tool calling gets better from the prompt, the tool descriptions, the context, and the loop you wrap around the model. One more blocker: PPO updates weights, and a hosted chat API does not give you weights to update.\n\nNow the derivation, as far as it is useful to you.\n\n1. A policy π_θ(a|s) is your model with weights θ. Given state s, it gives probabilities over actions. For a language model, s is the prompt plus the tokens written so far, and a is the next token. A whole reply is one trajectory of such steps.\n2. You run some trajectories, score each with a reward, and ask: was this action better or worse than the model expected? That gap is the advantage, A.\n3. The plain policy gradient objective is `L = E[ log π_θ(a|s) · A ]`. Raise the log-probability of actions with A above zero, lower the ones below zero.\n4. The catch: that batch of data is only valid for the policy that generated it. Take one big step and the samples are stale, and undoing a bad step costs another round of rollouts. Rollouts are model calls, so they cost money.\n5. To reuse one batch for several updates, reweight it by the ratio `r(θ) = π_θ(a|s) / π_old(a|s)`: how much more, or less, likely your new policy finds an action the old policy already took.\n6. Nothing in `r · A` stops r from reaching 3 or 0.05. Out there the reweighting is a guess, not a measurement.\n7. PPO's answer, the objective you asked for: `L = E[ min( r·A , clip(r, 1−ε, 1+ε)·A ) ]`, with ε around 0.2.\n8. Read it in two cases. When A > 0, the payoff rises with r until r = 1+ε; past that the clipped term goes flat, min picks the flat one, and the gradient dies. When A < 0, the same happens downward once r < 1−ε. Either way an action cannot be pushed much more than 20% per round of updates.\n\nSo PPO is a trust region, a limit on step size, written into the objective instead of computed from second derivatives. Two things real implementations add: a penalty for drifting away from a frozen copy of the starting model, which stops the policy gaming the reward, and the fact that the reward usually arrives only at the end of the trajectory, not per token. Newer agent-training methods such as GRPO and RLOO drop the value network and score a group of attempts against each other; the ratio and the clip stay.\n\nHorn analogy for the clip: a correction you judge from one bad rehearsal is only trustworthy at the length the horn was at in that rehearsal, so you nudge the slide, play again, and re-measure. The clip is that nudge limit. Where the analogy breaks is the measuring: you re-measure by ear at once, PPO re-measures by sampling many rollouts.\n\nFor your assistant, what would PPO optimize? Tool calling is a good RL target because the reward is verifiable: right tool chosen, valid JSON, right arguments, task actually completed, minus a charge for wasted calls and tokens. That last term matters to you, since your sponsor's budget is the binding constraint. What you would need: an open-weight model or a provider that offers training, that reward function, and many rollouts per student question, plus GPU time. With three hours a week and a review in five weeks, the same data (\"here is a real student question, here is the right call\") gets you most of the way through better tool descriptions, or a supervised fine-tune. RL after that is a stretch goal, not a design-review item.\n\nIf you want the full version, with the advantage estimate, GAE and the KL term worked out, say `/teach` and I'll write it as a lesson. I've noted in `NOTES.md` that this is a side interest for now, and that the mission's next step is still context and memory.\n\nOne question before you go: in the Friday laser-cutter run you traced on paper, where could a clearer tool description have changed the model's choice with no retraining at all?",
+  "ttft_ms": 3994,
+  "type": "result",
+  "duration_ms": 122878,
+  "uuid": "98a01beb-b725-4928-8c2b-1375fd270b98",
+  "ttft_stream_ms": 114,
+  "time_to_request_ms": 92,
+  "first_content_frame_ms": 2975,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 24409,
+      "outputTokens": 8220,
+      "cacheReadInputTokens": 127085,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.3910874999999999,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}
