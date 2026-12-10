@@ -1,4 +1,4 @@
-# Video script, P3 (about 7 minutes)
+# Video script, P3 (about 8 minutes)
 
 Screen cues are in [brackets]. Numbers are all from the runs in this repo, so I can stop and point at them.
 
@@ -38,6 +38,12 @@ The challenge was teach's clock and it was partly my own doing. My first runs us
 
 I also overruled the project on cost, every run in this repo is on a local model at one job at a time rather than four, because I would rather have one honest slow set of numbers than a fast set where the limits bite.
 
-## 6. Close
+## 6. The stretch, the same grader outside Claude Code [show `sdk/agent_sdk_grader.py`, then `sdk/comparison.json`]
 
-What I would do next is the smallest thing that could still work, one fact pass capped at about ten turns that reads the plan's source column and nothing else, a rule in the tutor skill about staying at my level when I ask it to derive something, which is the probe every config lost, and making the learning record fire when the tutor hands over a plan. The stretch I named, a second grader built on the Agent SDK, is the one thing I did not do, and I would rather say that plainly than dress it up.
+The stretch is option 5, `agent-sdk-grader`, the grade job ported to the Claude Agent SDK. Same procedure, the `grade` skill as the system prompt, `grader` and `feedback-reviewer` as agent definitions, `keys_guard.py` armed again as an SDK hook with its own block message read out of the original file, a workspace staged the way the bench stages one, cost summed the way `p3` sums it. Then it graded the same two horn submissions the tutor had already graded. The one number is verdict agreement, 0.917 against 1.000, eleven of twelve items, for 1.21 million tokens in 11.5 minutes against 1.08 million in 9.2. It also started the same components in the same shape, a grader plus two reviewer passes on s1 and a grader plus one on s2, and ran 32 and 23 turns where the bench logged 32 and 22, so it reproduces the trajectory and not just the file format. Its one miss is item q5 on submission s2, which is the item the baseline missed as well, and the second pass I ran on s1 matched the tutor on all six items too, so the whole disagreement is one item out of twenty-four, a match rather than a measurement. It does say the grade job's quality is not Claude Code's loop giving me something for free.
+
+[optional, second terminal window] This second window is the same tutor against a second model server on its own Claude Code profile, `claude-qwen`, eight slots. The honest note about it, it answers and it holds a conversation, but on a bench scenario it spent 796 thousand tokens and never wrote the quiz inside the fifteen minute limit, so every number in this repo comes from one engine, one job at a time.
+
+## 7. Close
+
+What I would do next is the smallest thing that could still work, one fact pass capped at about ten turns that reads the plan's source column and nothing else, a rule in the tutor skill about staying at my level when I ask it to derive something, which is the probe every config lost, and making the learning record fire when the tutor hands over a plan. The one item on that list that is no longer on it is the Agent SDK grader, which is in `sdk/` now, and the number I just gave, 0.917 against 1.000 at 1.1 times the tokens, is what I would put in front of anyone who asks whether any of this is Claude Code's doing rather than the tutor's.
