@@ -1,0 +1,51 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "d",
+      "rationale": "The model keeps nothing between calls, because its weights cannot be altered during inference, so the loop's own data holds the transcript and the third request carries it again. Option a shows M9, that the model remembers and learns like a person; option c shows M3, that some automatic memory of past conversations carries the run.",
+      "distractors": {"a": "M9", "c": "M3"}
+    },
+    {
+      "id": "q2",
+      "answer": 2520,
+      "rationale": "Every layer counts, and clearing removes the used result: 400 + 900 + 1,200 + 20 = 2,520 input tokens, with the 500-token result gone and the note in its place. An answer of 3,000 has the layers right and missed what clearing takes out, which is the whole point of the lever; an answer near 1,200 or 2,120 has dropped the layers your program writes once and re-sends on every call, which is M7. Rounding to 2,500 is fine."
+    },
+    {
+      "id": "q3",
+      "answer": "Its text is inside the context window on that call.",
+      "accepted": [
+        "its text is in the context window",
+        "it is in the context window",
+        "it needs to be in the context window",
+        "it has to be in the context window",
+        "it is in the window",
+        "it is in the prompt",
+        "its text is in the prompt",
+        "it is in the request",
+        "its text is sent as input",
+        "the program reads the file into the context",
+        "the program reads the file and sends its text",
+        "the file must be read into the prompt",
+        "the model requests the file and the program runs the read",
+        "the line is retrieved into the context",
+        "it has to be retrieved into the context window",
+        "the model must be shown the line"
+      ],
+      "rationale": "A notes file lives outside the context window, so nothing in it is known until its text is put in front of the model, either because your program reads it in or because the model asks for a read that your program runs. An answer of \"the model remembers the note\" shows M9: the window starts empty in a new session, and the file carries the fact only when text brings it back in."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "Hybrid search ranks candidates with the embeddings and with ordinary keyword matching together, so a query worded one way still reaches a page worded another. Option a shows M10, that memory means keeping everything in the window, and it also re-costs those pages on every later call; retraining is a different job and does not fix a retrieval miss.",
+      "distractors": {"a": "M10"}
+    },
+    {
+      "id": "q5",
+      "answer": "b",
+      "rationale": "A larger window holds more tokens, which is what a genuinely long run needs, but recall of a fact already inside the window gets worse as the window fills, an effect the sources call context rot. Option a shows M8; option c shows M7, since a larger window still re-sends every token each call; option d shows M9.",
+      "distractors": {"a": "M8", "c": "M7", "d": "M9"}
+    }
+  ]
+}

@@ -147,34 +147,15 @@ TODO
 
 ### Session 1
 
-**Date:** TODO
+**Date:** December 9, 2026
 
-**Topic:** TODO
+**Topic:** french-horn-technique
 
-TODO
-
-### Session 2
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
-
-### Session 3
-
-**Date:** TODO
-
-**Topic:** TODO
-
-TODO
+One real question on my own instrument, with the tutor held exactly as `final` is snapshotted, the config copied with the horn topic's learner files into `bench/runs/_live/scratch-horn`, because I did not want the shared topic's workspace carrying my own practice notes. I asked what is going on when my sound goes thin and pinchy above middle C, my teacher keeps saying I am pressing the mouthpiece into my lips instead of changing my air, and I have 25 minutes tonight before Thursday's lesson. It answered in 16 turns and about two and a half minutes and did three things I had not asked for and wanted. It corrected the premise before anything else, that pressing does not make the lips buzz faster, it pinches them, so the pitch pops up, the tone thins for the same reason and the lips go dead at fifteen minutes, and the thinning and the fatigue are one habit. It named the trap I would have fallen into, the huge breath before the hard notes, said what a bigger breath actually changes, which is mostly loudness, and said where its own analogy stops, a hose can close as far as it likes and lips have to stay open enough to vibrate. Then it gave me 5-5-5-5-5 built on the rest rule already in `PREFERENCES.md` with one test in the middle 5, slide the mouthpiece a few millimetres off with the left hand on the top note, and if the note survives the air was doing the work and if it dies pressure was, which is a way to find out rather than to be told.
+It wrote to `NOTES.md` and wrote no learning record, which is its rule working, the record is for when the learner has shown understanding and I had only asked a question. What the session makes me want to change, and I am not changing it in `final`: the record step should also fire when the tutor hands over a practice plan, because that is the thing I will want in front of me on Thursday, and the plan it wrote is the best part of the answer.
 
 ## Test topics
 
-### TODO: your first test topic's id
-
-TODO
-
-### TODO: your second test topic's id
+### french-horn-technique
 
 TODO

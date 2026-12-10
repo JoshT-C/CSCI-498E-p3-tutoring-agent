@@ -66,7 +66,9 @@ The change that did not pay was the fact-check loop in c2-review Round 1. I expe
 Which component did you remove, and what did you predict would happen to quality and to cost before you ran it?
 Then the result, with the numbers of the ablation's run beside `final`'s, and what one run lets you claim and what it does not.
 
-TODO: your answer to prompt 5.
+I removed the `quiz-reviewer`, the loop with the best findings-per-token record I had, and I predicted two things before running it. On cost it would be the biggest saving on the ladder, the quiz job going from 1.22M to 1.36M tokens and 6.8 to 8.9 minutes down to the 329.1k and 2.5 minutes I had measured on the same job with no reviewer, and on the bench's quality numbers nothing would move at all, key agreement 1.00 and 0 likely ambiguous either way, because the things the reviewer found, an option that restated its stem, a numeric key whose tolerance accepted the error the item tests, a `distractors` object left empty, are not visible to a solver that agrees with my own key. I also predicted the one thing I would notice, an item whose right answer is recognisable from the way the stem is written, because that is the finding it made in two runs in a row.
+
+TODO-ablation-result
 
 ---
 

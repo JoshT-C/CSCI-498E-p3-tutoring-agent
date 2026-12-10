@@ -1,0 +1,56 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "What the assistant sends, keeps and retrieves",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "An agent loop written in Python makes three model calls in a row. Before the third call, where are the first two calls' messages?",
+      "options": [
+        {"id": "a", "text": "In the model's weights, which each call updates"},
+        {"id": "b", "text": "In the tool definitions attached to the third call"},
+        {"id": "c", "text": "In the API's memory of the conversation, read back automatically"},
+        {"id": "d", "text": "In the loop's own data, sent again inside the third request"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "numeric",
+      "objective": "O3",
+      "stem": "One request carries a 400-token system prompt, 900 tokens of tool definitions, 1,200 tokens of messages, and one 500-token tool result that the program has already used and now replaces with a 20-token note. About how many input tokens does that call send?",
+      "unit": "tokens"
+    },
+    {
+      "id": "q3",
+      "type": "short",
+      "objective": "O3",
+      "stem": "An earlier session saved one line to notes.md: \"the dust extractor filter needs replacing\". A new session starts and a student asks about that machine. In this new session, what has to be true of that line before the model can use it?"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Which fix answers a retrieval miss caused by different wording between the question and the page? A student asks how often the dust extractor's filter needs changing; the page that answers it says \"cartridge filter service interval\", which shares no wording with the question, and vector search returns the vacuum-hose page instead.",
+      "options": [
+        {"id": "a", "text": "Paste all 180 pages of the manual into every request"},
+        {"id": "b", "text": "Retrain the model on the manual so its weights hold it"},
+        {"id": "c", "text": "Add ordinary keyword matching beside the vector search"},
+        {"id": "d", "text": "Ask the model to report how unsure it is about pages"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Your team is choosing between models, and one has a much larger context window. Which statement about a larger window is correct?",
+      "options": [
+        {"id": "a", "text": "It improves recall, because the model sees more of the text"},
+        {"id": "b", "text": "It buys room for a longer run, not better recall inside it"},
+        {"id": "c", "text": "It cuts the number of tokens that each call has to send"},
+        {"id": "d", "text": "It lets the model learn the material during a long run"}
+      ]
+    }
+  ]
+}

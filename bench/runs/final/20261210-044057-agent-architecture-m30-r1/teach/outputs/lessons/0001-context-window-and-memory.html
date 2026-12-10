@@ -1,0 +1,824 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O3">
+  <title>The context window and memory: what your assistant sends, keeps and searches</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    /* additions for the two interactive elements; the design system above is unchanged */
+    .controls { display: flex; flex-wrap: wrap; gap: 0.5rem; margin: 0.75rem 0 0; }
+    .controls button { font: inherit; font-size: 0.9rem; color: inherit; background: transparent;
+                       border: 1px solid var(--rule); border-radius: 6px; padding: 0.45rem 0.7rem; cursor: pointer; }
+    .controls button:hover { border-color: var(--accent); }
+    .controls button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .controls button[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); }
+    .controls button[disabled] { color: var(--muted); cursor: default; }
+    .cards { list-style: none; padding: 0; margin: 0.9rem 0 0; display: grid; gap: 0.4rem; }
+    .cards li { font-size: 0.9rem; border: 1px solid var(--rule); border-radius: 6px; padding: 0.4rem 0.6rem; color: var(--muted); }
+    .cards li.in { border-color: var(--accent); background: var(--accent-soft); color: var(--text); }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 30 minutes</div>
+    <h1>The context window and memory</h1>
+    <p class="lead">By the end of this lesson you can write the makerspace assistant's context and memory plan for one booking request: what sits in the window at each step, what gets cleared or summarised, what goes to a file so it survives a reset, and how a 180-page manual gets searched instead of pasted.</p>
+    <div class="meta">
+      <span>Objective O3: decide what the assistant keeps in its context, what it saves between sessions, and how it finds the right page in a long manual</span>
+      <span>About 30 minutes</span>
+      <span>Builds on the earlier sessions on what a language model does and on the agent loop</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>Your design review is five weeks away, and it will ask two questions the agent loop alone cannot answer: what does one booking request put in front of the model at each step, and how does the assistant know a student's training status next week. Section 9 is the plan you take into that review.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#s1">Warm-up: the loop, and what a model knows</a></li>
+      <li><a href="#s2">Tokens: the unit everything is metered in</a></li>
+      <li><a href="#s3">What is inside the window on every call</a></li>
+      <li><a href="#s4">Stepper: one run fills the window, then a new session empties it</a></li>
+      <li><a href="#s5">Between steps: history gets re-sent, every time</a></li>
+      <li><a href="#s6">Why a bigger window is not a better memory</a></li>
+      <li><a href="#s7">Between sessions: memory is a file</a></li>
+      <li><a href="#s8">Finding the right page: retrieval instead of pasting</a></li>
+      <li><a href="#s9">Worked example: the assistant's context and memory plan</a></li>
+      <li><a href="#summary">Summary</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="s1">
+    <h2>Warm-up: the loop, and what a model knows <span class="section-time">3 min</span></h2>
+
+    <p>Two earlier sessions left you with two facts. A language model turns the text it is given into more text, one token at a time, from patterns learned in training. An agent is that model called inside a loop: it asks for an action, the action is carried out, the result goes back, and the model is called again.</p>
+
+    <p>Say the loop in full, because everything below hangs on it. The model is called. It either writes a tool request or writes an answer. Your program runs the tool and adds the result to the running text. Then the model is called again, on a longer body of text than last time. The word that matters today is "longer".</p>
+
+    <p>You traced that run on paper for one request: "Is the laser cutter free on Friday?" The question went in, the model asked for <code>check_calendar</code>, calendar text came back, and the model answered. Two points from that run were never checked, so the first question below checks them.</p>
+
+    <p>Put the two facts side by side and one question appears. If the model knows only its training plus the text in front of it right now, then what is memory? Memory means choosing which text to send, and when. Your team will have to answer it in those terms at the review: not "does the assistant remember", but "which text does each call carry, and where is the durable text stored". Both facts are true, and neither says how much text one call carries.</p>
+
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>In the run you traced, who runs <code>check_calendar</code>, and what reaches the model afterwards?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Your program runs it. The model only ever writes text, so what it writes is a request naming the tool and its arguments. Your Python reads that request, calls the booking system, and sends the calendar text back as input on the next call. The model never touches the calendar itself.</p>
+      </details>
+    </div>
+
+    <div class="check">
+      <span class="label">Recall</span>
+      <p>A chatbot states an outdated fact. You correct it, and 20 messages later it states the same fact again. Why did 20 messages not fix it?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Because its knowledge is its training plus the text it is given, and nothing else. More messages add text to the request; they do not change what it learned. It repeats the wrong fact because it has no way to weigh a training pattern against what you told it five messages ago.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s2">
+    <h2>Tokens: the unit everything is metered in <span class="section-time">3 min</span></h2>
+
+    <p>A <dfn>token</dfn> is the unit a model's text is counted in. Text arrives as tokens and the model writes tokens back. A token is not a word: the same text counts differently under different tokenizers, so you count tokens rather than guess from words when you budget.</p>
+
+    <p>The <dfn>context window</dfn> is the limit on that: the most tokens the model can take in one call (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). A request that needs more than the window does not fit. The window is a per-call limit, not a total you spend over a session.</p>
+
+    <p>Cost is a token count, not yet a dollar count, because no pricing page has been read for this course. It splits in two. Input tokens are the text you send on this request. Output tokens are the text the model writes back. When an API log says a request cost 400 tokens, that is the input side.</p>
+
+    <p>Here are two worked counts from the documentation (<a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Docs: Token counting</a>). A short system prompt plus a two-word greeting counts 14 input tokens. One short question with one small tool definition attached counts 403. The question is a handful of tokens on its own, so the tool definition is what those 400 bought.</p>
+
+    <p>If you have run a hosted service with egress billing, you already know this shape. You are charged for the gigabytes you send out on this request, not for the gigabytes sitting in storage. Treat the window like the request, not the disk: the text you attach is what you pay, and you pay it on every send. More text attached means a bigger bill for that one request.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M7)</span>
+      <p>The belief: "it already has my old messages, so today's message is what costs." It is tempting because the chat app shows a stored transcript, and stored things usually cost storage, not usage. Each call is its own request, the same way each egress bill is its own request. In the counts above, almost all of the 403 is a tool definition the model never wrote, and it rides along on every call rather than the first one. Section 5 does that arithmetic.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A 10-word question cost 400 input tokens. Name two things counted besides the user's words.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Anything the program puts in front of the model: the tool definitions, the system prompt, the earlier messages, and the tool results being carried forward. A short question that arrives as 400 tokens is normal, not a bug. The documentation's own counts run 14 for a plain message against 403 once one small tool definition is attached, and that is with almost nothing else loaded.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s3">
+    <h2>What is inside the window on every call <span class="section-time">3 min</span></h2>
+
+    <p>Now open the request. A call to the makerspace assistant is not a question. It is a stack, and every layer counts against the window (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). The five parts that add up to one call are:</p>
+
+    <ul>
+      <li>the system prompt, your role and rules;</li>
+      <li>the tool definitions, names plus arguments;</li>
+      <li>every message so far, from the student and from the model;</li>
+      <li>every tool result the program is still carrying;</li>
+      <li>the new output, the answer or the next tool call.</li>
+    </ul>
+
+    <p>Images and thinking blocks count in the same way. Two layers are easy to forget. The tool definitions are written once and sent on every call. The tool results are the fastest-growing layer in an agent loop, because each step adds one.</p>
+
+    <p>Windows run from 200,000 to 1,000,000 tokens depending on the model (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). That is room for a long conversation and many tool results. It is not infinite, and in a loop it fills from both ends: history grows each step, and results are large. The documentation is specific about overflow. Input that is already longer than the window is rejected with an error before the model starts, and a response that runs into the limit stops early (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). Either way your program has to shrink the request, which is what section 4 shows.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 340" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The parts of one model call drawn as blocks inside a window frame</title>
+        <g font-family="system-ui, sans-serif">
+          <text x="16" y="30" font-size="19" fill="currentColor">One call: every block in the frame is sent</text>
+          <rect x="14" y="44" width="612" height="288" rx="10" fill="none" stroke="currentColor" stroke-dasharray="7 5"/>
+          <g fill="currentColor" fill-opacity="0.16">
+            <rect x="34" y="62" width="300" height="34" rx="5"/>
+            <rect x="34" y="104" width="340" height="34" rx="5"/>
+            <rect x="34" y="146" width="230" height="34" rx="5"/>
+            <rect x="34" y="188" width="210" height="34" rx="5" style="fill: var(--accent); fill-opacity: 0.28"/>
+            <rect x="34" y="230" width="250" height="34" rx="5"/>
+            <rect x="34" y="272" width="180" height="34" rx="5"/>
+          </g>
+          <g fill="currentColor" font-size="19" text-anchor="middle">
+            <text x="184" y="85">system prompt</text>
+            <text x="204" y="127">tool definitions</text>
+            <text x="149" y="169">all messages</text>
+            <text x="139" y="211" style="fill: var(--accent)">student question</text>
+            <text x="159" y="253">tool results</text>
+            <text x="124" y="295">new output</text>
+          </g>
+          <g fill="var(--muted)" font-size="18">
+            <text x="346" y="85">the rules you set</text>
+            <text x="386" y="127">check_calendar and more</text>
+            <text x="276" y="169">the transcript so far</text>
+            <text x="256" y="211">one sentence</text>
+            <text x="296" y="253">the calendar's text</text>
+            <text x="226" y="295">answer, or next tool call</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Every block in the frame travels on every call and counts against the window, and the student's question is the thinnest block.</figcaption>
+    </figure>
+
+    <p>Look at the thin block. The student's words are the smallest part of what you send. When your reviewer asks what one request costs, the answer is not the student's sentence.</p>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>From memory, name the five counted parts of one call.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>System prompt; tool definitions; all messages so far; the tool results being carried; the new output. If you named only the student's question, the shape is backwards: the question is the thin block.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>A tool definition is 400 tokens, and one run makes 4 model calls. How many times is that definition sent?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Nothing is remembered between calls, so the definitions cannot be sent once and kept. They are part of each request.">Once, on the first call</button></li>
+        <li><button type="button" data-correct="false" data-why="Nothing special happens at the ends of a run. Every call has the same request shape.">Twice, at the two ends</button></li>
+        <li><button type="button" data-correct="true" data-why="Every call needs the tool list, so 400 tokens times 4 calls is 1,600 input tokens for a definition you wrote once.">Four times, once per call</button></li>
+        <li><button type="button" data-correct="false" data-why="Your program runs the tool, but the model still needs the definition on each call in order to choose it.">Never; the program sends tools</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Four times. The tool definitions are part of every call. Multiply 400 by the number of calls and by the size of your tool list, which is the argument for writing short tool descriptions.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s4">
+    <h2>Stepper: one run fills the window, then a new session empties it <span class="section-time">4 min</span></h2>
+
+    <p>One run, step by step. The request is "Can I book the laser cutter Friday, and do I need training?" The bar below is the context window. Watch the bar rather than the wording, because the bar is what your design has to fit.</p>
+
+    <div class="check" id="stepper">
+      <span class="label">Step through one run</span>
+      <p>Press <strong>next step</strong> six times. Then press <strong>clear old tool results</strong>, then <strong>new session</strong>. The filled blocks are text your program could drop.</p>
+      <svg viewBox="0 0 640 210" role="img" aria-labelledby="stepper-title">
+        <title id="stepper-title">A window bar that fills over six steps, shrinks when old tool results are cleared, and empties at a new session while one file card stays full</title>
+        <g font-family="system-ui, sans-serif">
+          <text x="16" y="18" font-size="19" fill="currentColor">the context window</text>
+          <text id="st-empty" x="16" y="64" font-size="18" fill="var(--muted)">empty</text>
+          <text id="st-full" x="624" y="64" font-size="18" text-anchor="end" fill="var(--muted)" style="display: none">near full</text>
+          <rect x="16" y="76" width="608" height="46" rx="8" fill="none" stroke="currentColor" stroke-dasharray="7 5"/>
+          <g id="st-segs"></g>
+          <text x="16" y="146" font-size="19" fill="currentColor">the file, outside the window</text>
+          <rect x="16" y="154" width="228" height="48" rx="8" style="fill: var(--accent-soft); stroke: var(--accent)"/>
+          <text x="130" y="176" font-size="18" text-anchor="middle" style="fill: var(--accent)">training-notes.md</text>
+          <text x="130" y="196" font-size="18" text-anchor="middle" style="fill: var(--accent)">status: trained</text>
+          <text x="262" y="176" font-size="18" fill="var(--muted)">files are not part of the window,</text>
+          <text x="262" y="196" font-size="18" fill="var(--muted)">so a new session cannot clear them</text>
+        </g>
+      </svg>
+      <p class="feedback" id="st-status" aria-live="polite"></p>
+      <p class="feedback" id="st-list" aria-live="polite"></p>
+      <p class="controls">
+        <button type="button" id="st-next">next step</button>
+        <button type="button" id="st-clear">clear old tool results</button>
+        <button type="button" id="st-new">new session</button>
+        <button type="button" id="st-reset">reset</button>
+      </p>
+    </div>
+
+    <p>What each step does:</p>
+    <ol>
+      <li>The system prompt goes in.</li>
+      <li>The tool definitions go in: <code>check_calendar</code>, <code>search_manuals</code>, <code>check_training_record</code>.</li>
+      <li>The student's question arrives.</li>
+      <li>The model writes a request for <code>check_calendar</code>, and that request stays in the text.</li>
+      <li>Your program runs the tool, and the calendar rows come back as input.</li>
+      <li>The model asks for <code>search_manuals</code>, and a manual snippet joins the window.</li>
+    </ol>
+
+    <p>No step paid for less than the step before it, and the bar never went down by itself. Three things to notice. Text leaves the window only because something took it out: your program, or a feature your program switched on such as compaction. The clearing button is a real control your assistant can take, listed alongside compaction in the documentation (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). And <strong>new session</strong> does not summarise anything. It empties the window. The one thing that survives is the file, because a file was never inside the window (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Docs: Memory tool</a>).</p>
+
+    <p><dfn>Tool result clearing</dfn> is the name for dropping tool results your program has already used while keeping the small facts you want kept (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). The exception matters, so name it in your review: a cleared result comes back only if a tool can fetch it again. Drop the calendar rows and the model can call <code>check_calendar</code> again. Drop a manual page that exists only in the transcript and it is gone unless something can find it a second time.</p>
+
+    <aside class="note">The documentation lists a third lever of the same family, clearing thinking blocks. That one waits for a later lesson.</aside>
+
+    <div class="check">
+      <span class="label">Predict, then check</span>
+      <p>Before you press <strong>new session</strong>, write down what the assistant will still know about this run.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Two things: the text inside <code>training-notes.md</code>, and whatever the model learned in training. Not the calendar answer, not the manual snippet, not any promise it made about Friday. If you wrote "the training status", check whether that text is in the file or only in the chat. Section 5 shows why the run costs what it costs, and section 7 shows what to write down.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s5">
+    <h2>Between steps: history gets re-sent, every time <span class="section-time">3 min</span></h2>
+
+    <p>Between two steps the model keeps nothing. It cannot hold the previous call in mind, because that call is finished and the weights cannot be altered during inference. Your program holds the transcript, and it sends the whole transcript again on the next call, with the new result added (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>).</p>
+
+    <p>You called a web API from Python in a class project, so you have met a stateless endpoint: it stores nothing between requests, and the client re-sends the whole body each time. The model is that endpoint. Your agent program is the client, and the body it re-sends is the conversation so far.</p>
+
+    <p>So the same tokens are paid for again at every step. Take a transcript that has reached 2,000 tokens and carry it across 5 calls. That is at least 10,000 input tokens before the model writes a word, and the real figure is higher, because every tool result makes the transcript longer (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). Counts like these are estimates, and a newer tokenizer can raise them by about 30 per cent (<a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Docs: Token counting</a>).</p>
+
+    <aside class="note">Prompt caching changes what you pay for text you send again, not whether those tokens count toward the window (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>). This lesson keeps cost at token level, since no pricing page has been read yet.</aside>
+
+    <p>A nearly full window gives your program two moves. Tool result clearing you have already used in the stepper. <dfn>Compaction</dfn> is the second: the older turns are summarised and the summary takes their place, so the run continues in a window holding the summary where the detail was. Your program can do that itself, or switch on the API's server-side compaction and let it happen as the limit approaches (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>; <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Article: Effective context engineering</a>). Both moves trade completeness for room. Compaction is the one to schedule rather than hit by accident, because your summary decides what survives.</p>
+
+    <p>The endpoint analogy breaks in one place, and the break is the next section: an ordinary endpoint does not get worse at using a long body, but a model's attention does.</p>
+
+    <div class="check">
+      <span class="label">Do the arithmetic</span>
+      <p>The transcript holds 2,000 tokens. The model then makes 4 tool calls and writes a final answer. What is the input total, at least?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>5 calls times 2,000 is 10,000, and that is the floor. Each tool request and each result adds text, so the last call carries more than 2,000. When a booking run needs 5 calls, the history is what you are paying for, not the student's sentence.</p>
+      </details>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Check yourself</span>
+      <p>The window is nearly full mid-run. Which two moves are yours?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="Both are documented moves for your program: drop results already used, then summarise the older turns and continue.">Tool results cleared, then compaction</button></li>
+        <li><button type="button" data-correct="false" data-why="Caching changes price, not what counts, and a bigger window delays the problem without shrinking the transcript.">A bigger window and caching</button></li>
+        <li><button type="button" data-correct="false" data-why="The model will not drop its own history, because the history lives in your program, not in the model.">Nothing; the model will forget</button></li>
+        <li><button type="button" data-correct="false" data-why="That makes the window fill faster: each extra call re-sends everything already there.">Shorter answers, more tool calls</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Show the answer</summary>
+        <p>Clear the used tool results, then compact by summarising the older turns. Both are your program's decisions, which is exactly why they belong in your design plan.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s6">
+    <h2>Why a bigger window is not a better memory <span class="section-time">3 min</span></h2>
+
+    <p>A bigger window is not a better memory, for two reasons. The first is that attention is finite. The model reads every token in the window, and as the window fills, its recall of one specific fact inside it gets worse. The name for that effect is <dfn>context rot</dfn> (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Article: Effective context engineering</a>). A fact that is present is not the same as a fact that is attended to.</p>
+
+    <p>The second reason is section 5. Everything in the window is re-sent at every step, so a full window also makes the next step more expensive. A 1M-token window buys room for a genuinely long job. It does not buy accuracy.</p>
+
+    <p>Here is the horn version. In an orchestra you do not put the full score on your stand. You play from a cut part: the stand holds only your line, with enough bars around each entrance to find it. The window is the stand, and the request is the part you clip to it. More notes on the stand do not make you play better. They make the one entrance you have to find harder to see.</p>
+
+    <p>So the goal is not a full window. It is the smallest set of high-signal tokens that could still answer the question (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Article: Effective context engineering</a>). High-signal means the passage that settles it, not the chapter that contains it. Say where this rule is not the best move, because you will be asked: a 20-page manual consulted once, in one call, with no further steps, can go in whole. The rule bites when the run has several steps, because each step pays for the pile again.</p>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M8)</span>
+      <p>The belief: "the 1M model will remember the manuals better." It is tempting because more space feels like more memory, and for a person more space often is. Now bury the lens-cleaning sentence from page 44 in a request that also holds 39 other manuals. The model answers from the wrong manual, or says it cannot find the sentence. Context rot is that failure, and a bigger window does not cure it. Go back to the stand: a thicker part is not an easier part.</p>
+    </div>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>A teammate says: "load all 40 manuals into the window and use the 1M-token model so it cannot forget." Name two things that plan loses.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>In the order your reviewer will ask. First, those tokens ride along on every later call, so each extra step costs more, and the cost is per call rather than per question. Second, the one page that answers the booking question now sits in a far bigger request, and recall of a specific fact drops as the request grows. The plan trades a visible problem, a missing page, for two less visible ones.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="s7">
+    <h2>Between sessions: memory is a file <span class="section-time">3 min</span></h2>
+
+    <p>Press <a href="#s4"><strong>new session</strong></a> in the stepper again. The empty bar is the honest picture: a new session starts with an empty window. Text carries over only if your program puts it back in front of the model, or wrote it to storage first.</p>
+
+    <p>Take the case your team has. On Tuesday a student asks about the laser cutter, and the assistant verifies their training with <code>check_training_record</code>. On Friday the same student asks to book it. The Friday session starts empty: it knows neither the student nor Tuesday.</p>
+
+    <p>The fix is a file. <dfn>File-based memory</dfn> is memory that lives outside the window and persists between sessions: the model requests a file read or write, and your program runs it (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Docs: Memory tool</a>). This is the loop you already know, with a file as the tool. Nothing about the model changes.</p>
+
+    <p>Two patterns are worth taking. Write the fact you will need next time, while you have it: <code>training-notes.md</code> holds a status and a date, not the whole chat. That is what engineering writing calls <dfn>notes</dfn>, or agentic memory (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Article: Effective context engineering</a>). Second, the multisession log: write a summary at the end of a session, and read it back at the start of the next, so the model opens with the summary in the window (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Docs: Memory tool</a>).</p>
+
+    <p>The exception: you may not need a file. If the booking system already stores a training field, reading that field is the memory, and a note can drift out of step with it.</p>
+
+    <aside class="note">One analogy for later: treat the window as fast memory and files as slow memory, and move text between the tiers on purpose (<a href="https://arxiv.org/abs/2310.08560">Paper: MemGPT</a>).</aside>
+
+    <figure>
+      <svg viewBox="0 0 640 300" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">Two session windows with an empty arrow between them, and one file carrying Tuesday's fact to Friday</title>
+        <defs>
+          <marker id="fig2-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g font-family="system-ui, sans-serif">
+          <text x="16" y="24" font-size="19" fill="currentColor">Tuesday and Friday, and the file in between</text>
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="16" y="44" width="210" height="104" rx="10"/>
+            <rect x="414" y="44" width="210" height="104" rx="10"/>
+            <line x1="232" y1="96" x2="406" y2="96" stroke-dasharray="7 5" marker-end="url(#fig2-arrow)"/>
+          </g>
+          <g font-size="19" text-anchor="middle" fill="currentColor">
+            <text x="121" y="86">Tuesday session</text>
+            <text x="519" y="86">Friday session</text>
+          </g>
+          <g font-size="18" text-anchor="middle" fill="var(--muted)">
+            <text x="121" y="116">training verified</text>
+            <text x="519" y="116">window starts empty</text>
+          </g>
+          <g font-size="18" fill="var(--muted)">
+            <text x="252" y="80">new session</text>
+            <text x="250" y="122">nothing carries</text>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="1.5">
+            <rect x="200" y="196" width="248" height="72" rx="10" style="stroke: var(--accent)"/>
+            <path d="M121,152 L121,180 L324,180 L324,192" marker-end="url(#fig2-arrow)"/>
+            <path d="M324,232 L519,232 L519,156" marker-end="url(#fig2-arrow)"/>
+          </g>
+          <text x="324" y="224" font-size="19" text-anchor="middle" style="fill: var(--accent)">training-notes.md</text>
+          <text x="324" y="250" font-size="18" text-anchor="middle" style="fill: var(--accent)">status: trained (18 Nov)</text>
+        </g>
+      </svg>
+      <figcaption>Figure 2. The arrow between the windows carries nothing; only the file, read back in as text, carries Tuesday's fact to Friday.</figcaption>
+    </figure>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>The student is back on Friday, and there is no file. What does the assistant know, and what has to exist before it can answer "am I trained"?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>It knows its training, plus whatever your program puts in the window. For that question it needs a record your program can read: the booking system's training field, or <code>training-notes.md</code>, brought in as text during the call. With no record the model still writes a plausible answer, which is how a wrong "yes" reaches a student.</p>
+      </details>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M9)</span>
+      <p>The belief: "it knew I was trained, because we talked about it on Tuesday." It is tempting because a good chat feels like being listened to. Press <strong>new session</strong> in the stepper and watch the bar empty while the file card stays full. That is the mechanism: the window behaves like short-term memory and a new session starts it empty, and the weights cannot be altered by a conversation (<a href="../learning-records/0001-what-a-language-model-does.md">learning record 0001</a>). The file is the only thing that carried.</p>
+    </div>
+  </section>
+
+  <section id="s8">
+    <h2>Finding the right page: retrieval instead of pasting <span class="section-time">4 min</span></h2>
+
+    <p>Your assistant answers from a manual of about 180 pages, and pasting the whole PDF into the window is the tempting move. Do the opposite: at question time find the few pages that answer the question, and send only those. The name is <dfn>retrieval-augmented generation (RAG)</dfn>: fetch relevant passages and put them in the prompt before the model answers (<a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation">Wikipedia: Retrieval-augmented generation</a>).</p>
+
+    <p>Three moves, in order. Break the manual into chunks, and turn each chunk into an <dfn>embedding</dfn>: a list of numbers that sits near the numbers for similar meaning. Store those vectors in a <dfn>vector store</dfn>, a lookup that answers "closest to this". At question time, embed the question, and a retriever picks the nearest chunks for your program to put in the prompt (<a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation">Wikipedia: Retrieval-augmented generation</a>).</p>
+
+    <p>Two limits belong in the review notes. Nearest in number space is not the same as correct: a query and a page can describe one thing in different words. And chunking is a trade, because small chunks stay focused but can split an answer in half, and large chunks keep it but dilute it (<a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation">Wikipedia: Retrieval-augmented generation</a>).</p>
+
+    <p><dfn>Hybrid search</dfn> is the standard fix for the first limit: rank with the vectors and with ordinary keyword matching together, so a query written one way reaches a page written another (<a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation">Wikipedia: Retrieval-augmented generation</a>). The choice runs the other way too: <dfn>just-in-time retrieval</dfn> means searching or opening a file at the moment you need it, instead of precomputing everything up front (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Article: Effective context engineering</a>; <a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Docs: Memory tool</a>). You need not pick one: the assistant can read the notes file and search the manual.</p>
+
+    <div class="check" id="picker">
+      <span class="label">Choose a query, watch what enters</span>
+      <p>The manual is 180 pages, and the six cards below are a sample of it. Press a query: only the pages the retriever returns enter the window. Then try the keyword control.</p>
+      <svg viewBox="0 0 640 190" role="img" aria-labelledby="picker-title">
+        <title id="picker-title">Manual-page cards that enter the window bar when a query retrieves them</title>
+        <g font-family="system-ui, sans-serif">
+          <text x="16" y="18" font-size="19" fill="currentColor">pages retrieved into the window</text>
+          <text id="pg-empty" x="16" y="64" font-size="18" fill="var(--muted)">none yet</text>
+          <rect x="16" y="76" width="608" height="42" rx="8" fill="none" stroke="currentColor" stroke-dasharray="7 5"/>
+          <g id="pg-segs"></g>
+          <rect x="16" y="128" width="608" height="30" rx="8" fill="none" stroke="currentColor"/>
+          <text x="32" y="149" font-size="18" fill="var(--muted)">all 180 pages pasted: window full</text>
+          <text x="32" y="182" font-size="18" fill="var(--muted)">accent = a page retrieved for this query</text>
+        </g>
+      </svg>
+      <p class="feedback" id="pg-status" aria-live="polite"></p>
+      <p class="controls">
+        <button type="button" id="pg-lens">query: clean the lens</button>
+        <button type="button" id="pg-co2">query: CO2</button>
+        <button type="button" id="pg-hybrid" aria-pressed="false">add keyword matching (hybrid search)</button>
+        <button type="button" id="pg-clear">clear query</button>
+      </p>
+      <ul class="cards" id="pg-cards">
+        <li><code>p. 7</code> Warranty and service</li>
+        <li><code>p. 12</code> Gas cylinder safety</li>
+        <li><code>p. 44</code> Lens cleaning, optics bay</li>
+        <li><code>p. 61</code> Carbon dioxide laser tube</li>
+        <li><code>p. 98</code> Haze after cleaning</li>
+        <li><code>p. 156</code> Electrical specs, fuses</li>
+      </ul>
+    </div>
+
+    <div class="check">
+      <span class="label">Check yourself</span>
+      <p>Name two reasons search beats pasting all 180 pages, then name one way the search itself fails.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Reasons: pasted pages are re-sent on every later call, and a crowded request makes the one relevant passage harder to recall. One failure: the query and the page use different words for one thing, so the retriever returns nothing useful, which is what hybrid search is for. Or a chunk boundary split a procedure in half, and neither chunk answers alone.</p>
+      </details>
+    </div>
+
+    <div class="box misconception">
+      <span class="label">A common mix-up (M10)</span>
+      <p>The belief: "paste all 180 pages so nothing gets forgotten." It is tempting because forgetting is the failure you can see, and a full window looks like the cure. Two counters you can click. The stepper's clearing button exists because used results can leave the window and a one-line note can stand in for them: keeping everything is a choice. And in the picker two or three pages answer "clean the lens", while 180 pages re-cost every step and crowd the question out of the part of the request the model reads best.</p>
+    </div>
+  </section>
+
+  <section id="s9">
+    <h2>Worked example: the assistant's context and memory plan <span class="section-time">4 min</span></h2>
+
+    <p>Everything so far fits on one page, and one page is what the review needs. Here is the plan for the request "Book the laser cutter Friday. I did training last month."</p>
+
+    <div class="box worked">
+      <span class="label">Worked example: the four decisions</span>
+      <table>
+        <thead>
+          <tr><th>Decision</th><th>What the plan does</th><th>Why</th></tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td>1. In the window at each step</td>
+            <td>System prompt, three tool definitions, the student's message, each tool request and result as it happens, and only the manual pages the search returns</td>
+            <td>Only those can answer this request, and the model sees no text you did not send (<a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Article: Effective context engineering</a>)</td>
+          </tr>
+          <tr>
+            <td>2. What to clear</td>
+            <td>The calendar rows once Friday is confirmed, replaced by a one-line note. Compaction if the run runs past step 3</td>
+            <td>Carried results re-send on every later call; compaction keeps the decision and drops the table (<a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>)</td>
+          </tr>
+          <tr>
+            <td>3. What to write to a file</td>
+            <td><code>training-notes.md</code>: status plus date, taken from <code>check_training_record</code>. One line in an end-of-session log</td>
+            <td>The next session's window starts empty, and a log read at session start carries it (<a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Docs: Memory tool</a>)</td>
+          </tr>
+          <tr>
+            <td>4. How the manual is searched</td>
+            <td>Query "Friday laser booking steps" returns 2 or 3 passages by hybrid search. Never the whole PDF</td>
+            <td>180 pages re-cost every step and crowd the request, and one passage settles it</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+
+    <p>That is objective O3 on one page. The "why" column is what makes it defensible, because each decision follows from one of two mechanisms: the window is re-sent, or the window starts empty.</p>
+
+    <p>One thing for later: a sub-agent with its own clean context could read a whole manual and return a summary, which is the usual answer when a manual genuinely has to be read in full.</p>
+
+    <div class="check">
+      <span class="label">Your turn: the deliverable</span>
+      <p>Write the same four-part plan for a new request: "Book the 3D printer for Tuesday. I have never used one." Keep the window small. If you stall, the four questions are: what is in the window at each step, what to clear, what to write to a file, and how the manual is searched.</p>
+      <details>
+        <summary>Show a solution</summary>
+        <p><strong>Window:</strong> system prompt, the three tool definitions, the student's message, each tool request and result, and the 2 or 3 manual pages the search returns. <strong>Clear:</strong> calendar rows once Tuesday is chosen, replaced by a note; compact after step 3 if the run is long. <strong>File:</strong> <code>training-notes.md</code> records "not trained, induction needed" with the date, plus one log line at the end. <strong>Search:</strong> the query is "3D printer first use and induction", returning the safety and setup pages, because there is no training record to read and the manual is where the answer is.</p>
+        <p>Pass check: all four parts present, and at no step does the request hold more than a few manual pages. Note the real difference between the two requests. "I did training last month" is a question about a record, so the plan reads one. "I have never used one" is a question about the manual, so the plan searches, and the answer has to say an induction comes first.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>Every call re-sends the whole visible conversation, so the window and the token count grow at every step.</li>
+        <li>A new session starts with an empty window, so memory survives only as text put back in front of the model.</li>
+        <li>The heuristic: smallest set of high-signal tokens in the window; what must survive goes to a file; find the page, do not paste the manual.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> Explain the context and memory plan to a teammate on the makerspace team: what the model sees at each step of a booking request, why the student's question gets sent again at every step and what that costs, and how the training status survives to the next visit and the right page of a 180-page manual gets found.</p>
+      <p>Say it out loud, then mark it: right, wrong, what to fix.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next:</strong> <a href="https://www.anthropic.com/engineering/effective-context-engineering-for-ai-agents">Effective context engineering for AI agents</a>, the primary source behind this lesson, on compaction, notes and just-in-time search.</p>
+    <ul>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/context-windows">Docs: Context windows</a>: counted layers, sizes, clearing, compaction.</li>
+      <li><a href="https://platform.claude.com/docs/en/agents-and-tools/tool-use/memory-tool">Docs: Memory tool</a>: file-based memory and the multisession log.</li>
+      <li><a href="https://platform.claude.com/docs/en/build-with-claude/token-counting">Docs: Token counting</a>: counting before a request.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Retrieval-augmented_generation">Wikipedia: Retrieval-augmented generation</a>: embeddings, hybrid search, failure modes.</li>
+      <li><a href="https://arxiv.org/abs/2310.08560">MemGPT</a>: the fast and slow memory framing.</li>
+    </ul>
+    <p><strong>Test the plan with others:</strong> <a href="https://news.ycombinator.com/">Hacker News</a>, as an Ask HN post laying out the four decisions, then the same page at your own design review.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat, and I can explain any part again, another way, or go deeper.</p>
+    <p>Quiz 0002 on this lesson is ready. Ask for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+
+  // Interactive 1: the window stepper (section 4). s7 links back to the new-session button.
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var segLayer = document.getElementById("st-segs");
+    var status = document.getElementById("st-status");
+    var list = document.getElementById("st-list");
+    var emptyLabel = document.getElementById("st-empty");
+    var fullLabel = document.getElementById("st-full");
+    if (!segLayer) { return; }
+    var segs = [
+      { label: "system prompt", w: 110, step: 1, clearable: false },
+      { label: "tool definitions", w: 150, step: 2, clearable: false },
+      { label: "the question", w: 40, step: 3, clearable: false },
+      { label: "asks check_calendar", w: 45, step: 4, clearable: false },
+      { label: "calendar rows", w: 95, step: 5, clearable: true },
+      { label: "asks search_manuals", w: 55, step: 6, clearable: false },
+      { label: "manual snippet", w: 65, step: 6, clearable: true }
+    ];
+    var step = 0, cleared = false, session = 1;
+    function render() {
+      while (segLayer.firstChild) { segLayer.removeChild(segLayer.firstChild); }
+      var shown = [];
+      var note = null;
+      for (var i = 0; i < segs.length; i++) {
+        var s = segs[i];
+        if (s.step > step) { continue; }
+        if (cleared && s.clearable) { note = "kept: trained, Friday open"; continue; }
+        shown.push(s);
+      }
+      if (note) { shown.push({ label: note, w: 40, clearable: false }); }
+      var x = 18, total = 0;
+      for (var j = 0; j < shown.length; j++) {
+        var seg = shown[j];
+        var r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", x);
+        r.setAttribute("y", 80);
+        r.setAttribute("width", seg.w);
+        r.setAttribute("height", 38);
+        r.setAttribute("rx", 4);
+        if (seg.clearable) {
+          r.setAttribute("style", "fill: var(--accent); fill-opacity: 0.85");
+        } else {
+          r.setAttribute("fill", "currentColor");
+          r.setAttribute("fill-opacity", "0.32");
+        }
+        segLayer.appendChild(r);
+        x += seg.w;
+        total += seg.w;
+      }
+      emptyLabel.style.display = (step === 0) ? "block" : "none";
+      fullLabel.style.display = (total >= 545) ? "block" : "none";
+      var msg;
+      if (step === 0) {
+        msg = (session === 1)
+          ? "The window is empty. Your program has not sent anything yet."
+          : "Session 2. The window is empty again: it kept nothing from the run you just watched.";
+        list.textContent = "In the window now: nothing.";
+      } else {
+        var parts = [];
+        for (var k = 0; k < shown.length; k++) { parts.push(shown[k].label); }
+        var pct = Math.round(total / 608 * 100);
+        msg = "Step " + step + " of 6. The bar now holds about " + pct + "% of the window, and every step only added text.";
+        if (cleared && step >= 5) {
+          msg = "After clearing: about " + pct + "% of the window. Two results the program had already used are gone, replaced by one note.";
+        }
+        list.textContent = "In the window now: " + parts.join(", ") + ".";
+      }
+      status.textContent = msg;
+      var next = document.getElementById("st-next");
+      next.disabled = (step >= 6);
+      next.textContent = (step >= 6) ? "run finished" : "next step";
+    }
+    document.getElementById("st-next").addEventListener("click", function () {
+      if (step < 6) { step += 1; render(); }
+    });
+    document.getElementById("st-clear").addEventListener("click", function () {
+      if (step < 5) { status.textContent = "No tool result has come back yet, so there is nothing used to clear."; return; }
+      if (cleared) { status.textContent = "Those results are already cleared; the note is all that is left of them."; return; }
+      cleared = true;
+      render();
+    });
+    document.getElementById("st-new").addEventListener("click", function () {
+      step = 0; cleared = false; session = 2;
+      render();
+      status.textContent = "Session 2. The window is empty, and training-notes.md still says: trained. Only text your program reads back can re-enter the window.";
+    });
+    document.getElementById("st-reset").addEventListener("click", function () {
+      step = 0; cleared = false; session = 1;
+      render();
+    });
+    render();
+  })();
+
+  // Interactive 2: the retrieval picker (section 8).
+  (function () {
+    var NS = "http://www.w3.org/2000/svg";
+    var segLayer = document.getElementById("pg-segs");
+    var status = document.getElementById("pg-status");
+    var emptyLabel = document.getElementById("pg-empty");
+    var cards = document.getElementById("pg-cards");
+    if (!segLayer || !cards) { return; }
+    var pages = [
+      { n: "p. 7", w: 60 },
+      { n: "p. 12", w: 60 },
+      { n: "p. 44", w: 60 },
+      { n: "p. 61", w: 60 },
+      { n: "p. 98", w: 60 },
+      { n: "p. 156", w: 60 }
+    ];
+    var items = cards.children;
+    var lensHits = [2, 4];
+    var co2Semantic = [1];
+    var co2KeywordExtra = 3;
+    var query = "", hybrid = false;
+    function hits() {
+      if (query === "lens") { return lensHits; }
+      if (query === "co2") { return hybrid ? co2Semantic.concat([co2KeywordExtra]) : co2Semantic.slice(); }
+      return [];
+    }
+    function render() {
+      while (segLayer.firstChild) { segLayer.removeChild(segLayer.firstChild); }
+      for (var i = 0; i < items.length; i++) { items[i].classList.remove("in"); }
+      var got = hits();
+      var x = 18;
+      for (var k = 0; k < got.length; k++) {
+        var idx = got[k];
+        items[idx].classList.add("in");
+        var r = document.createElementNS(NS, "rect");
+        r.setAttribute("x", x);
+        r.setAttribute("y", 80);
+        r.setAttribute("width", pages[idx].w);
+        r.setAttribute("height", 34);
+        r.setAttribute("rx", 4);
+        r.setAttribute("style", "fill: var(--accent); fill-opacity: 0.85");
+        segLayer.appendChild(r);
+        var t = document.createElementNS(NS, "text");
+        t.setAttribute("x", x + pages[idx].w / 2);
+        t.setAttribute("y", 103);
+        t.setAttribute("text-anchor", "middle");
+        t.setAttribute("font-size", "18");
+        t.setAttribute("fill", "currentColor");
+        t.textContent = pages[idx].n;
+        segLayer.appendChild(t);
+        x += pages[idx].w + 6;
+      }
+      emptyLabel.style.display = got.length ? "none" : "block";
+      if (query === "") {
+        status.textContent = "Pick a query. Only pages the retriever returns may enter the window.";
+      } else if (query === "lens") {
+        status.textContent = "Two pages answer \"clean the lens\": the optics page and the troubleshooting page. The other four stay out, and the system prompt, the tool definitions and the question still travel with them.";
+      } else if (!hybrid) {
+        status.textContent = "Semantic miss: \"CO2\" lands near the gas cylinder page, not near the page that says carbon dioxide. The right page never enters the window, and the model will answer from the wrong one.";
+      } else {
+        status.textContent = "Hybrid search adds keyword matching, so p. 61 joins the window too. Two pages in, 178 stay out.";
+      }
+      document.getElementById("pg-hybrid").setAttribute("aria-pressed", hybrid ? "true" : "false");
+      document.getElementById("pg-lens").setAttribute("aria-pressed", query === "lens" ? "true" : "false");
+      document.getElementById("pg-co2").setAttribute("aria-pressed", query === "co2" ? "true" : "false");
+    }
+    document.getElementById("pg-lens").addEventListener("click", function () { query = "lens"; render(); });
+    document.getElementById("pg-co2").addEventListener("click", function () { query = "co2"; render(); });
+    document.getElementById("pg-hybrid").addEventListener("click", function () {
+      hybrid = !hybrid;
+      if (query === "") { query = "co2"; }
+      render();
+    });
+    document.getElementById("pg-clear").addEventListener("click", function () { query = ""; hybrid = false; render(); });
+    render();
+  })();
+</script>
+</body>
+</html>
