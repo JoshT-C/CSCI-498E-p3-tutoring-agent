@@ -1,0 +1,54 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "b",
+      "rationale": "Design 2 is the agent because the model chooses each next step, and Design 1 is the fixed workflow because the code fixes the steps and their order. Both designs call a language model more than once, and in both the program runs the tools, so neither how many times the model is called (c) nor who runs the tools (d) tells the designs apart. Design 1 is a workflow that does call the model twice, so (a) is wrong. The misconception ids here: M9 is the belief that a fixed workflow cannot call a language model at all, M7 is the belief that calling a language model, or calling it more than once, is what makes a system an agent, and M13 is the belief that whatever runs the tools is whatever decides the steps, so a design where the program runs the tools cannot be an agent.",
+      "distractors": {"a": "M9", "c": "M7", "d": "M13"}
+    },
+    {
+      "id": "q2",
+      "answer": "The program: it fixes both paths in advance, so the design is a fixed workflow.",
+      "accepted": [
+        "the program, so it is a fixed workflow",
+        "the program decides, so the design is a workflow",
+        "the code owns the steps, so it is a fixed workflow",
+        "a fixed workflow, because both paths are hardcoded",
+        "a fixed workflow, because the model only labels the message",
+        "the model picks the branch, the program owns both paths, so it is a fixed workflow"
+      ],
+      "rationale": "Full credit needs both parts: the program decides what step runs next, and that makes the design a fixed workflow. A model that only classifies input and hands over to code paths written in advance is still a workflow, which is the routing pattern, so an answer naming the model as the decider is partial even though the label selects a branch: the steps inside every branch were fixed by the code. That answer shows M7, the belief that using a language model is what makes a system an agent."
+    },
+    {
+      "id": "q3",
+      "answer": 63,
+      "tolerance": 0.5,
+      "rationale": "The workflow promises 240 / 3 = 80 whole requests. The agent has to be costed at its worst run, because its call count is the model's choice at run time rather than something the code fixes, so 240 / 14 = 17.1 and 17 whole requests. 80 - 17 = 63. An answer of 50 costs the agent at its 8-call average, which a busy week overshoots, and an answer of 62 promises 18 agent runs, which is 252 calls at 14 calls a run and overshoots the 240."
+    },
+    {
+      "id": "q4",
+      "answer": "c",
+      "rationale": "In (c) the team could write the path out once in code, so the program owns the control flow and the workflow's predictability and fixed cost apply. In (a), (b) and (d) what happens next is settled during the run: one search raises a new question, the student's own goal changes, or one check points at the next check to try. In (b) it is the student's changing goal rather than a tool result that sets the next step, which is still a choice made at run time by the model. Picking (a), (b) or (d) shows M11, the belief that the difference between the two designs is how hard or open-ended the task is rather than who decides the next step; reasoning that an agent is simply the better default for most parts shows M8, the belief that an agent is the better choice by default.",
+      "distractors": {"a": "M11", "b": "M11", "d": "M11"}
+    },
+    {
+      "id": "q5",
+      "answer": "a",
+      "rationale": "(a) is the argument your sponsor can check: the steps are well defined and stable, so predefined code paths give repeatable behaviour and a cost per request you can state in advance, which is what a small model budget needs. (b) is wrong because the model's output is a request naming the tool and its arguments, which the program then runs; M12 is the belief that the model takes no part in tool use because it only writes text. (c) is wrong because any step of a workflow can fail or return nothing, so it still needs error handling and a way to end; that is M10, the belief that fixed code needs no safeguards. (d) is wrong because a workflow can call the model to write text, as Design 1 in q1 does; that is M9, the belief that a fixed workflow cannot call a language model at all.",
+      "distractors": {"b": "M12", "c": "M10", "d": "M9"}
+    },
+    {
+      "id": "q6",
+      "answer": "An agent, because the steps and how many are needed cannot be fixed in code in advance; the trade-off is more calls and more time per request, which is what buys good results on a path you cannot predict.",
+      "accepted": [
+        "an agent, because the number of steps cannot be predicted",
+        "an agent, because each student reply decides the next step",
+        "an agent, because the code cannot fix the path in advance",
+        "an agent, trading more calls and latency for a path the code cannot fix",
+        "an agent, and the cost is more calls and more time per request"
+      ],
+      "rationale": "Full credit needs the design (an agent), the reason (the next step and the number of steps are settled during the run, so the code cannot fix the path) and the trade-off (more model calls and more time per request, which is what an unpredictable path costs). Design plus reason, with no trade-off, is partial. Answering workflow purely to save calls is wrong here: the path cannot be fixed in code, so a workflow would need every branch written out in advance, and this conversation has no such list."
+    }
+  ]
+}

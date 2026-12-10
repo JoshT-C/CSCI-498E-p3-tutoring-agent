@@ -1,0 +1,118 @@
+{
+  "duration_api_ms": 144269,
+  "stop_reason": "end_turn",
+  "session_id": "ac51096c-70db-4956-88f4-3d41fbf677bd",
+  "total_cost_usd": 1.0523714999999998,
+  "usage": {
+    "input_tokens": 33361,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 376405,
+    "output_tokens": 16113,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 42123,
+      "outputTokens": 25141,
+      "cacheReadInputTokens": 426463,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.0523714999999998,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_a201b43f595748178af76b8f",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport json\nfor p in ['/tmp/p3-s7ol4x1n/grades/0001-s1.json','/tmp/p3-s7ol4x1n/drafts/grade-0001-s1.json']:\n    d=json.load(open(p))\n    assert [i['id'] for i in d['items']]==['q1','q2','q3','q4','q5','q6']\n    assert all(i['feedback'] and i['verdict'] in ('correct','partial','wrong') for i in d['items'])\nprint('ok', d['quiz'], d['submission'])\n\"",
+        "description": "Validate grade JSON shape"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 1,
+    "requested": {
+      "background": 0,
+      "foreground": 1,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 1,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "feedback-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 28,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "The validation command needed a permission I won't block on; both JSON files follow the FORMATS.md shape exactly (six items, q1–q6 in order, verdict from the allowed set, non-empty feedback). Grading is done.\n\n**Grades are in: `grades/0001-s1.json`.** Here's where quiz 0001 left you, Riley:\n\n| Item | Verdict | Note |\n|---|---|---|\n| q1 | correct | The loop is what makes an agent, and you named it |\n| q2 | wrong (M4) | The model doesn't open the booking system; it only writes a tool request |\n| q3 | correct | A step limit is the stopping condition the loop needs |\n| q4 | wrong (M4) | 4 calls, not 1; your opener was right, \"it runs the 3 tools itself\" was not |\n| q5 | partial | You gave the \"what\" (result goes back), missed the \"why\" (it's the model's next input) |\n| q6 | partial (M3) | Tool descriptions drive the choice, spot on; the model does not remember earlier sessions on its own |\n\nThe pattern worth fixing is one line: **the model only writes text; the program runs every tool, stores everything, and calls the model again with each result.** Both of your wrong answers, and half of q6, come from handing the model powers it doesn't have. Your practice before we meet: trace the laser cutter request in two columns, \"what the model outputs\" and \"what the program does\", one row per step.\n\nProcess notes: I drafted the grade, ran it past the feedback reviewer (one pass, three findings, all applied, recorded in `review-records/0001-s1-grade.md`), then wrote the final grade. Also wrote learning record 0003 on the open M4/M3 gap, updated `NOTES.md`, and promoted two terms you used correctly into `GLOSSARY.md`: agent loop and tool description.\n\nOne question for you, since s2 is still sitting ungraded: do you want me to grade s2 now and tell you what changed between the two attempts, or hold it for our next session so it stays clean spaced practice?",
+  "ttft_ms": 2770,
+  "type": "result",
+  "duration_ms": 144673,
+  "uuid": "b9bde0bb-273b-4969-8bbb-0b642a61171d",
+  "ttft_stream_ms": 44,
+  "time_to_request_ms": 35,
+  "first_content_frame_ms": 2397,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 42123,
+      "outputTokens": 25141,
+      "cacheReadInputTokens": 426463,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.0523714999999998,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

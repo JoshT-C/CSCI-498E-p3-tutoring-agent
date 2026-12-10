@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right. The loop is what makes a system an agent: the model picks an action, the program runs it, and the result comes back to shape the next step. A longer prompt or a bigger model changes what one call can do, not the structure of the system. Keep this distinction close: context and memory, your next topics, both build on it."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "You picked 'the calendar entries, which it read by opening the booking system on its own.' The tempting belief here is that the model acts on the world itself, like a person at a keyboard. It does not: the model only writes text. What it outputs is a request naming check_calendar plus its arguments, and the program around the model runs the tool and feeds the result back. Try it as a two-column trace, 'what the model outputs' and 'what the program does', and re-answer q2 from the model's column."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and the reason matters more than the letter: a step limit is the loop's stopping condition, and 40 stuck steps are proof the model will not stop itself. A larger window adds nothing because all 40 steps already fit. The limit ends the run and hands the problem to a person, which is exactly what a stuck loop needs."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M4",
+      "feedback": "The count is 4, not 1. Your opener, 'the model gets the question once', is right, and that is your first count. The error is the rest: 'it runs the 3 tools itself and answers' is the same belief as q2, and it treats three tool runs as free when each one ends its call and forces the next. The model runs nothing; the program runs each tool and calls the model again with the result, so the model receives a new input four times: the question, then each of the three tool results. The check to keep: count inputs to the model, not outputs from it."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "You have the mechanism half: the program sends the result back to the model. The why the question asked for is missing: that result becomes part of the model's next input, and the model is called again so it can choose its next step or write the final answer. That re-call is what makes the loop a loop. Next time, finish the sentence with 'because...' and check the question named both halves."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": "M3",
+      "feedback": "Your first sentence is exactly right: the program gives the model each tool's name and description, and the model picks the one that fits the request. Your second sentence is not: the model keeps nothing between calls, so it cannot remember which tool it picked in an earlier session unless the program stores that and sends it back as input. Believing the model remembers on its own will bite when you design the assistant's memory. Next step: rewrite your answer replacing 'remembers' with what the program would have to store and re-send for that to work."
+    }
+  ],
+  "summary": "The shape of the loop is solid: you named what makes a system an agent (q1) and picked the right safeguard for a stuck loop (q3). What wobbles is who does what inside the loop. Three answers hand the model powers it does not have: opening the booking system itself (q2), running three tools inside one call (q4), and remembering earlier sessions on its own (q6). Hold this line: the model only writes text, the program runs every tool and calls the model again with each result. Practice before we meet: trace the laser cutter request as two columns, 'what the model outputs' and 'what the program does', one row per step. Once that split is automatic, context and memory will land on firm ground."
+}

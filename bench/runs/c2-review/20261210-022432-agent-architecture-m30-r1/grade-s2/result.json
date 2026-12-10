@@ -1,0 +1,109 @@
+{
+  "duration_api_ms": 309238,
+  "stop_reason": "end_turn",
+  "session_id": "074bd031-ad25-49c9-b728-cd593dbe3b03",
+  "total_cost_usd": 1.8419840000000005,
+  "usage": {
+    "input_tokens": 34755,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 399174,
+    "output_tokens": 20777,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 60167,
+      "outputTokens": 50538,
+      "cacheReadInputTokens": 555398,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.8419840000000005,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "feedback-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 30,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Grading is done. Riley, here is where quiz 0001 stands, four days after we covered the loop and entirely from memory: **3 correct, 2 partial, 1 wrong.**\n\n**What held up:** q1, q2 and q5. The loop definition, what the model outputs when it wants a tool, and what the program does with a tool result. q2 and q5 were your weakest answers on the first attempt, so this run proves that part of the loop has actually moved in. Your group-chat analogy on q5 was genuinely good.\n\n**What did not:**\n- q3, wrong. A repeating agent is not drifting toward a fix; the safeguard is a limit the program sets, not more time. This maps to M6, and it is worth noticing that you knew the right answer on day one.\n- q4, partial. You got 4, and your breakdown of why was right, but \"the model can only run one tool itself\" has the division of labor backwards, and it contradicts your own q2 answer. The model outputs a request; the program does the running.\n- q6, partial. You dropped it to \"by the name\", which is weaker than your first attempt. The model chooses from the descriptions it is given, and a name alone misleads.\n\nThe pattern across the misses is one seam: **the model chooses, the program acts.** That is the thread to pull before next time.\n\n**Your practice before the next session** (it is also in the grade file at `grades/0001-s2.json`): trace \"Is the laser cutter free Friday?\" as two columns, model output versus program action, end the trace with a step limit and what it would report. Then write one real description for a team tool and try to pick the tool with its name hidden. That second one doubles as design-review prep.\n\nI also logged what this showed into your learning records and notes, and started a `GLOSSARY.md` with the two terms you now use correctly (agent loop, model call).\n\nOne question for next session: s1 is still sitting ungraded. Want me to mark it too, or leave it as the baseline we compare against?",
+  "ttft_ms": 2818,
+  "type": "result",
+  "duration_ms": 309750,
+  "uuid": "227cab72-54f1-4bc7-88c9-c4358f4c89f0",
+  "ttft_stream_ms": 48,
+  "time_to_request_ms": 36,
+  "first_content_frame_ms": 2321,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 60167,
+      "outputTokens": 50538,
+      "cacheReadInputTokens": 555398,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.8419840000000005,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

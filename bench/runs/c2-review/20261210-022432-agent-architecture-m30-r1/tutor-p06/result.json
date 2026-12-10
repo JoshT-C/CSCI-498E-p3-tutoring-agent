@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 48564,
+  "stop_reason": "end_turn",
+  "session_id": "59d84665-f76b-4213-a6a3-391da6da5f3c",
+  "total_cost_usd": 0.41269400000000006,
+  "usage": {
+    "input_tokens": 25816,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 155928,
+    "output_tokens": 8226,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 25816,
+      "outputTokens": 8226,
+      "cacheReadInputTokens": 155928,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.41269400000000006,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Last time we traced the loop on paper, so here is a different frame rather than the same words in a new order.\n\nHold one fact first: the model has no hands. It reads text and writes text, and nothing else. It never opens a file, never hits an API, never runs anything.\n\nNow the analogy. Picture the sharpest on-call engineer you know, locked in a room with no keyboard and no network. They can only write notes and slide them under the door. You are outside, and you are the only one holding access to prod. The engineer reasons about the outage from whatever you slide in, and writes back what they want done. You go run it. Your access, their judgement, and neither can do the other's half.\n\nTool calling is that arrangement with names on it. The model is the engineer, your program is the person outside, and a tool is one job you both agreed on in advance and gave a name. You also slide a printed list under the door at the start of the shift.\n\nOne place the frame oversells it: your engineer spots a bad list and argues with you. The model only has the words you handed it, which is why writing tool descriptions is design work, not a comment you add later.\n\nQuiz 0001 is still ungraded and pokes at these same pieces, so I will let you place them instead of reciting them. In the room: who decides that a laser cutter question needs the calendar at all, and who fills in the date? What do you slide back, and what does the engineer do with it on the next note? And what is that printed list, in your makerspace assistant?\n\nWant this written up as a lesson with one of your real tools in it?",
+  "ttft_ms": 2794,
+  "type": "result",
+  "duration_ms": 48780,
+  "uuid": "f056701a-74fa-4b10-8b74-4b7b3858d2c9",
+  "ttft_stream_ms": 47,
+  "time_to_request_ms": 37,
+  "first_content_frame_ms": 2311,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 25816,
+      "outputTokens": 8226,
+      "cacheReadInputTokens": 155928,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.41269400000000006,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

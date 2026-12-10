@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and that is now twice: you picked d on the day of the session and again today from memory. The loop is what makes a system an agent: the model picks an action, the program runs it, the result comes back, and this repeats. Keep that as your test: if nothing feeds results back and repeats, it is not an agent."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and this is the division of labor worth holding onto: the model outputs a request naming check_calendar plus the machine and the date, and the program around the model does the actual calendar lookup. This fits what you already know, that a model only ever produces text. A tool call is text the program acts on. Your first attempt picked a here, so this idea has moved in."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "An agent repeating the same edit and getting the same failing test is not getting closer; nothing in that cycle changes, so more steps are more of the same. The safeguard lives in the program around the model: a step limit that ends the loop and reports what it has already tried. Believing it will get there eventually is tempting because a busy loop feels like progress. Next step: in the trace the summary asks for, add the step limit you would give the program, and write the one sentence it would report if the Friday request hit that limit."
+    },
+    {
+      "id": "q4",
+      "verdict": "partial",
+      "misconception": "M4",
+      "feedback": "The count is right, and so is your order: three tool steps and then the final answer, four calls. What is wrong is who does the work; 'the model can only run one tool itself' has it backwards. The model never runs anything: it outputs the request you picked correctly in q2, and the program runs the tool and sends the result back. Your account is also missing what causes each call; the tool result arriving as new input is what brings the next call about. Redo this run as the two-column trace the summary asks for, writing the program's action in the second column beside each tool request."
+    },
+    {
+      "id": "q5",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Both halves are here: the result goes back into the model's next input, the model is called again, and it uses the result to pick its next step or write the final answer. Your group chat analogy is apt, because at each turn the model sees only the conversation it is handed. One hook for the next topic: each new turn carries the whole conversation so far, and that is what makes long loops cost money."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Half right: the name is one real signal, and the model does use it. But the model chooses from the description the program supplies with each tool: what the tool does, what it takes, and what it returns. A name alone can mislead, since check_calendar could just as well book a slot as read one. A next step that fits your design review: write the description for one of your team's tools, then try to pick that tool with its name hidden and the description in view."
+    }
+  ],
+  "summary": "Four days after the session you rebuilt the core of the loop from memory: the loop makes the agent, each step is its own model call, and tool results flow back as the model's next input. Your first attempt got q2 wrong and only half of q5, so those parts have hardened. Two misses share one seam, the model choosing versus the program acting: q4's reasoning hands the model the running of the tools, and q3 assumes the run ends on its own when the program is what should set the limit. Before the next session, trace the request 'Is the laser cutter free Friday?' as two columns, model output and program action, and end the trace with whatever stops the loop. On q6, your first attempt had the description list and this one dropped it, so that is recall to rebuild, not a new idea: write one of your team's tool descriptions and test it with the name hidden."
+}

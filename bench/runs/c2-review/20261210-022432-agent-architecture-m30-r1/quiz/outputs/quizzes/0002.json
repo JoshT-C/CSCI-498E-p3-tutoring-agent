@@ -1,0 +1,62 @@
+{
+  "id": "0002",
+  "objective": "O4",
+  "title": "Workflows and agents: who owns the control flow",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is comparing two designs for the makerspace assistant. In Design 1 the program always does the same thing: it calls the model to turn a student's message into a machine name and a date, then runs check_calendar, then calls the model again to write the reply. In Design 2 the model is given those same tools plus the goal, and each round it chooses which tool to call next, until it writes the reply. Which statement about these two designs is correct?",
+      "options": [
+        {"id": "a", "text": "Design 1 is the fixed workflow, because a workflow never calls a language model at all"},
+        {"id": "b", "text": "Design 2 is the agent, because the model decides each next step while it works on the request"},
+        {"id": "c", "text": "Both designs are agents, because both of them call a language model more than once"},
+        {"id": "d", "text": "Neither design is an agent, because in both of them the program is what runs the tools"}
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student message arrives. The model reads it and outputs one label, booking or manual. The program then runs whichever one of two paths that label selects: a calendar path or a manuals path. Both paths are written out in the code in advance, the model is called once, and it cannot add, reorder or stop a step. In this design, who decides what step runs next, the model or the program, and what does that make the design: a fixed workflow or an agent?"
+    },
+    {
+      "id": "q3",
+      "type": "numeric",
+      "objective": "O4",
+      "stem": "Your model budget buys 240 calls a week. A fixed booking workflow makes exactly 3 calls per request, because its code fixes the path. The agent version has no fixed path: in testing its runs took 4 calls, 9 calls and 14 calls. You want to promise your sponsor a weekly request count for each design that it cannot overshoot. What is the difference between the whole requests you can promise for the workflow and the whole requests you can promise for the agent?",
+      "unit": "requests"
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "Your team is splitting the makerspace assistant into parts, and some parts will be fixed workflows rather than agents. Which part is the best fit for a fixed workflow?",
+      "options": [
+        {"id": "a", "text": "Answering \"what do I need to run the CNC?\", where each search can raise a new question"},
+        {"id": "b", "text": "Helping a student plan a project as they change what they want several times in one conversation"},
+        {"id": "c", "text": "Producing the Friday summary of that week's bookings, a job the team has done the same way every week"},
+        {"id": "d", "text": "Investigating a failed booking, where each check points at the next one to try"}
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O4",
+      "stem": "At a design review your sponsor asks why the booking path is a fixed workflow when an agent could do the same job. Which reason for keeping it as a fixed workflow is correct?",
+      "options": [
+        {"id": "a", "text": "The booking steps are known and stable, so the code owns the path and its cost per request can be stated in advance"},
+        {"id": "b", "text": "An agent could not supply the date argument to check_calendar, because the model's output is only text"},
+        {"id": "c", "text": "A fixed workflow needs no stopping rule, because its steps are known in advance, so that path has nothing to guard against"},
+        {"id": "d", "text": "The reply to the student has to come from an agent, because code in a fixed workflow cannot call the model to write text"}
+      ]
+    },
+    {
+      "id": "q6",
+      "type": "short",
+      "objective": "O4",
+      "stem": "A student asks the assistant to talk them through the shop until they can use whichever machine fits their project, and what the assistant looks up next depends on what the student says each turn. Which design should the team build for this part, and what is the trade-off they should say out loud at the design review?"
+    }
+  ]
+}

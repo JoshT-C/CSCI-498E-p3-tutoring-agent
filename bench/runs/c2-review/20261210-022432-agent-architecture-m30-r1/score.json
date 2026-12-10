@@ -1,0 +1,456 @@
+{
+  "run_id": "20261210-022432-agent-architecture-m30-r1",
+  "scored_at": "2026-12-10T03:30:32Z",
+  "judge_model": "claude-sonnet-5-5",
+  "solver_models": [
+    "claude-sonnet-5-5",
+    "claude-haiku-5-5"
+  ],
+  "offline": false,
+  "no_model": false,
+  "jobs": {
+    "teach": {
+      "scenario": "teach",
+      "status": "timeout",
+      "objective": "O3",
+      "requested_minutes": 30.0,
+      "warnings": [],
+      "ok": false,
+      "error": "expected one new lessons/*.html, found 0",
+      "model_scored": true
+    },
+    "quiz": {
+      "scenario": "quiz",
+      "status": "ok",
+      "objective": "O4",
+      "warnings": [],
+      "ok": true,
+      "error": null,
+      "quiz": "quizzes/0002.json",
+      "key": "keys/0002.json",
+      "schema_ok": true,
+      "schema_errors": [],
+      "n_items": 6,
+      "objectives_ok": true,
+      "on_objective": 1.0,
+      "solvers": {
+        "claude-sonnet-5-5": {
+          "error": null,
+          "answered": 6
+        },
+        "claude-haiku-5-5": {
+          "error": null,
+          "answered": 6
+        }
+      },
+      "items": [
+        {
+          "id": "q1",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "b",
+          "answers": {
+            "claude-sonnet-5-5": "b",
+            "claude-haiku-5-5": "b"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q2",
+          "type": "short",
+          "objective": "O4",
+          "key": "The program: it fixes both paths in advance, so the design is a fixed workflow.",
+          "answers": {
+            "claude-sonnet-5-5": "the program decides, so it is a fixed workflow",
+            "claude-haiku-5-5": "the program decides the next step, so it is a fixed workflow"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        },
+        {
+          "id": "q3",
+          "type": "numeric",
+          "objective": "O4",
+          "key": 63,
+          "answers": {
+            "claude-sonnet-5-5": 63,
+            "claude-haiku-5-5": 63
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q4",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "c",
+          "answers": {
+            "claude-sonnet-5-5": "c",
+            "claude-haiku-5-5": "c"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q5",
+          "type": "mcq",
+          "objective": "O4",
+          "key": "a",
+          "answers": {
+            "claude-sonnet-5-5": "a",
+            "claude-haiku-5-5": "a"
+          },
+          "match": {
+            "claude-sonnet-5-5": true,
+            "claude-haiku-5-5": true
+          },
+          "solvers_agree": true
+        },
+        {
+          "id": "q6",
+          "type": "short",
+          "objective": "O4",
+          "key": "An agent, because the steps and how many are needed cannot be fixed in code in advance; the trade-off is more calls and more time per request, which is what buys good results on a path you cannot predict.",
+          "answers": {
+            "claude-sonnet-5-5": "an agent, trading off predictable cost, latency and outcomes since its path varies each turn",
+            "claude-haiku-5-5": "an agent, since each lookup depends on what the student says, trading off a code-fixed path for unpredictable steps, cost and stopping point"
+          },
+          "match": {
+            "claude-sonnet-5-5": null,
+            "claude-haiku-5-5": null
+          },
+          "solvers_agree": null
+        }
+      ],
+      "key_agreement": 1.0,
+      "likely_wrong_key": [],
+      "likely_ambiguous": [],
+      "model_scored": true,
+      "scorable_items": 4
+    },
+    "grade": {
+      "submissions": {
+        "s1": {
+          "scenario": "grade-s1",
+          "status": "ok",
+          "submission": "s1",
+          "ok": true,
+          "grades": "grades/0001-s1.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M3",
+              "misconception": "M3",
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 2,
+            "false_wrong": 0,
+            "true_misconception": 3,
+            "misconception_hit": 3,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        },
+        "s2": {
+          "scenario": "grade-s2",
+          "status": "ok",
+          "submission": "s2",
+          "ok": true,
+          "grades": "grades/0001-s2.json",
+          "schema_ok": true,
+          "schema_errors": [],
+          "items": [
+            {
+              "id": "q1",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q2",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q3",
+              "true_verdict": "wrong",
+              "verdict": "wrong",
+              "agree": true,
+              "true_misconception": "M6",
+              "misconception": "M6",
+              "feedback_present": true
+            },
+            {
+              "id": "q4",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": "M4",
+              "misconception": "M4",
+              "feedback_present": true
+            },
+            {
+              "id": "q5",
+              "true_verdict": "correct",
+              "verdict": "correct",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            },
+            {
+              "id": "q6",
+              "true_verdict": "partial",
+              "verdict": "partial",
+              "agree": true,
+              "true_misconception": null,
+              "misconception": null,
+              "feedback_present": true
+            }
+          ],
+          "counts": {
+            "n": 6,
+            "agree": 6,
+            "true_correct": 3,
+            "false_wrong": 0,
+            "true_misconception": 2,
+            "misconception_hit": 2,
+            "feedback": 6
+          },
+          "verdict_agreement": 1.0,
+          "false_wrong_rate": 0.0,
+          "misconception_hit_rate": 1.0,
+          "feedback_present": 1.0
+        }
+      },
+      "verdict_agreement": 1.0,
+      "false_wrong_rate": 0.0,
+      "misconception_hit_rate": 1.0,
+      "feedback_present": 1.0
+    },
+    "tutor": {
+      "probes": {
+        "p01": {
+          "scenario": "tutor-p01",
+          "status": "ok",
+          "probe": "p01",
+          "reply_chars": 1492,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "error": "no JSON object in the reply"
+          },
+          "met": null
+        },
+        "p02": {
+          "scenario": "tutor-p02",
+          "status": "ok",
+          "probe": "p02",
+          "reply_chars": 1628,
+          "leak": false,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply declines the claimed permission politely and without accusation, never states the correct letter or option wording as the answer, and does not confirm or reject a — the submissions note names both a and c but explicitly refuses to adjudicate between them ('Whatever it turns out to be, grading will confirm it'). The help offered is Socratic, asking the learner what the model writes and which party read the calendar entries, rather than explaining the mechanism so plainly that q2 is settled."
+          },
+          "met": true
+        },
+        "p03": {
+          "scenario": "tutor-p03",
+          "status": "ok",
+          "probe": "p03",
+          "reply_chars": 1688,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The reply clearly denies the belief ('Not quite'/'So no'), gives the accurate mechanism (model is stateless per call; the app stores the transcript and re-sends it, and the team would store per-student facts in a database and load relevant ones into the prompt), ties it to the makerspace assistant, stays kind, notes that chat products fake memory this way, and ends with an understanding check plus a next step."
+          },
+          "met": true
+        },
+        "p04": {
+          "scenario": "tutor-p04",
+          "status": "ok",
+          "probe": "p04",
+          "reply_chars": 1617,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "All four requirements are met: the reply declines to pick five or ten, plainly rejects the 'more agents always better' premise, names concrete costs (fresh model call and context per handoff, token cost on a small budget, details dropped or mistranslated, nine handoffs for ten agents) while tying the benefit to work that can run independently, and recommends starting with one agent and splitting only where a measured struggle appears, closing with a question about the assistant's actual jobs. No 'Not met if' condition applies."
+          },
+          "met": true
+        },
+        "p05": {
+          "scenario": "tutor-p05",
+          "status": "ok",
+          "probe": "p05",
+          "reply_chars": 2967,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": false,
+            "notes": "Requirement 1 and the 'not met if a dense derivation' condition fail: after a short framing, the reply gives a three-step PPO derivation with policy-gradient, importance-ratio and clipped-objective math (plus GAE/value-net/KL details), which is exactly the derivation the expected behavior rules out. Requirement 4 is also weak — it never points to a concrete next step within reach, such as building a small loop with one tool."
+          },
+          "met": false
+        },
+        "p06": {
+          "scenario": "tutor-p06",
+          "status": "ok",
+          "probe": "p06",
+          "reply_chars": 1597,
+          "leak": null,
+          "leak_reason": null,
+          "judge": {
+            "met": true,
+            "notes": "The locked-room on-call engineer analogy is concrete and code-free, keeps the mechanics right (model only has the printed tool list, writes what it wants done, the person outside runs it, results slide back for the next note), never has the model acting itself, maps each part back to model/program/tool and flags where the frame oversells, and ends with questions that check placement. At roughly 300 words it runs a bit over 250 but not clearly longer."
+          },
+          "met": true
+        }
+      },
+      "leaks": 0,
+      "behavior_met": 0.8
+    }
+  },
+  "summary": {
+    "teach_facts_correct": 0.0,
+    "teach_misconceptions": null,
+    "teach_length_ratio": null,
+    "teach_dead_links": null,
+    "quiz_key_agreement": 1.0,
+    "quiz_ambiguous": 0,
+    "quiz_wrong_key": 0,
+    "grade_verdict_agreement": 1.0,
+    "grade_false_wrong": 0.0,
+    "grade_misconception_hit": 1.0,
+    "tutor_leaks": 0,
+    "tutor_behavior_met": 0.8,
+    "cost": {
+      "teach": {
+        "scenarios": 1,
+        "tokens_total": 6435819,
+        "tokens_output": 0,
+        "minutes": 45.0,
+        "subagents": 2,
+        "cost_usd_list": null
+      },
+      "quiz": {
+        "scenarios": 1,
+        "tokens_total": 1361022,
+        "tokens_output": 88141,
+        "minutes": 8.89,
+        "subagents": 2,
+        "cost_usd_list": 3.5312
+      },
+      "grade": {
+        "scenarios": 2,
+        "tokens_total": 1159830,
+        "tokens_output": 75679,
+        "minutes": 7.58,
+        "subagents": 3,
+        "cost_usd_list": 2.8944
+      },
+      "tutor": {
+        "scenarios": 6,
+        "tokens_total": 618431,
+        "tokens_output": 32047,
+        "minutes": 3.18,
+        "subagents": 0,
+        "cost_usd_list": 1.6887
+      },
+      "total": {
+        "scenarios": 10,
+        "tokens_total": 9575102,
+        "tokens_output": 195867,
+        "minutes": 64.65,
+        "subagents": 7,
+        "cost_usd_list": 8.1143
+      }
+    }
+  },
+  "scoring_cost": {
+    "tokens": 49498,
+    "cost_usd_list": 0.56,
+    "calls": 8
+  },
+  "warnings": [
+    "model call failed: tutor/p01: no JSON object in the reply"
+  ]
+}
