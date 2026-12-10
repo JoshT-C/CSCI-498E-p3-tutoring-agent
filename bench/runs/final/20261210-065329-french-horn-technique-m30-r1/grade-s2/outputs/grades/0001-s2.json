@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s2",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "A deeper breath feels like the fix when the tone goes thin, since more air feels like more fuel. The thin sound above middle C comes from air that is too slow, though, and the big breath with a braced chest tends to make the tone smaller rather than firmer. The change that attacks the cause is faster air, with the aperture holding itself firm and no added pressure. Next time the tone thins, try one long steady tone and aim at speeding the air instead of topping up the lungs."
+    },
+    {
+      "id": "q2",
+      "verdict": "wrong",
+      "misconception": "M5",
+      "feedback": "It is tempting to reach for a gear cause when the buzz matches the fault, since the hardware is easy to check and easy to blame. The catch is that the horn is not in the path during that test, so the horn and its tuning pull cannot be what makes the buzz thin. If the bare mouthpiece buzzes thin exactly the way the horn does, the fault came from the lips and the air, which is a setting problem. Try the mouthpiece buzz this week on the note that goes thin and write down what you hear, because that split is what makes the test worth having."
+    },
+    {
+      "id": "q3",
+      "verdict": "wrong",
+      "misconception": null,
+      "feedback": "An octave is exactly double the frequency, so the upper F wants 2 times, not 1.5. The clue is in the question: both notes use one fingering, so the horn is doing the same thing twice and only the lip vibration changes, doubling to reach the next rung of the harmonic series. A 1.5 to 1 ratio belongs to a fifth, not an octave. Check it with a tuner this week, play the lower F and then the upper F on the same fingering, and watch the Hz double."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M6",
+      "feedback": "Faster air is the change that lifts the pitch and adds focus, so on a held note it risks moving the pitch instead of growing the sound. It is tempting because faster air feels like more effort, and more effort feels like a bigger sound. At the same pitch, bigness comes from how much air is moving, with the speed and the setting kept much the same. Try it on one middle note: make the note louder without letting the pitch move, and notice that the air gets bigger rather than faster."
+    },
+    {
+      "id": "q5",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "The pressure does seem to deliver the high note in the moment, which is why the habit spreads through the section. But pressing harder does not make the lips vibrate faster. It pinches and damps them, and that damping lifts the pitch for a short stretch while eating endurance, so the note saved today costs range later. Treat added pressure as a sign the forcing has already started, and answer it with faster air or a rest, not with more mouthpiece on the lips."
+    },
+    {
+      "id": "q6",
+      "verdict": "partial",
+      "misconception": null,
+      "feedback": "Naming the lips for the pitch is genuinely one of the two controls, since the aperture between them is a real thing that matters. The air is missing twice over: how fast the air goes is the other pitch control, and how much air moves is what sets the size of the sound. Fingering chooses which notes are available, but an octave slur on one fingering still changes the pitch, so the fingering alone is not what sets the note. Say the rule out loud before your next session: air speed plus aperture sets the pitch, air amount sets the size."
+    }
+  ],
+  "summary": "You engaged with every item and you are right that the lips control pitch, which is a real part of the picture. The one idea to fix is splitting the air into two dials, its speed and its amount; until those are separate, advice like \"use more air\" cannot be acted on, and the default fix stays pressing the mouthpiece harder. This week, take one long tone each evening on a middle note. Change one thing per attempt: either move more air with the speed kept the same, or send the air faster with the amount kept the same. Log which attempt changed the pitch and which changed the size. Bring that log and the recording of your upper-register passage to the next session."
+}

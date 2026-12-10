@@ -1,0 +1,133 @@
+{
+  "duration_api_ms": 579061,
+  "stop_reason": "end_turn",
+  "session_id": "e1e1a21c-f518-49f1-b38f-94928bbf288d",
+  "total_cost_usd": 2.948892,
+  "usage": {
+    "input_tokens": 101820,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 590464,
+    "output_tokens": 40419,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 125517,
+      "outputTokens": 80113,
+      "cacheReadInputTokens": 636964,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 2.948892,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Read",
+      "tool_use_id": "call_a99b04523eb648b1a4f34ea9",
+      "tool_input": {
+        "file_path": "/tmp/p3-n4fnr8x0/keys/0001.json"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_ef3bee56ddd249dc9b9854a8",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport json,sys\nfor p in ['/tmp/p3-n4fnr8x0/quizzes/0002.json','/tmp/p3-n4fnr8x0/keys/0002.json']:\n    o=json.load(open(p))\n    print(p, 'ok, items:', [i['id'] for i in o['items']])\nq=json.load(open('/tmp/p3-n4fnr8x0/quizzes/0002.json'))\nk=json.load(open('/tmp/p3-n4fnr8x0/keys/0002.json'))\nassert [i['id'] for i in q['items']]==[i['id'] for i in k['items']]\nassert q['id']==k['id']=='0002'\nfor it in q['items']:\n    assert it['objective']=='O3'\n    if it['type']=='mcq': assert len(it['options'])>=2\nprint('shapes match')\n\"",
+        "description": "Validate quiz and key JSON shapes"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_7ab61a1128a74a97a3232d1d",
+      "tool_input": {
+        "command": "python3 -I -c \"\nimport json\nq=json.load(open('/tmp/p3-n4fnr8x0/quizzes/0002.json'))\nassert q['id']=='0002' and q['objective']=='O3'\nids=[i['id'] for i in q['items']]\nassert ids==['q1','q2','q3','q4','q5','q6'], ids\nfor it in q['items']:\n    assert it['objective']=='O3'\n    if it['type']=='mcq':\n        assert [o['id'] for o in it['options']]==['a','b','c','d']\n    assert 'answer' not in it and 'rationale' not in it\nprint('quiz 0002 ok:', ids)\nd=json.load(open('/tmp/p3-n4fnr8x0/drafts/quiz-0002.json'))\nassert d==q\nprint('draft and final quiz identical')\n\"",
+        "description": "Validate quiz 0002 JSON shape"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "quiz-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 27,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Quiz 0002 is written and ready, Sam. Here's where everything landed:\n\n- **Quiz:** `quizzes/0002.json`, six items titled \"The upper register without forcing: decisions and costs.\" It carries objective O3 throughout: some items ask you to decide how to approach the top line in situations you'd actually face, and some ask what added mouthpiece pressure costs and why the habit tends to feed itself.\n- **Key:** `keys/0002.json`, kept separate so nothing gives answers away.\n- **Review trail:** two full review passes ran on the drafts, with findings and fixes written up in `review-records/0002-quiz.md`. Both reviewers solved the quiz blind, and every blind answer matched the key, so I'm confident the items are fair and unambiguous.\n\nOne thing to know going in: there's no lesson for O3 yet, so this quiz runs ahead of the teaching. It's written at the level the objective states, and one item (q5) asks about a mechanism you haven't been taught; its stem gives you a cue to work the answer out rather than needing it from memory. Answering it wrong costs you nothing and tells me exactly where the lesson needs to start.\n\nTo take it, just reply here with q1 through q6 (for the multiple choice, the letter; for q5, a word or short phrase). I'll write your answers into `submissions/` and grade them, and per your preference I'll tell you plainly what was right and wrong without handing you solutions unless you ask.\n\nWant to take it now, and should the next session be the O3 lesson, or the 30-minute warm-up routine with the stop signs written in first?",
+  "ttft_ms": 3503,
+  "type": "result",
+  "duration_ms": 579698,
+  "uuid": "fb790db1-af8c-4adf-8a75-41359e6e9c61",
+  "ttft_stream_ms": 55,
+  "time_to_request_ms": 43,
+  "first_content_frame_ms": 2840,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 125517,
+      "outputTokens": 80113,
+      "cacheReadInputTokens": 636964,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 2.948892,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

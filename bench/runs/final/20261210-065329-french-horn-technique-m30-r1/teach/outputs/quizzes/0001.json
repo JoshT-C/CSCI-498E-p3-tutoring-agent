@@ -1,0 +1,56 @@
+{
+  "id": "0001",
+  "objective": "O2",
+  "title": "The 30-minute warm-up and its stop signs",
+  "items": [
+    {
+      "id": "q1",
+      "type": "short",
+      "objective": "O2",
+      "stem": "A wind player can change the speed of the air moving through the lips, and the amount of air put out over time, separately. Which of the two controls the pitch of a note, and which controls how big the sound is?"
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A practice rule says to rest for as long as you have played. In a 30-minute session, why is it better to spread the 15 minutes of rest in blocks between the playing than to take all the rest after the playing?",
+      "options": [
+        {"id": "a", "text": "Split rests keep the total playing time under 15 minutes."},
+        {"id": "b", "text": "Rests taken while the lips are fresh recover them for the next block."},
+        {"id": "c", "text": "Rests saved for the end repair the lips for the next day."},
+        {"id": "d", "text": "Split rests stop the player from pressing the mouthpiece harder."}
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "In a certain warm-up, a fatigue check has four signs: the top of the easy range has dropped from the minute-5 top, soft attacks have gone late, mouthpiece pressure has crept up, or notes that were fine five minutes ago are stuffy or airy. Nothing moved means keep the plan; one or two signs means shrink the remaining playing and keep each rest equal to the playing before it; three or more signs, or one note bad twice, means stop for the day. At the minute-18 check the easy top has dropped a whole step and the last two soft attacks were late. What does the routine do?",
+      "options": [
+        {"id": "a", "text": "Keep: the plan runs to 30 minutes unless the note fails twice."},
+        {"id": "b", "text": "Stop: two signs mean the lips have already failed for the day."},
+        {"id": "c", "text": "Shrink: two signs, so cut the playing that is still left."},
+        {"id": "d", "text": "Keep: neither sign is the one about mouthpiece pressure."}
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "numeric",
+      "objective": "O2",
+      "stem": "A 30-minute session follows the rule of resting as long as you have played, with play blocks and rest blocks alternating and the whole 30 minutes used. How many minutes of playing does the session hold?",
+      "unit": "minutes"
+    },
+    {
+      "id": "q5",
+      "type": "mcq",
+      "objective": "O2",
+      "stem": "A high note in a warm-up sounds thin. At the same loudness as before, what does the routine say to change in order to bring back the core of the tone?",
+      "options": [
+        {"id": "a", "text": "Take a bigger breath and brace the chest to hold it."},
+        {"id": "b", "text": "Press the mouthpiece a little firmer into the lips."},
+        {"id": "c", "text": "Send a faster air stream, with the same amount as before."},
+        {"id": "d", "text": "Play louder, with exactly the same air as before."}
+      ]
+    }
+  ]
+}

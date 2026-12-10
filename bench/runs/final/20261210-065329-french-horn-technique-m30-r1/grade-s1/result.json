@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 326087,
+  "stop_reason": "end_turn",
+  "session_id": "8ac91a49-ead7-4651-b701-307451da6fd3",
+  "total_cost_usd": 2.0503190000000004,
+  "usage": {
+    "input_tokens": 82172,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 444023,
+    "output_tokens": 19953,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 116410,
+      "outputTokens": 47383,
+      "cacheReadInputTokens": 567388,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 2.0503190000000004,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_a037a12bbfe245458a8f3291",
+      "tool_input": {
+        "command": "ls -la /tmp/p3-99pyxzns/ && ls /tmp/p3-99pyxzns/learning-records/ /tmp/p3-99pyxzns/quizzes/ /tmp/p3-99pyxzns/keys/ /tmp/p3-99pyxzns/submissions/ /tmp/p3-99pyxzns/grades/ /tmp/p3-99pyxzns/lessons/ /tmp/p3-99pyxzns/drafts/ /tmp/p3-99pyxzns/review-records/ 2>&1",
+        "description": "List workspace structure"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "feedback-reviewer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 32,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded. Here's where things stand, Sam.\n\n**The score: 3 clean, 1 partial, 2 wrong.** The full feedback is in `grades/0001-s1.json`, item by item.\n\nWhat you've got down:\n\n- **q2, q3, q6 correct.** The buzz-the-mouthpiece diagnostic, the octave means double the lip vibration fact, and most importantly q6: you separated air speed from air amount cleanly. That vocabulary didn't exist for you in the first session, and it's the one that turns \"use more air\" into a move you can actually make.\n\nWhat the grade exposed:\n\n- **q1 wrong (M1), q5 partial (M1).** You still reach for the mouthpiece-pressure fix, and on q5 you credited the pressure with \"focusing the note.\" It doesn't focus anything. Pressing does by force what faster air would do on its own, and it's a sign the player is already forcing, not the cause of a good note.\n- **q4 wrong (M2).** Filling the lungs and holding the chest high looked like support to you, but that's the bracing habit that makes the sound smaller, the same one your notes flag above middle C.\n\nBoth wrong answers trace back to one habit: reaching for big effort when the answer is a faster or steadier air stream. That's exactly what the long-tone work is for.\n\n**Your next step** (also at the end of the grade file): five minutes of long tones at a comfortable pitch before the next session. Keep the lip setting and air speed much the same, ribs unbraced, chest down, abs working gently inward, and listen for the sound to grow on its own. No pressure, no decisions.\n\nHousekeeping on my side: grade and review records written, learning record 0002 opened (vocabulary closed, M1 and M2 still open), NOTES.md and a starter GLOSSARY.md updated.\n\nOne question before the session ends: did you get that recording of your upper-register passage? If so, bring it, and we'll run the buzz test against it.",
+  "ttft_ms": 3769,
+  "type": "result",
+  "duration_ms": 323815,
+  "uuid": "0884b854-af54-4707-a382-4e8430be291d",
+  "ttft_stream_ms": 51,
+  "time_to_request_ms": 39,
+  "first_content_frame_ms": 3015,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 116410,
+      "outputTokens": 47383,
+      "cacheReadInputTokens": 567388,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 2.0503190000000004,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

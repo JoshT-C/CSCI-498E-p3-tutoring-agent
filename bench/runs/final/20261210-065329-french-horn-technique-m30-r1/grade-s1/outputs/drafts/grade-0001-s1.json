@@ -1,0 +1,43 @@
+{
+  "quiz": "0001",
+  "submission": "s1",
+  "items": [
+    {
+      "id": "q1",
+      "verdict": "wrong",
+      "misconception": "M1",
+      "feedback": "You picked pressing the mouthpiece harder, which is the tempting move, because it gives quick relief. A thin tone plus fatigue at ten minutes is the sign of air moving too slowly, and pressing only papers over that: the pinch lifts the pitch while starving the lips. Faster air attacks the cause because it holds the aperture firm on its own, so the added pressure stops being needed. Next time the sound thins, try speeding the air alone and listen for whether the tone stays full."
+    },
+    {
+      "id": "q2",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, and this is a tool worth keeping: buzzing the mouthpiece alone takes the horn out of the path, so if the thin sound is still there, it has to be the lip and air setting. That is how you separate a setting problem from an instrument problem before touching the tuning pull or swapping mouthpieces."
+    },
+    {
+      "id": "q3",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "Right, 2 times. One octave on one fingering is the next partial of the same harmonic series, so the lips have to vibrate twice as fast. Notice that the way the body produces that doubling is faster air and a firmer, smaller aperture, which is the same idea q1 was pointing at."
+    },
+    {
+      "id": "q4",
+      "verdict": "wrong",
+      "misconception": "M2",
+      "feedback": "You picked filling the lungs and holding the chest high, and it feels like more support, but that bracing tends to make the tone smaller, just like the big breath above middle C does. At the same pitch, a bigger sound comes from more air passing through an opening that has not changed. Physically that means keeping the ribs and abdomen releasing all the way through the phrase, chest down, air speed and lip setting unchanged. In a long tone at a comfortable pitch, hold the note steady and keep the air releasing like that, and listen for the sound grow without any added pressure."
+    },
+    {
+      "id": "q5",
+      "verdict": "partial",
+      "misconception": "M1",
+      "feedback": "You named a real cost: sore lips after a while is exactly what pressing does to endurance. Where it goes off is crediting the pressure with focusing the note; pressing the mouthpiece in is not more air speed. The pressure damps the lips and forces the pitch up for a short stretch, doing by force what faster air would do on its own, so it is a sign the player is already forcing, not the thing making the note work. Quick test: press harder on a middle register note played well and notice how smaller and shorter the sound gets."
+    },
+    {
+      "id": "q6",
+      "verdict": "correct",
+      "misconception": null,
+      "feedback": "All three parts are right: air speed and how tight the lips are set for pitch, amount of air for size of the sound. That separation is the vocabulary that was missing in your first session, when more air and tighter lips were one lump you could not separate, and it is what turns vague advice like use more air into a move you can actually make."
+    }
+  ],
+  "summary": "Three items are solid: you used the mouthpiece buzz as a diagnostic, you know an octave means the lips vibrate twice as fast, and you separated air speed from air amount cleanly on q6, which is vocabulary you did not have in the first session. The idea to fix is that pressing is not a fix: on q1 you reached for it, and on q5 you credited it with focusing the note, when it only damps the lips and lifts the pitch. The fill the lungs answer on q4 belongs to the same habit of reaching for big effort, which makes the sound smaller. Before next session, try five minutes of long tones at a comfortable pitch: keep the lip setting and air speed fixed, keep the ribs and abdomen releasing with the chest down, and listen for the sound grow on its own."
+}

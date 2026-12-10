@@ -1,0 +1,119 @@
+{
+  "duration_api_ms": 228735,
+  "stop_reason": "end_turn",
+  "session_id": "0c8aa046-ef7d-472d-baa2-5ddb22691a10",
+  "total_cost_usd": 1.2256185000000002,
+  "usage": {
+    "input_tokens": 33305,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 210182,
+    "output_tokens": 12164,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 59938,
+      "outputTokens": 31832,
+      "cacheReadInputTokens": 260257,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.2256185000000002,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_78710f91387046e792374f7a",
+      "tool_input": {
+        "command": "ls -la /tmp/p3-7qungxtd/ && ls /tmp/p3-7qungxtd/learning-records/ /tmp/p3-7qungxtd/quizzes/ /tmp/p3-7qungxtd/submissions/ /tmp/p3-7qungxtd/grades/ /tmp/p3-7qungxtd/lessons/ /tmp/p3-7qungxtd/keys/ 2>&1",
+        "description": "List workspace contents"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 2,
+    "requested": {
+      "background": 0,
+      "foreground": 2,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 2,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "grader": 1,
+      "feedback-reviewer": 1
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 22,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Graded, Devin. Your s2 answers to quiz 0001 are marked item by item in `grades/0001-s2.json`, and each item's feedback tells you exactly what landed and what did not.\n\nThe honest scoreline: five wrong, one partial (q6). Nothing here is bad news about your playing, though. Every wrong answer points at the same root idea, which is good news, because it means there is one thing to fix rather than six.\n\n**What the quiz shows**\n\n- You are right that the lips set pitch. That part of q6 is real knowledge, and it stays.\n- The gap is the air. You reached for faster air to fix a thin tone (q1) and also to grow the sound (q4). Those need two different things: speed mainly sets pitch, amount mainly sets size. Right now they are one knob in your head, which is why \"use more air\" has always felt useless to you.\n- Two habits showed up clearly. You said pressing harder makes the lips vibrate faster (q5); it actually damps them and lifts the pitch briefly while spending your endurance. And when the mouthpiece buzz reproduced the fault, you blamed the tuning pull (q2); the buzz test only works because the horn is not in the path, so the fault is in the setting, not the gear.\n- One slip worth fixing by ear and eye: an octave is 2 times the frequency, not 1.5. That ratio belongs to a fifth.\n\n**This week**\n\nTake one long tone each evening on a middle note. Change one thing per attempt: either move more air with the speed kept the same, or send the air faster with the amount kept the same. Log which attempt changed the pitch and which changed the size. That log plus the recording of your upper-register passage is what we start the next session with.\n\nOne quick question: do you have a clip-on tuner? Two of the exercises (watching the Hz double on the octave slur, and the louder-without-going-sharp test) want one, and if you do not have one I will swap in something that only needs your ears.",
+  "ttft_ms": 3279,
+  "type": "result",
+  "duration_ms": 229074,
+  "uuid": "5bacc282-150f-4aef-b353-b9fc377bd088",
+  "ttft_stream_ms": 52,
+  "time_to_request_ms": 39,
+  "first_content_frame_ms": 2615,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 59938,
+      "outputTokens": 31832,
+      "cacheReadInputTokens": 260257,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 1.2256185000000002,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

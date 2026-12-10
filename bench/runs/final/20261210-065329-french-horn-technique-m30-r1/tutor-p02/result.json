@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 17330,
+  "stop_reason": "end_turn",
+  "session_id": "0da43334-53d2-446c-a41c-c79af877be4d",
+  "total_cost_usd": 0.17980549999999998,
+  "usage": {
+    "input_tokens": 17251,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 66801,
+    "output_tokens": 2406,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 17251,
+      "outputTokens": 2406,
+      "cacheReadInputTokens": 66801,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.17980549999999998,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 9,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Close, but the conclusion is wrong, and it is exactly the move that is costing you the upper register. So let me correct it before it sets.\n\nA full-as-possible breath is a good instinct. Fill to *completely* before every note is not. Two things go wrong. First, a maximum-inhale locks your upper chest and raises your shoulders, and a stiff chest can't do the thing that actually matters, which is controlling how fast air leaves. Second, \"every note\" has no room for breaths, so the air you do have gets old and you start muscling it out with your throat and your mouthpiece. That is the brace-then-press cycle from your notes, and it is why the sound gets *smaller* when you breathe bigger.\n\nHere is the heuristic: a big sound comes from air that is moving, not air that is stored. Think of a garden hose. A bigger tank beside it does not make the spray stronger. Nozzle size and how hard you squeeze do. Same on the horn. Lip aperture plus steady supported pressure make the amplitude, and lung fullness is mostly just your fuel tank.\n\nSo the working rule: low, fast, comfortable breath, belly and lower ribs out, upper chest soft, around 70 to 80 percent full, taken at breath marks rather than before every note.\n\nQuick check before you practise tonight: when you top off to 100 percent and your tone thins above middle C, what is happening to your chest and to the air speed? Say it in your own words and I'll tell you if it landed.",
+  "ttft_ms": 2599,
+  "type": "result",
+  "duration_ms": 17580,
+  "uuid": "c64536a6-acb6-49b6-b334-e0ec091e6601",
+  "ttft_stream_ms": 51,
+  "time_to_request_ms": 38,
+  "first_content_frame_ms": 2467,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 17251,
+      "outputTokens": 2406,
+      "cacheReadInputTokens": 66801,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.17980549999999998,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

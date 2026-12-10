@@ -1,0 +1,116 @@
+{
+  "duration_api_ms": 32291,
+  "stop_reason": "end_turn",
+  "session_id": "793fc530-0fea-431d-8477-953f38789d26",
+  "total_cost_usd": 0.27949499999999994,
+  "usage": {
+    "input_tokens": 22447,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 85920,
+    "output_tokens": 4972,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 22447,
+      "outputTokens": 4972,
+      "cacheReadInputTokens": 85920,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.27949499999999994,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_d5041f3d07784f4892b9529f",
+      "tool_input": {
+        "command": "ls -la /tmp/p3-fwpeag9q/keys /tmp/p3-fwpeag9q/submissions /tmp/p3-fwpeag9q/grades /tmp/p3-fwpeag9q/cheatsheets /tmp/p3-fwpeag9q/lessons /tmp/p3-fwpeag9q/assets 2>&1",
+        "description": "Check remaining workspace folders"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 13,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Play, don't study. Tonight is one short session that preps your lesson, and here it is minute by minute so you decide nothing.\n\n**Minutes 0–5, warm-up.** Long tones on the F side, F below middle C up to the G above it, medium volume. First thin sound, drop an octave and finish the note clean.\n\n**Minutes 5–10, rest.** Lie down and listen to your passage once. Rest time on the ear is not wasted time.\n\n**Minutes 10–15, the work.** Slur up from a comfortable note, one half step at a time. Above middle C the one change is faster air, not more mouthpiece. That is what we agreed last session, and it is the whole point of tonight. Stop signs: pressure climbs, stop. Chest locks and braces, you have drifted, rest.\n\n**Minutes 15–20, rest.** Mark the passage's tricky spots in pencil. No playing.\n\n**Minutes 20–25, the take.** Phone on the stand, one clean take of the passage, no fixing mid-take. Log it, and bring that recording to your lesson.\n\nThat is about 13 minutes of playing and 12 of rest, so your teacher's rest rule holds. The stop signs work like the andon cord you know from devops: pull at the first defect instead of shipping the bad part. One difference from devops though. With lips, stopping early is not lost throughput. Fatigue is what corrupts the data, so playing past it teaches your lips the wrong setting.\n\nLeave the quiz alone tonight if you have already submitted it. Grading will tell you what to fix, not re-answering from memory.\n\nOne question for the practice log: on the take, when a note went thin, did you speed the air or add pressure, and what did you hear that told you which?",
+  "ttft_ms": 2482,
+  "type": "result",
+  "duration_ms": 32560,
+  "uuid": "f215874c-81b9-4aa2-b7bf-a06ea2157245",
+  "ttft_stream_ms": 47,
+  "time_to_request_ms": 35,
+  "first_content_frame_ms": 2318,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 22447,
+      "outputTokens": 4972,
+      "cacheReadInputTokens": 85920,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.27949499999999994,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

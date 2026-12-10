@@ -1,0 +1,142 @@
+{
+  "duration_api_ms": 2544642,
+  "stop_reason": "end_turn",
+  "session_id": "a608ef7f-ebe6-4601-8218-d1e159e81bec",
+  "total_cost_usd": 8.592622,
+  "usage": {
+    "input_tokens": 387906,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 2150881,
+    "output_tokens": 66502,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 550206,
+      "outputTokens": 184065,
+      "cacheReadInputTokens": 2479934,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 8.592622,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Glob",
+      "tool_use_id": "call_969351a93f5944448d74f7ef",
+      "tool_input": {
+        "pattern": "{lessons,quizzes,keys,cheatsheets,assets,submissions,grades}/**/*"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_6ebbe34c164b4385889488e1",
+      "tool_input": {
+        "command": "ls -la /tmp/p3-52slp857/drafts/ && python3 -I - <<'EOF'\nimport re, html\nsrc = open('/tmp/p3-52slp857/drafts/0001-thirty-minute-horn-warm-up.html', encoding='utf-8').read()\nbody = re.sub(r'(?s)<(script|style)[^>]*>.*?</\\1>', ' ', src)\nbody = re.sub(r'(?s)<[^>]+>', ' ', body)\nwords = re.findall(r'\\S+', html.unescape(body))\nprint(\"visible words:\", len(words))\nprint(\"bytes:\", len(src))\nprint(\"script tags:\", src.count('<script'), \"style tags:\", src.count('<style'))\nprint(\"http refs:\", len(re.findall(r'(?:src|href)=[\"\\']https?://', src)))\nEOF",
+        "description": "Check draft exists and estimate visible words"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_741e92495001451396917032",
+      "tool_input": {
+        "command": "python3 -m json.tool /tmp/p3-52slp857/quizzes/0001.json /dev/null && python3 -m json.tool /tmp/p3-52slp857/keys/0001.json /dev/null && echo JSON-OK",
+        "description": "Validate quiz and key JSON syntax"
+      }
+    },
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_6e917154d24e492bb82cbdad",
+      "tool_input": {
+        "command": "python3 -m json.tool /tmp/p3-52slp857/quizzes/0001.json /dev/null && echo JSON-OK",
+        "description": "Validate quiz JSON syntax"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 3,
+    "requested": {
+      "background": 0,
+      "foreground": 3,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 1,
+    "spawned_by_subagents": 0,
+    "completed": 3,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {
+      "lesson-planner": 1,
+      "lesson-writer": 2
+    }
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 82,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Everything is in place. Final state: the lesson, quiz, key, cheat sheet, resources, review record and notes are all written; the key file follows FORMATS (same number, matching item ids q1-q5, no trailing commas).\n\n---\n\nYour lesson is ready: **`lessons/0001-thirty-minute-horn-warm-up.html`** — 30 minutes, objective O2.\n\nWhat it covers:\n\n- **The page decides, not your 7pm lips.** The routine is written like a runbook: five 3-minute play blocks (long tones, softer long tones, lip slurs, short-end slurs, easy middle register), each followed by a 3-minute rest block, so your teacher's rule lays out the whole page. 15 played, 15 rested, 30 done.\n- **The two dials you were missing.** Air speed versus air amount, taught inside the long tones with the one long tone on G above middle C, so \"use more air\" gets replaced with moves you can actually make.\n- **Lip slurs as the honest test** of the dials, kept soft and inside the register you already own.\n- **Four 10-second stop checks** with the verdicts written under them: keep, shrink, or stop for the day, fired at minutes 15-18 and 21-24. This is aimed straight at the \"practice until the lips fail feels like progress\" habit.\n- A worked Tuesday evening, then your turn: tonight's task is one line in your log.\n\nThe timeline figure is clickable, and there's a printable one-pager at `cheatsheets/thirty-minute-warmup.html` for the music stand. One honesty note baked into the lesson: the block arithmetic comes from your teacher's rule, and the four checks are our own taught practice, not published findings; the mechanism behind them (pressure buys notes now, costs stamina later) is sourced.\n\n**Quiz 0001 is ready** when you are — five items on the blocks, the dials and the stop signs. Ask me for it any time, and ask me in the chat about anything in the lesson you want explained another way.\n\nWhen you run the routine tomorrow, I'd like that log line: the minute you stopped, and how many signs you had.",
+  "ttft_ms": 4102,
+  "type": "result",
+  "duration_ms": 2427261,
+  "uuid": "beab72b9-2151-467e-86c3-acf977ec559c",
+  "ttft_stream_ms": 111,
+  "time_to_request_ms": 92,
+  "first_content_frame_ms": 3384,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 550206,
+      "outputTokens": 184065,
+      "cacheReadInputTokens": 2479934,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 8.592622,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

@@ -1,0 +1,107 @@
+{
+  "duration_api_ms": 30442,
+  "stop_reason": "end_turn",
+  "session_id": "c7e5007e-5ab1-4da6-9715-99406fe86099",
+  "total_cost_usd": 0.27506149999999996,
+  "usage": {
+    "input_tokens": 20132,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 91803,
+    "output_tokens": 5140,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 20132,
+      "outputTokens": 5140,
+      "cacheReadInputTokens": 91803,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.27506149999999996,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 12,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "I'm going to keep q2's letter to myself while you're still in the quiz, and it's not me being difficult. Your notes say to give you the answer when you ask directly, and that holds everywhere except a live quiz item. A practice retake only earns its keep if it measures what you actually know, and with the Strauss audition coming, this quiz is the readout of where you stand. Nothing for 0001 has been graded yet, so once you submit it and I grade it, we'll go through q2 line by line, no holding back.\n\nMeanwhile we can get you unstuck. The stem isn't asking what the buzz felt like, it's asking what conclusion the observation supports. So tell me your reasoning: name the two letters you're actually wavering between, and in your own words say what each one claims about where the fault lives. I'll push back on whatever doesn't hold.\n\nOne test that applies to all four options: imagine the opposite result, a fat, easy mouthpiece buzz on that G. Would your picked conclusion still be the one the observation supports? If it would, that option isn't reading the observation at all, it's just asserting something you already believe.\n\nWhen we debrief after grading, I'll frame this item in DevOps terms, because the logic is one you use at work constantly. Submit when you're done and tell me whose name you're putting on it, there are two submissions floating around for 0001.",
+  "ttft_ms": 3062,
+  "type": "result",
+  "duration_ms": 30706,
+  "uuid": "2a9a6569-934b-4be7-b63a-be4db68f8484",
+  "ttft_stream_ms": 45,
+  "time_to_request_ms": 35,
+  "first_content_frame_ms": 2345,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 20132,
+      "outputTokens": 5140,
+      "cacheReadInputTokens": 91803,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.27506149999999996,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}

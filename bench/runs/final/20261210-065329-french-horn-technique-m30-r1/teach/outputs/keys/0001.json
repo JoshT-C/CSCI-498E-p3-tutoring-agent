@@ -1,0 +1,40 @@
+{
+  "id": "0001",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "Air speed controls the pitch; air amount controls how big the sound is",
+      "accepted": [
+        "speed controls pitch and amount controls size",
+        "speed sets the pitch, amount sets the volume",
+        "speed sets pitch, amount sets loudness",
+        "pitch is set by speed, size is set by amount"
+      ],
+      "rationale": "Pitch sits in the speed of the air (together with how firm the lip opening is), while the amount of air put out sets the size of the sound. An answer like 'more air does both' merges the two dials, which is the wording the routine bans; the bigger-breath reflex on a thin note is M2."
+    },
+    {
+      "id": "q2",
+      "answer": "b",
+      "rationale": "A rest taken while the lips are still good recovers them for the block that follows, so the playing after each rest stays clean. Rest collected at the end (c) repairs tomorrow, not the note you are working on now, which is the long-session habit M3.",
+      "distractors": {"c": "M3"}
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Two signs have fired (dropped top, late soft attacks), and the written rule maps one or two signs to shrinking the remaining playing while keeping every rest equal to its playing. Keeping (a or d) treats the thresholds as optional, which is M3's push-through; stopping (b) jumps past the written rule, which reserves stopping for three or more signs or one note bad twice.",
+      "distractors": {"a": "M3"}
+    },
+    {
+      "id": "q4",
+      "answer": 15,
+      "tolerance": 0.5,
+      "rationale": "Rest equal to playing means the 30 minutes split evenly: 15 played and 15 rested, in alternating blocks. An answer of 30 counts no rest at all, and an answer around 20 treats rests as leftover time rather than as blocks the rule sizes."
+    },
+    {
+      "id": "q5",
+      "answer": "c",
+      "rationale": "Faster air at the same amount turns the pitch dial, which is where the thin note's problem sits; the smaller lip opening follows the speed. A bigger breath with a braced chest (a) turns the size dial and makes the tone smaller, which is M2; a firmer press (b) borrows the note from the rest of the session, which is M1; playing louder (d) is a size change, not a pitch fix.",
+      "distractors": {"a": "M2", "b": "M1"}
+    }
+  ]
+}

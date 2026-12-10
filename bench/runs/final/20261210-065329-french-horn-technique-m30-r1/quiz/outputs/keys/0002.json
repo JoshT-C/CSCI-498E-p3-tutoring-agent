@@ -1,0 +1,41 @@
+{
+  "id": "0002",
+  "items": [
+    {
+      "id": "q1",
+      "answer": "c",
+      "rationale": "Pitch in the upper register comes mainly from faster air against a firm setting, and the rim (added mouthpiece pressure) is the forcing this learner reaches for, so staying under full strength and letting the air set the note is the approach that avoids it. Reaching for more pressure is the M1 habit, the big braced breath is M2 and shrinks the tone, and grinding the bar until the thinness stops treats lip failure as progress, which is M3.",
+      "distractors": { "a": "M2", "b": "M3", "d": "M1" }
+    },
+    {
+      "id": "q2",
+      "answer": "a",
+      "rationale": "Extra pressure squeezes the lips against the rim, and compressed lips vibrate faster, so the pitch comes up and the note seems fixed; nothing in the setting has been repaired, which is why the fix does not last. Option b inverts the physics, since a high note needs faster air, not slower. Option c repeats the belief that a thin note is simply short of air, the M2 instinct. Option d sounds like embouchure advice, but pressure does the opposite of holding the lips loose, and the item asks what the pressure itself does.",
+      "distractors": { "c": "M2" }
+    },
+    {
+      "id": "q3",
+      "answer": "c",
+      "rationale": "Pressure costs blood flow to the lip tissue, and stiff, poorly fed lips vibrate less freely, so each note takes more doing and the pressure need climbs from session to session. Pressing harder does not make the air faster, so b is M1 crediting the rim with the air stream's job. Option a reads the rising pressure need as training progress, which is M3, and d blames the big end-of-session breaths, the M2 story, though pressure lifts the pitch rather than flattening it.",
+      "distractors": { "a": "M3", "b": "M1", "d": "M2" }
+    },
+    {
+      "id": "q4",
+      "answer": "d",
+      "rationale": "Pressure beyond what seals the rim pins the lips against it and damps their vibration, so volume and color drop and the sound gets thinner and smaller. The idea that pressure makes the sound bigger, louder or more focused is M1 crediting the embouchure with work the air stream does, and added pressure lifts the pitch rather than lowering it.",
+      "distractors": { "a": "M1", "b": "M1" }
+    },
+    {
+      "id": "q5",
+      "answer": "blood flow",
+      "accepted": ["blood supply", "circulation", "blood flow to the lips", "the blood supply to the lips", "blood"],
+      "rationale": "Pressure pinches the small vessels in the lip tissue, so the lips tire during the session and swell and recover slowly overnight, and that cost feeds the spiral q3 asks about. An answer of air or air speed shows the cost of pressure has not yet been separated from the air stream. An answer naming lip vibration is the cost to the sound from q4, not the fatigue cost asked here."
+    },
+    {
+      "id": "q6",
+      "answer": "b",
+      "rationale": "Heavier lips mean the tissue is tired even before the sound complains, and the rule already in the practice log is the answer: rest as long as you played, then redo the block fresh or close the session. A two-minute rest followed by running the line until it feels even spends the recovery the rule is there to buy and plays toward failure, which is M3; more pressure is M1, and a bigger braced breath for slow lips is M2.",
+      "distractors": { "a": "M1", "c": "M3", "d": "M2" }
+    }
+  ]
+}

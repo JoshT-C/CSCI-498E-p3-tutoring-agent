@@ -1,0 +1,73 @@
+{
+  "id": "0002",
+  "objective": "O3",
+  "title": "The upper register without forcing: decisions and costs",
+  "items": [
+    {
+      "id": "q1",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "On the first run of the top line you pressed to land the G above middle C, and the note after it came out worse. On the repeat, what is the better move?",
+      "options": [
+        { "id": "a", "text": "Take the deepest breath you can before the bar and hold the chest high through the top line" },
+        { "id": "b", "text": "Run the bar again and again at full strength until the thinness stops, since repetition is what makes it reliable" },
+        { "id": "c", "text": "Stay a little under full strength, and let a faster air stream, not the rim, set the note" },
+        { "id": "d", "text": "Add a little more pressure than the first time, since the first attempt only just missed and more would have landed it" }
+      ]
+    },
+    {
+      "id": "q2",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "You press the mouthpiece harder and a thin high note lands right away. What is that extra pressure doing?",
+      "options": [
+        { "id": "a", "text": "Stiffening and slightly shortening the vibrating part of the lips, so they vibrate faster and the pitch comes up" },
+        { "id": "b", "text": "Slowing the air down, and a high note needs slower air in order to speak cleanly" },
+        { "id": "c", "text": "Opening the aperture wider so more air gets through, and more air was what the thin note was missing" },
+        { "id": "d", "text": "Holding the lips loose, and loose lips are what the high register needs to find the note on its own" }
+      ]
+    },
+    {
+      "id": "q3",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "By the end of a session built on pressing, the high notes need more pressure than they did at the start. Why does that habit feed itself?",
+      "options": [
+        { "id": "a", "text": "The lips grow stronger under load, so by the end of a session they need less help than at the start" },
+        { "id": "b", "text": "The air speed drops late in a session, and pressing harder pushes the air faster, making up for it" },
+        { "id": "c", "text": "The pressed lips go stiff and vibrate less freely, and each next note takes more effort to start" },
+        { "id": "d", "text": "Bigger end-of-session breaths push the pitch flat, so those notes need lifting back into tune" }
+      ]
+    },
+    {
+      "id": "q4",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Beyond tiring the lips, what does added mouthpiece pressure do to the sound itself?",
+      "options": [
+        { "id": "a", "text": "It pushes more air through the aperture, so the sound gets louder and stays full in the high register" },
+        { "id": "b", "text": "It focuses the sound so it carries further, which is just what an ensemble high line needs" },
+        { "id": "c", "text": "It lowers the pitch slightly, so the note blends better with the rest of the ensemble" },
+        { "id": "d", "text": "It presses the rim into the lips and damps their vibration, so the sound gets thinner and smaller" }
+      ]
+    },
+    {
+      "id": "q5",
+      "type": "short",
+      "objective": "O3",
+      "stem": "Added mouthpiece pressure makes the lips tire early, and leaves them puffy and slow to set the next morning, because it restricts what?"
+    },
+    {
+      "id": "q6",
+      "type": "mcq",
+      "objective": "O3",
+      "stem": "Twenty minutes into the session your lips feel heavier than they did at the start, though the sound has not changed yet. What should you do?",
+      "options": [
+        { "id": "a", "text": "Add a little more pressure and run the block a few more times, until the line sets" },
+        { "id": "b", "text": "Rest for as long as you have played, then either redo the block fresh or close the session" },
+        { "id": "c", "text": "Rest a couple of minutes, then run the top line until it feels even, even if the session runs over" },
+        { "id": "d", "text": "Take a deeper breath before each attempt and brace the chest, since slow lips mean the air has run out" }
+      ]
+    }
+  ]
+}

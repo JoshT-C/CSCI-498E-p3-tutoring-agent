@@ -1,0 +1,609 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="p3-minutes" content="30">
+  <meta name="p3-objective" content="O2">
+  <title>The 30-minute horn warm-up</title>
+  <style>
+    :root {
+      --bg: #fffdf8;
+      --text: #1f1d1a;
+      --muted: #6b665e;
+      --rule: #e4dfd4;
+      --accent: #9a4517;
+      --accent-soft: #f7ede4;
+      --warn: #8c2f39;
+      --warn-soft: #f9eaec;
+      --ok: #2f6b3a;
+      --ok-soft: #e7f2e9;
+      --code-bg: #f3efe6;
+      --serif: Charter, "Bitstream Charter", "Iowan Old Style", "Sitka Text", Cambria, Georgia, serif;
+      --sans: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+      --mono: ui-monospace, "Cascadia Code", "SF Mono", Menlo, Consolas, monospace;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --bg: #171614;
+        --text: #e9e5dc;
+        --muted: #a49e93;
+        --rule: #36332e;
+        --accent: #eaa77a;
+        --accent-soft: #2c231d;
+        --warn: #f0a3ac;
+        --warn-soft: #2f1f22;
+        --ok: #9fd3a8;
+        --ok-soft: #1c2a1f;
+        --code-bg: #23211e;
+      }
+    }
+    * { box-sizing: border-box; }
+    html { font-size: 19px; -webkit-text-size-adjust: 100%; }
+    body { margin: 0; background: var(--bg); color: var(--text); font-family: var(--serif); line-height: 1.6; }
+    main { max-width: 40rem; margin: 0 auto; padding: 3rem 1.25rem 4rem; }
+    p, li { hyphens: auto; }
+    a { color: var(--accent); text-decoration-thickness: 1px; text-underline-offset: 2px; }
+    h1, h2, h3 { line-height: 1.25; font-weight: 600; }
+    h1 { font-size: 2.1rem; margin: 0.25rem 0 1rem; }
+    h2 { font-size: 1.45rem; margin: 3rem 0 0.75rem; }
+    h3 { font-size: 1.1rem; margin: 2rem 0 0.5rem; }
+    .kicker, .label, .meta, .section-time, figcaption, summary, th, nav.toc, footer.closing {
+      font-family: var(--sans);
+    }
+    .kicker { font-size: 0.78rem; letter-spacing: 0.08em; text-transform: uppercase; color: var(--muted); }
+    .lead { font-size: 1.15rem; }
+    .meta { display: flex; flex-wrap: wrap; gap: 0.5rem 1.25rem; font-size: 0.85rem; color: var(--muted);
+            border-top: 1px solid var(--rule); border-bottom: 1px solid var(--rule); padding: 0.5rem 0; margin: 1.5rem 0; }
+    nav.toc { font-size: 0.9rem; margin: 1.5rem 0 2rem; }
+    nav.toc ol { padding-left: 1.2rem; margin: 0.4rem 0 0; }
+    .section-time { font-size: 0.8rem; font-weight: 400; color: var(--muted); margin-left: 0.4rem; white-space: nowrap; }
+    dfn { font-style: normal; font-weight: 600; }
+    aside.note { font-size: 0.9rem; color: var(--muted); border-left: 2px solid var(--rule); padding-left: 1rem; margin: 1.25rem 0; }
+    .box { border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .box > :first-child { margin-top: 0; }
+    .box > :last-child { margin-bottom: 0; }
+    .label { display: block; font-size: 0.72rem; font-weight: 700; letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 0.4rem; }
+    .mission { background: var(--accent-soft); }
+    .mission .label { color: var(--accent); }
+    .misconception { background: var(--warn-soft); border-left: 4px solid var(--warn); }
+    .misconception .label { color: var(--warn); }
+    .worked { border: 1px solid var(--rule); }
+    .worked ol { padding-left: 1.3rem; }
+    .summary { border: 1px solid var(--rule); }
+    figure { margin: 2rem 0; }
+    figure svg { display: block; width: 100%; height: auto; }
+    figcaption { font-size: 0.85rem; color: var(--muted); margin-top: 0.5rem; }
+    table { width: 100%; border-collapse: collapse; font-size: 0.92rem; margin: 1.5rem 0; }
+    th, td { text-align: left; vertical-align: top; padding: 0.45rem 0.6rem; border-bottom: 1px solid var(--rule); }
+    th { font-size: 0.78rem; letter-spacing: 0.05em; text-transform: uppercase; color: var(--muted); }
+    code, pre { font-family: var(--mono); font-size: 0.85em; background: var(--code-bg); border-radius: 4px; }
+    code { padding: 0.1em 0.3em; }
+    pre { padding: 1rem; overflow-x: auto; line-height: 1.45; }
+    pre code { padding: 0; background: none; font-size: 1em; }
+    .check { border: 1px solid var(--rule); border-radius: 6px; padding: 1rem 1.25rem; margin: 1.75rem 0; }
+    .check .label { color: var(--accent); }
+    .check p { margin: 0.25rem 0; }
+    .choices { list-style: none; padding: 0; margin: 0.75rem 0 0; display: grid; gap: 0.5rem; }
+    .choices button { width: 100%; text-align: left; font: inherit; font-size: 0.95rem; color: inherit; background: transparent;
+                      border: 1px solid var(--rule); border-radius: 6px; padding: 0.55rem 0.8rem; cursor: pointer; }
+    .choices button:hover { border-color: var(--accent); }
+    .choices button:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .choices button.right { border-color: var(--ok); background: var(--ok-soft); }
+    .choices button.wrong { border-color: var(--warn); background: var(--warn-soft); }
+    .feedback { font-size: 0.95rem; margin: 0.6rem 0 0; }
+    .feedback:empty { margin: 0; }
+    details { margin-top: 0.75rem; }
+    summary { font-size: 0.85rem; color: var(--accent); cursor: pointer; }
+    details > :not(summary) { margin: 0.5rem 0 0; }
+    .go-further li { margin-bottom: 0.6rem; }
+    footer.closing { margin-top: 3rem; padding-top: 1rem; border-top: 1px solid var(--rule); font-size: 0.9rem; color: var(--muted); }
+    .tl-row { cursor: pointer; }
+    .tl-row rect { fill: var(--code-bg); stroke: var(--rule); stroke-width: 1.5; }
+    .tl-row.play rect { fill: var(--accent-soft); stroke: var(--accent); }
+    .tl-row:hover rect, .tl-row.on rect { stroke-width: 3; }
+    .tl-row:focus-visible { outline: 2px solid var(--accent); outline-offset: 2px; }
+    .block-notes { font-size: 0.95rem; border-left: 2px solid var(--accent); padding-left: 0.9rem; margin: 0.9rem 0 0; }
+    @media (max-width: 32rem) {
+      html { font-size: 17px; }
+      h1 { font-size: 1.75rem; }
+      main { padding-top: 2rem; }
+    }
+    @media print {
+      :root { --bg: #fff; --text: #000; --muted: #444; --rule: #ccc; --accent: #000; --accent-soft: #f2f2f2;
+              --warn: #000; --warn-soft: #f2f2f2; --ok: #000; --ok-soft: #fff; --code-bg: #f2f2f2; }
+      html { font-size: 11.5pt; }
+      main { max-width: none; padding: 0; }
+      nav.toc { display: none; }
+      a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 0.8em; word-break: break-all; }
+      .box, .check, figure, table, pre { break-inside: avoid; }
+    }
+  </style>
+</head>
+<body>
+<main>
+
+  <header>
+    <div class="kicker">Lesson 0001 &middot; 30 minutes</div>
+    <h1>The 30-minute horn warm-up</h1>
+    <p class="lead">By the end of this lesson you can run a written warm-up top to bottom in timed blocks without deciding anything in the moment, and name out loud the four signs that say stop for the day.</p>
+    <div class="meta">
+      <span>Objective O2: follow a written warm-up, and know when to stop it</span>
+      <span>About 30 minutes</span>
+      <span>Builds on your first session (learning record 0001)</span>
+    </div>
+    <div class="box mission">
+      <span class="label">Why this matters for you</span>
+      <p>You asked to fix this in a short daily routine instead of an hour of guessing. This page takes the deciding off you, block by block, and puts your teacher's rest rule into the timing, so the rule does the resting and the four checks do the stopping.</p>
+    </div>
+  </header>
+
+  <nav class="toc" aria-label="In this lesson">
+    <strong>In this lesson</strong>
+    <ol>
+      <li><a href="#decided">A warm-up decided in advance</a></li>
+      <li><a href="#log">What your first session already showed</a></li>
+      <li><a href="#pressure">What pressing the mouthpiece buys, and costs</a></li>
+      <li><a href="#blocks">The thirty minutes, in blocks</a></li>
+      <li><a href="#dials">Long tones: air speed and air amount</a></li>
+      <li><a href="#slurs">Lip slurs: one air stream across the change</a></li>
+      <li><a href="#stops">Stop signs: four checks in ten seconds</a></li>
+      <li><a href="#worked">Worked example: Tuesday 7:00pm, then your turn</a></li>
+      <li><a href="#summary">Summary: three sentences in your words</a></li>
+      <li><a href="#further">Go further</a></li>
+    </ol>
+  </nav>
+
+  <section id="decided">
+    <h2>A warm-up decided in advance <span class="section-time">2 min</span></h2>
+    <p>Your warm-up tonight is a page you do not argue with.</p>
+    <p>The version you already know is the on-call runbook. Its value is not that it is clever. The decisions in it were made on a quiet afternoon, not at 03:00 with an alert firing. Whoever wrote it could still think, so they wrote down the order of the steps, the point where you roll back, and the point where you stop. That is why the runbook holds during the incident: you are following it, not inventing it.</p>
+    <p>Your lips at 7pm are the incident. In session 0001 your first thin note met pressure, and the note after it came out worse. Undecided lips improvise the way a tired on-call engineer improvises with no runbook, and the improvisation costs more than the step would have.</p>
+    <p>So the decisions go on paper now, in three places. What to play, in blocks. When to rest, in blocks. When to stop, as four checks you can run in ten seconds. Once they are written you stop negotiating with yourself at 7pm; you just follow the page.</p>
+    <p>Here is the sentence you should be able to say at the end of this lesson, in your own words: "I run fifteen minutes of playing and fifteen of rests, alternating, and a ten-second check at minute fifteen and minute twenty-one decides whether I keep, shrink or stop."</p>
+  </section>
+
+  <section id="log">
+    <h2>What your first session already showed <span class="section-time">2 min</span></h2>
+    <p>Your log already carries two facts, and this lesson uses both of them.</p>
+    <p>The first is the rule. Your teacher told you to rest for as long as you have played, and the rule is already written in your practice log. It is not new instruction today. It is the frame the whole routine hangs from.</p>
+    <p>The second is the thin note. On the two notes above the G above middle C your tone went thin, your first move was to press the mouthpiece harder into the lips, the pitch lifted, and the next note came out worse than the first. Asked what a note needs, you said "more air", then "tighter lips", and you could not say which of those moves the pitch and which moves how big the sound is. That is not carelessness. Nobody has given you words for the air stream yet, and today's routine is where you get them.</p>
+    <p>Here is the frame I will keep using. Nobody skis the black run cold, and warming up on skis is mostly the lift and two easy greens. The warm-up is the grooming, not the workout. It makes the surface firm, and it spends almost nothing.</p>
+    <div class="check">
+      <span class="label">Recall, before you read on</span>
+      <p>From memory: state the teacher's rest rule as a rule, and name your first move on the thin note in session 0001.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>The rule is: rest for as long as you have just played. Your first move was pressing the mouthpiece harder into the lips.</p>
+        <p>If you wrote "I ran out of air", the record does not say that. It says you pressed, the pitch lifted and the next note was worse. The difference matters, because "out of air" sends you at the breath and "pressing" names the habit the routine replaces.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="pressure">
+    <h2>What pressing the mouthpiece buys, and costs <span class="section-time">3 min</span></h2>
+    <p>Start with what pressing does, because it does something real.</p>
+    <p>You press, and the thin note comes back. Nobody is lying when they say a firmer mouthpiece saved the note. It did, once, and the effect is instant. That is the whole reason the habit is hard to break: it works at the moment you test it.</p>
+    <p>What you cannot hear at that moment is the bill. Too much mouthpiece pressure makes the horn sound forced and harsh, and it decreases stamina (<a href="https://en.wikipedia.org/wiki/French_horn">French horn</a>). The pressure research points the other way: the model to follow is the least direct and shear force, not the most (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>). And hard pressing combined with a pressurized exhale may raise the pressure in the eyes and head and change heart rate and blood pressure (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>). That is a cost to the body, not just to the sound, and "may" matters: the effects are possible, not certain. The claim belongs to the habit, not to one note.</p>
+    <p>In your terms, the DevOps version is the retry button on a failing service. The deploy goes green tonight and the outage budget shrinks a little every week. Nobody decided to spend the budget; the retry just kept working.</p>
+    <p>So the pressure is doing the lips' job for them. The pitch arrives, and the sound arrives thinner and harder behind it, and the notes later in the session cost more than they did at the start.</p>
+    <p>Now the exception, because "least force" is not "no force". Contact pressure has to be enough to seal the lips against the rim. The target is the least force that still seals, not none. Concrete test: at the softest dynamic you can hold in tune, that is roughly your working pressure. Go softer and you are cheating the seal; go harder and you are renting the note.</p>
+    <p>The way back is the boring one: very soft practice. The embouchure article reports that much very soft practice can help a lip setting keep its aperture closed (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>). In this routine, soft is also where you can feel the difference between enough pressure and too much, because at a soft dynamic too much pressure kills the note outright.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 255" role="img" aria-labelledby="fig1-title">
+        <title id="fig1-title">The loop that pressing sets up</title>
+        <defs>
+          <marker id="f1-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="280" height="70" rx="8"/>
+          <rect x="340" y="30" width="280" height="70" rx="8" style="stroke: var(--warn)"/>
+          <rect x="340" y="170" width="280" height="70" rx="8"/>
+          <rect x="20" y="170" width="280" height="70" rx="8" style="stroke: var(--warn)"/>
+          <line x1="300" y1="65" x2="336" y2="65" marker-end="url(#f1-arrow)"/>
+          <line x1="480" y1="100" x2="480" y2="166" marker-end="url(#f1-arrow)"/>
+          <line x1="340" y1="205" x2="304" y2="205" marker-end="url(#f1-arrow)"/>
+          <line x1="160" y1="170" x2="160" y2="104" marker-end="url(#f1-arrow)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="160" y="58">The note goes thin</text>
+          <text x="160" y="82">above middle C</text>
+          <text x="480" y="58" style="fill: var(--warn)">You press the mouthpiece</text>
+          <text x="480" y="82" style="fill: var(--warn)">harder into the lips</text>
+          <text x="480" y="198">The pitch lifts, and</text>
+          <text x="480" y="222">you get the note back</text>
+          <text x="160" y="198" style="fill: var(--warn)">Sound forced and harsh;</text>
+          <text x="160" y="222" style="fill: var(--warn)">less stamina for the rest</text>
+          <text x="320" y="140" style="fill: var(--muted)">next round: more press</text>
+        </g>
+      </svg>
+      <figcaption>Figure 1. Every hard press buys the note now and pays for it out of the rest of the session, so the same note needs more press each time round.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">M1: the press is a fix</span>
+      <p>The tempting part is that you can hear it work. Thin note, press, note: problem solved, and the fix costs nothing you can hear. What you cannot hear is that the pressure did the lips' job, so the lips never learned the note, and the stamina that pays you back later is already spent. The right model is least force; the way back is very soft practice (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>).</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Work it out</span>
+      <p>A thin note comes back once you press harder. What did you buy, and what did you pay?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="true" data-why="You bought one note, with force doing the lips' work. What you paid is stamina, and it is paid by every note after that one, which is exactly the cost the pressure research names.">You bought the note, and paid with the stamina of the notes after it.</button></li>
+        <li><button type="button" data-correct="false" data-why="The pitch holding is the part you can hear. The cost lands later, on the next note and on the notes you have not played yet. Nothing about holding pitch makes the note free.">You bought the note, and paid nothing, because the pitch held every time.</button></li>
+        <li><button type="button" data-correct="false" data-why="This puts the cost on the same note that worked. The real cost is the forced, harsh sound and the stamina spent later in the session, not a slower start.">You bought the tone, and paid with a slower attack on that same note.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>You bought one note, with pressure doing the lips' job. You paid with the stamina of every note after it, and the horn's own description of too much pressure names the same trade: forced and harsh, less stamina (<a href="https://en.wikipedia.org/wiki/French_horn">French horn</a>). The fix belongs to the air, not the hand, and very soft practice is the way back.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="blocks">
+    <h2>The thirty minutes, in blocks <span class="section-time">3 min</span></h2>
+    <p>Rest is a scheduled block, not the failure to stop.</p>
+    <p>A <dfn>rest block</dfn> is a stretch of not playing, put on the page in advance, as long as the playing before it. The other three block names come with it. A <dfn>long tone</dfn> is one note held steady on one breath, while you listen to it from the inside. A <dfn>lip slur</dfn> is a move between two notes on one continuous air stream, with no re-tonguing and no valve change. You may have heard the first two names in horn rooms; used them or not, the third one is a name this routine coins for you today.</p>
+    <p>The arithmetic comes straight from the rule, and nowhere else. Fifteen minutes of playing means fifteen minutes of resting, because you rest as long as you play. That is thirty minutes, so the page is five play blocks of three minutes, each followed by a rest block of three.</p>
+    <p>Where the rests fall is the design, not the detail. A rest after each block is a rest taken while the lips are still good, which is when it recovers them. Fifteen minutes of rest collected at the end of one long session repairs the next morning, not the note you are trying to hit.</p>
+    <p>This is a routine, not a ritual. <a href="https://en.wikipedia.org/wiki/Donald_Reinhardt">Donald Reinhardt</a> built each student a routine around that player's anatomy rather than handing down one fixed set of steps, and he held breathing, tonguing and embouchure to be the three primary factors in brass technique. Yours is sized to two facts about you: a 30-minute evening, and a middle register that already works, starting on the F below middle C.</p>
+    <p>The material in the blocks comes from a long line of method books. Jean-Baptiste Arban's 1864 instruction method is still studied by modern brass players (<a href="https://en.wikipedia.org/wiki/Jean-Baptiste_Arban">Jean-Baptiste Arban</a>); the drills in your blocks belong to that lineage.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 322" role="img" aria-labelledby="fig2-title">
+        <title id="fig2-title">The thirty-minute warm-up as alternating play and rest blocks</title>
+        <g id="fig2-timeline" font-family="system-ui, sans-serif" font-size="18">
+          <text x="20" y="22" style="fill: var(--muted)">Minute</text>
+          <text x="112" y="22" style="fill: var(--muted)">The block. Click any row.</text>
+          <g class="tl-row play" data-block="b1" role="button" tabindex="0" aria-label="Minutes 0 to 3, long tones from the F below middle C">
+            <rect x="100" y="32" width="520" height="24" rx="5"/>
+            <text x="20" y="49">0 to 3</text>
+            <text x="112" y="49">Long tones, F below middle C up to the G</text>
+          </g>
+          <g class="tl-row" data-block="r" role="button" tabindex="0" aria-label="Minutes 3 to 6, rest block">
+            <rect x="100" y="60" width="520" height="24" rx="5"/>
+            <text x="20" y="77">3 to 6</text>
+            <text x="112" y="77">Rest block, as long as the playing</text>
+          </g>
+          <g class="tl-row play" data-block="b2" role="button" tabindex="0" aria-label="Minutes 6 to 9, long tones again softer">
+            <rect x="100" y="88" width="520" height="24" rx="5"/>
+            <text x="20" y="105">6 to 9</text>
+            <text x="112" y="105">Long tones again, softer than before</text>
+          </g>
+          <g class="tl-row" data-block="r" role="button" tabindex="0" aria-label="Minutes 9 to 12, rest block">
+            <rect x="100" y="116" width="520" height="24" rx="5"/>
+            <text x="20" y="133">9 to 12</text>
+            <text x="112" y="133">Rest block</text>
+          </g>
+          <g class="tl-row play" data-block="b3" role="button" tabindex="0" aria-label="Minutes 12 to 15, lip slurs from F up to C then F">
+            <rect x="100" y="144" width="520" height="24" rx="5"/>
+            <text x="20" y="161">12 to 15</text>
+            <text x="112" y="161">Lip slurs: F up to C, then up to F</text>
+          </g>
+          <g class="tl-row" data-block="c" role="button" tabindex="0" aria-label="Minutes 15 to 18, rest block then the four checks">
+            <rect x="100" y="172" width="520" height="24" rx="5"/>
+            <text x="20" y="189">15 to 18</text>
+            <text x="112" y="189">Rest block, then the four checks</text>
+          </g>
+          <g class="tl-row play" data-block="b4" role="button" tabindex="0" aria-label="Minutes 18 to 21, lip slurs again with short ends">
+            <rect x="100" y="200" width="520" height="24" rx="5"/>
+            <text x="20" y="217">18 to 21</text>
+            <text x="112" y="217">Lip slurs again, ends kept short</text>
+          </g>
+          <g class="tl-row" data-block="c" role="button" tabindex="0" aria-label="Minutes 21 to 24, rest block then the four checks">
+            <rect x="100" y="228" width="520" height="24" rx="5"/>
+            <text x="20" y="245">21 to 24</text>
+            <text x="112" y="245">Rest block, then the four checks</text>
+          </g>
+          <g class="tl-row play" data-block="b5" role="button" tabindex="0" aria-label="Minutes 24 to 27, easy middle register winding down">
+            <rect x="100" y="256" width="520" height="24" rx="5"/>
+            <text x="20" y="273">24 to 27</text>
+            <text x="112" y="273">Easy middle register, winding down</text>
+          </g>
+          <g class="tl-row" data-block="r" role="button" tabindex="0" aria-label="Minutes 27 to 30, rest block, session over">
+            <rect x="100" y="284" width="520" height="24" rx="5"/>
+            <text x="20" y="301">27 to 30</text>
+            <text x="112" y="301">Rest block. Session over at 30</text>
+          </g>
+        </g>
+      </svg>
+      <figcaption>Figure 2. Follow this top to bottom and the resting is already decided: every play block is matched by a rest block of the same length, and the two checks land in minutes 15 to 18 and 21 to 24.</figcaption>
+      <p class="block-notes" id="block-notes" aria-live="polite">Click a block above and you get what to listen for in it, and what done sounds like there.</p>
+      <details>
+        <summary>Reading without script? The notes for the five play blocks and the rests</summary>
+        <ul>
+          <li>Blocks 1 and 2, long tones: listen for the pitch already centred in the first second, and for no swell at the start. Done is the last note as steady as the first.</li>
+          <li>Blocks 3 and 4, lip slurs: one air speed across the change, and the top arriving at the bottom's volume. Done is no bump, no smudge, no push at the change.</li>
+          <li>Block 5, easy register: the point is the sound you already own. Done is you stop while it is still easy.</li>
+          <li>Rest blocks: the timer runs, horn off the lap, no buzzing, no "one more". Done is silence, the whole length.</li>
+          <li>Checks at minutes 15 to 18 and 21 to 24: run the four checks in section 7, then keep, shrink or stop.</li>
+        </ul>
+      </details>
+    </figure>
+
+    <aside class="note">The fifteen-plus-fifteen split is arithmetic on your teacher's rule and your thirty minutes. No published warm-up minute budget sits behind it, and I am not inventing one.</aside>
+
+    <div class="check">
+      <span class="label">Write the skeleton, closed book</span>
+      <p>Cover the page. Write the block order, the minutes each block holds, and where the rests fall. Then uncover it and mark what you missed.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Five play blocks of three minutes: long tones, long tones softer, lip slurs, lip slurs with short ends, easy middle register. A rest block of three minutes after each one. The four checks run twice, inside minutes 15 to 18 and 21 to 24.</p>
+        <p>If your rests ended up at the end, or shorter than the playing, the rule's arithmetic is broken, and that arithmetic is the whole design. The point of the page is that you never decide to stop. You arrive at a rest.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="dials">
+    <h2>Long tones: air speed and air amount <span class="section-time">4 min</span></h2>
+    <p>The long tone block is where you get the words you were missing. Two dials, not one.</p>
+    <p><dfn>Air speed</dfn> is how fast the air is moving through the lips. <dfn>Air amount</dfn> is how much air you put out over time. The horn's own description of pitch backs the split: it puts pitch in the speed of the air out of the lungs and diaphragm, together with how firm the lip opening is (<a href="https://en.wikipedia.org/wiki/French_horn">French horn</a>). Speed is one of the two things that set a pitch. Amount is not in that sentence; it sets how big the sound is.</p>
+    <p>The garden hose is the mechanism, in one image. Put your thumb over the nozzle and the water comes out faster, and you have added no water at all. Faster air works the same way: speed can rise while amount stays flat, because the opening got smaller and the air stayed the same.</p>
+    <p>Try this on one long tone, the G above middle C, in two attempts.</p>
+    <p>Attempt A: take the biggest breath you can, hold the chest up, and push. The amount is up and the speed is roughly where it was. The tone gets thinner and smaller, which is the opposite of what the big breath was for.</p>
+    <p>Attempt B: start the air moving fast and steadily out of the lungs, and let the lip opening come a little smaller, with no change in how loud you are blowing. The core of the note comes back at the same dynamic. Same pitch, same volume, and the difference you can hear is speed.</p>
+    <p>Now the ban. "Use more air" names neither dial, which is why you could never act on it. More of what, at what speed? Your teacher's advice and your own reflex were both unactionable, through no fault of yours. Say it as a dial instead: "faster air, same size" is a move, and "more air, same speed" is a different move.</p>
+    <p>One more thing to do with the long tone, and it is not a chore. Arnold Jacobs held that the student is better off focusing on the air and on musical expression, and letting the embouchure develop naturally around that (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>). Practically: hum the shape of the long tone in your head first, and blow the song. The setting tends to follow the tune, which is cheaper than rebuilding your lips while you think about your lips.</p>
+
+    <div class="box misconception">
+      <span class="label">M2: the big chest breath</span>
+      <p>It is tempting because it is the biggest lever the body offers. The sound is thin, so you reach for the biggest breath you know, and you brace the chest to hold it. The amount of air goes up; the speed does not, and the brace takes away the free belly the speed was going to come from, so the tone gets smaller. The exception is real too: a genuinely bigger sound needs more air, and that is the amount dial working at a speed you have already set. That is a different move from the one the thin top note needs.</p>
+    </div>
+
+    <figure>
+      <svg viewBox="0 0 640 230" role="img" aria-labelledby="fig3-title">
+        <title id="fig3-title">Air speed and air amount as two separate dials</title>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="30" width="290" height="110" rx="8" style="stroke: var(--accent)"/>
+          <rect x="330" y="30" width="290" height="110" rx="8"/>
+          <rect x="20" y="152" width="600" height="58" rx="8" style="stroke: var(--warn)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="165" y="58" style="fill: var(--accent)">Air speed</text>
+          <text x="165" y="86">Sets the pitch</text>
+          <text x="165" y="112">the air moves faster</text>
+          <text x="475" y="58">Air amount</text>
+          <text x="475" y="86">Sets the size of the sound</text>
+          <text x="475" y="112">more air, same pitch</text>
+          <text x="320" y="178" style="fill: var(--warn)">Your thin-note reflex turns the amount dial</text>
+          <text x="320" y="201" style="fill: var(--warn)">when the pitch dial is the one in use</text>
+        </g>
+      </svg>
+      <figcaption>Figure 3. Speed sets pitch and amount sets size, so the reflex of a bigger breath on a thin note turns the dial that is not in use, which is exactly what M2 looks like from the inside.</figcaption>
+    </figure>
+
+    <div class="check">
+      <span class="label">Sort the moves</span>
+      <p>Mark each move PITCH, SIZE or NEITHER. The six moves: a bigger breath; faster air; a harder press; a softer dynamic; a tighter chest; steady fast air on a soft note. Then check.</p>
+      <details>
+        <summary>Check your answer</summary>
+        <table>
+          <thead>
+            <tr><th>Move</th><th>Dial</th><th>Why</th></tr>
+          </thead>
+          <tbody>
+            <tr><td>A bigger breath</td><td>SIZE</td><td>More air out. It moves the pitch only if the speed changes too, and the brace usually stops that.</td></tr>
+            <tr><td>Faster air</td><td>PITCH</td><td>Speed is one of the two things that set pitch, with the firmness of the lip opening.</td></tr>
+            <tr><td>A harder press</td><td>NEITHER</td><td>It lifts the pitch by force. It sets no dial, and it rents the stamina.</td></tr>
+            <tr><td>A softer dynamic</td><td>SIZE</td><td>Amount down. Speed can stay exactly where it was, which is why soft high notes are possible.</td></tr>
+            <tr><td>A tighter chest</td><td>NEITHER</td><td>It blocks both dials: less room for amount, less freedom for speed.</td></tr>
+            <tr><td>Steady fast air on a soft note</td><td>PITCH</td><td>Speed up while the amount stays low. This is the move the thin note actually needs.</td></tr>
+          </tbody>
+        </table>
+        <p>The one to watch is "a bigger breath". It is the M2 reflex wearing a useful face: it turns up the size dial while your problem is on the pitch dial, and the chest brace costs you speed into the bargain. And "use more air" is banned from this routine's feedback, because it could mean any line in this table.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="slurs">
+    <h2>Lip slurs: one air stream across the change <span class="section-time">4 min</span></h2>
+    <p>The slur is the honest test of the two dials, because the tongue cannot restart anything in the middle of a move.</p>
+    <p>On an articulated note you can hide a late setting behind the tongue. Every note starts clean and the ear forgives the rest. On a slur there is no restart, so the air stream is what carries the change. If the speed does not rise going up, you will hear it, and so will the ensemble.</p>
+    <p>Here is the block, and it stays inside the register you already own. Slur a fifth up from the F below middle C to middle C, then a fourth on to the F above middle C, all on one steady air stream at soft to medium. One long slur instead: F up to the C, up to the F, then back down. The two notes above middle C are the ends of the slur, kept soft and brief. That is the exception to "inside the known register": above middle C is allowed here as a destination you pass through, never as somewhere you hold.</p>
+    <p>The top of every slur is met with faster air, never with a press. Concretely: think a faster air stream a beat before the change, and let the smaller lip opening follow the speed. If you meet the top note with the mouthpiece instead, you will still get there, and you will pay for it in the same currency as Figure 1.</p>
+    <p>Soft is not a preference in this block, it is the reason the block works: at a soft dynamic, too much pressure stops the note outright, so the dynamic itself shows you when the force is wrong. Loud hides that error; soft does not. The embouchure article also reports that much very soft practice helps a lip setting keep its aperture closed (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>).</p>
+    <p>How you tell the block went right, in order. You hear one line with no bump and no swell at the change. The top note arrives at the bottom note's volume. The breath before the slur is quiet, not gasped. Your jaw and shoulders stay where they were. If the top arrives louder than the bottom, something else moved with the pitch, and it was probably the mouthpiece.</p>
+    <p>How you handle a failed slur: stop, take a rest block when the block ends, and try it once after one long tone. Two failed attempts on the same note is not a puzzle about air. It is a sign, and the next section is about reading signs.</p>
+
+    <div class="check">
+      <span class="label">Predict, then check</span>
+      <p>Two predictions, before you look anything up. One: at the top note you add pressure instead of speed. What happens, and when? Two: why does this block start below middle C instead of on the notes you want to fix?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>One: the pitch arrives, so the press looks like it worked, and the cost is not on that note. It is on the forced, harsh sound and on the notes after it, because that is where stamina runs out (<a href="https://en.wikipedia.org/wiki/French_horn">French horn</a>). This is M1 with better manners. Saying "I firmed the mouthpiece at the top" is M1 wearing the name of a setting.</p>
+        <p>Two: because below middle C is where your setting is already reliable. Starting there means the slur tests the air stream, and nothing else. Start on the notes you want to fix and a bad result tells you nothing, because you cannot tell the range from the airstream. The exception is the brief, soft end of the slur: those notes appear, they do not get to be the workshop.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="stops">
+    <h2>Stop signs: four checks in ten seconds <span class="section-time">4 min</span></h2>
+    <p>Fatigue is observable, not a feeling.</p>
+    <p>A <dfn>stop sign</dfn> is one thing you check for during the session that has an action already written under it. Four of them, run in ten seconds, give you keep going, shrink or stop. The whole trick is that the decision was made earlier, on paper, while you could think.</p>
+    <p>You already do this at work. The abort criterion for a bad deploy is written down before the deploy, because the person standing inside the incident is the worst-placed person in the world to call it. Nobody inside wants to roll back, and tired lips are worse: they want one more try.</p>
+    <p>The four checks. Run them in the last ten seconds of the rest block at minutes 15 to 18 and 21 to 24, before the next play block starts, so you hear your own playing at a distance.</p>
+    <ol>
+      <li>Where is the top of your easy range now? Compare it with the top you had at minute five. Write that minute-five top on the page before you play, because memory is untrustworthy here.</li>
+      <li>Soft attacks: clean, or late? A late attack is the lip not responding to a small request, which is the first thing to go.</li>
+      <li>Has the pressure crept up? Put the mouthpiece on the lip at a soft dynamic and feel how hard it wants to sit there, next to the softest dynamic that still sealed at minute five.</li>
+      <li>Notes that were fine five minutes ago: play each one once. Stuffy, or airy? Stuffy means the lip is swelling shut on it; airy means it is not sealing.</li>
+    </ol>
+    <p>Be honest about the source of these four. The <a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a> article gives the mechanism, and the <a href="https://en.wikipedia.org/wiki/French_horn">French horn</a> article gives the stamina cost, and both are cited above. The four checks, and the thresholds under them, are this routine's own taught practice. No published list of stop-sign criteria was found for them, and I am not claiming one.</p>
+    <p>The verdicts. Nothing moved: keep the plan as written, and end at thirty. One or two signs: shrink. Three or four signs, or the same note going bad twice in one session: stop, write the line in the log, and put the horn down. The shrink verdict has a shape so you do not have to invent one: keep the play block you are about to start, take a minute or two out of what is left, and let each rest shrink to match the playing before it. The rule holds, so the arithmetic still closes. Take a minute out of each of the last two blocks and you finish at 28 minutes instead of 30.</p>
+    <p>The reason shrinking exists is that pushing past the signs does more than tire you. Teaching the embouchure to work damaged is this routine's reasoning, and that part is ours to defend, not a finding. The physical cost has a source: hard pressing combined with a pressurized exhale may raise intraocular and intracranial pressure and change heart rate and blood pressure (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>), and pressing is exactly what rises when you push through fatigue.</p>
+
+    <figure>
+      <svg viewBox="0 0 640 262" role="img" aria-labelledby="fig4-title">
+        <title id="fig4-title">From the ten-second check to keep going, shrink or stop</title>
+        <defs>
+          <marker id="f4-arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+            <path d="M0,0 L10,5 L0,10 z" fill="currentColor"/>
+          </marker>
+        </defs>
+        <g fill="none" stroke="currentColor" stroke-width="1.5">
+          <rect x="20" y="95" width="200" height="80" rx="8"/>
+          <rect x="300" y="20" width="320" height="60" rx="8" style="stroke: var(--ok)"/>
+          <rect x="300" y="105" width="320" height="60" rx="8" style="stroke: var(--accent)"/>
+          <rect x="300" y="190" width="320" height="60" rx="8" style="stroke: var(--warn)"/>
+          <line x1="220" y1="125" x2="296" y2="52" marker-end="url(#f4-arrow)"/>
+          <line x1="220" y1="135" x2="296" y2="135" marker-end="url(#f4-arrow)"/>
+          <line x1="220" y1="145" x2="296" y2="218" marker-end="url(#f4-arrow)"/>
+        </g>
+        <g fill="currentColor" font-family="system-ui, sans-serif" font-size="18" text-anchor="middle">
+          <text x="120" y="128">Ten-second check</text>
+          <text x="120" y="152">four signs</text>
+          <text x="460" y="44" style="fill: var(--ok)">Nothing moved: keep the plan</text>
+          <text x="460" y="66" style="fill: var(--ok)">and end at 30 minutes</text>
+          <text x="460" y="129" style="fill: var(--accent)">One or two signs: shrink</text>
+          <text x="460" y="151" style="fill: var(--accent)">cut minutes, keep every rest</text>
+          <text x="460" y="214" style="fill: var(--warn)">Three signs, or one note</text>
+          <text x="460" y="236" style="fill: var(--warn)">bad twice: stop for the day</text>
+        </g>
+      </svg>
+      <figcaption>Figure 4. The check has three exits, and the number of signs picks one, which is what stops ten seconds of checking from turning back into a debate.</figcaption>
+    </figure>
+
+    <div class="box misconception">
+      <span class="label">M3: playing until the lips fail feels like progress</span>
+      <p>It is tempting because it gives you a number. "I played until my lips gave out" reads like harder work than "I stopped at fourteen minutes with two signs", and the log looks more impressive. What that number measures is how far you pushed, not how much you taught your lips. Session 0001 is your own evidence: your 60 to 90 minute sessions end with dead lips, and two years back at the horn, thin and reedy is still the mission's problem.</p>
+    </div>
+
+    <div class="check" data-check>
+      <span class="label">Scenario judgment</span>
+      <p>Minute 18. The G was clean at minute 6 and is airy now, and the last two soft attacks were late. Keep, shrink or stop?</p>
+      <ul class="choices">
+        <li><button type="button" data-correct="false" data-why="Keeping means no sign moved. Here the top of the easy range dropped and the attacks went late: two signs. A clean G is a good minute 6, not a good minute 18.">Keep: the G only went airy once, so finish the plan at thirty.</button></li>
+        <li><button type="button" data-correct="false" data-why="Stop is for three or four signs, or one note bad twice. Stopping here throws away a rested start, which is the same error as keeping in the other direction.">Stop: the G is already airy, so end it now and write the log line.</button></li>
+        <li><button type="button" data-correct="true" data-why="Two signs, not three, and the note went bad once, not twice. That is exactly the shrink verdict: keep the blocks you have started, shorten what is left, and keep every rest equal to its playing.">Shrink: run the block started, shorten what is left, keep the rests.</button></li>
+      </ul>
+      <p class="feedback" aria-live="polite"></p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>Shrink. This is shrink-or-stop territory, not push territory. Two signs say the session has a tail; three or four, or the same note bad twice, would say stop.</p>
+        <p>Pushing through these two signs is where the cost lives: hard pressing under a pressurized exhale may raise eye and head pressure and change heart rate and blood pressure (<a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>), and pressure is what you add when you push. The shrinking is ours, not the research's: it is how this routine spends two signs without gambling the rest of the week.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="worked">
+    <h2>Worked example: Tuesday 7:00pm, then your turn <span class="section-time">4 min</span></h2>
+    <p>Reading the blocks is worth less than watching one run, with the checks inside it.</p>
+    <div class="box worked">
+      <span class="label">Worked example</span>
+      <p>Tuesday, 7:00pm, thirty minutes available, horn cold. Run Figure 2's timeline, and stop when the check says to.</p>
+      <ol>
+        <li><strong>Minute 0 to 3.</strong> Long tones from the F below middle C up to the G, one note per breath, soft to medium. Reason: this is where the setting is already proven, so the first block costs nothing.</li>
+        <li><strong>Minute 3 to 6.</strong> Rest block. Reason: the rule, not a feeling. Horn off the lap.</li>
+        <li><strong>Minute 6 to 9.</strong> Long tones again, softer than the first block. Listen for the same core the first block had. Reason: soft is where a too-hard setting cannot hide.</li>
+        <li><strong>Minute 9 to 12.</strong> Rest block.</li>
+        <li><strong>Minute 12 to 15.</strong> Lip slurs, F up to C, then up to the F, one air stream, ends soft and brief. Reason: the change tests the air, in the register that already works.</li>
+        <li><strong>Minute 15 to 18.</strong> Rest block. In its last ten seconds, the four checks. Result: the G was clean at minute 6 and is airy now, and two soft attacks were late. Two signs: shrink. Reason: the check fired, so the page decides, not the wish for one more.</li>
+        <li><strong>Minute 18 to 21.</strong> The slur block runs as written, with the tops shorter and faster air met early, because the lips are rested and the block is already started.</li>
+        <li><strong>Minute 21 to 24.</strong> Rest block, and the checks again: one sign left, so the plan stays shrunk.</li>
+        <li><strong>Minute 24 to 26.</strong> Easy middle register, two minutes instead of three. Reason: shrink takes its minute from the playing that is still to come.</li>
+        <li><strong>Minute 26 to 28.</strong> Rest block of two, matching the playing before it. Session over at 28.</li>
+        <li><strong>7:28pm.</strong> One line in the log: "14 played, 14 rested, 2 signs at 18, shrunk, no press." Playing 14 plus resting 14 is 28, so the rule held the whole way.</li>
+      </ol>
+    </div>
+    <p>Two tasks, and one repair.</p>
+    <div class="check">
+      <span class="label">Your turn</span>
+      <p>Task 1: tomorrow, set a timer and run the timeline exactly. Write one line in the log: the minute you stopped, and how many signs you had. Task 2: fix this broken plan against the rest rule, without looking at the timeline: "25 minutes of playing, then 5 minutes of rest at the end." What is wrong with it, and what does the corrected shape look like in a 30-minute evening?</p>
+      <details>
+        <summary>Check your answer</summary>
+        <p>What is wrong: the rests come after all the playing, so the rule is only paid at the end, by which time it buys nothing. Your own log is the evidence: sessions that run that way end with dead lips, and the lips give out at about fifteen minutes. The repair is also the reason 25 minutes of playing is not on offer this month.</p>
+        <p>The corrected shape in a 30-minute evening: play 15, rest 15, interleaved, in the block order from Figure 2. If you want to use all thirty minutes with less playing, do not move the rests to the end, take the minutes out of the playing instead: four 3-minute play blocks and one 1-minute block, each followed by a rest block equal to it, which is 13 played and 13 rested, and finishes 4 minutes early with the horn down. The one thing you never do is shorten a rest block to buy more playing. That is the rule, and the rule is the point.</p>
+      </details>
+    </div>
+  </section>
+
+  <section id="summary">
+    <h2>Summary: three sentences in your words <span class="section-time">2 min</span></h2>
+    <div class="box summary">
+      <ul>
+        <li>The page decides: five play blocks of three minutes, each followed by a rest block equal to it, so 15 minutes of playing and 15 of resting fill the evening.</li>
+        <li>Air speed moves the pitch, along with how firm the lip opening is; air amount moves how big the sound is. "More air" on its own names neither, so it cannot be acted on.</li>
+        <li>Four 10-second checks, run twice, convert to keep, shrink or stop with no debate, and the shrink verdict keeps every rest equal to the playing before it.</li>
+      </ul>
+      <p><strong>Say it in your own words:</strong> three sentences out loud, as if to a section mate ten minutes before rehearsal. Sentence one: what the blocks are, and why the rests are blocks. Right version has the rests scheduled and equal to the playing; "I rest when I feel tired" is the wrong version, because it hands the decision back to the cold lips. Sentence two: what speed and amount each control. Right version splits the dials; "more air fixes the top" is the wrong version, because it merges them into one dial you cannot turn. Sentence three: what the four signs tell you to do. Right version has the signs converting to keep, shrink or stop; "if it still plays, keep going" is the wrong version, because it makes the check a feeling again.</p>
+      <p>Say all three, then put one line in the log. The line is the proof the session happened; dead lips are not.</p>
+    </div>
+  </section>
+
+  <section id="further" class="go-further">
+    <h2>Go further</h2>
+    <p><strong>Read next, in this order:</strong></p>
+    <ol>
+      <li><a href="https://en.wikipedia.org/wiki/Embouchure">Embouchure</a>: what the lips actually do, the mouthpiece-pressure research behind least force, why very soft practice helps, and the Arnold Jacobs quote on air and musical expression. This is the mechanism section of your routine, in one article.</li>
+      <li><a href="https://en.wikipedia.org/wiki/French_horn">French horn</a>: pitch as the speed of air out of the lungs and diaphragm plus lip-aperture firmness, and the stamina cost of too much mouthpiece pressure. This is where the two dials come from.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Donald_Reinhardt">Donald Reinhardt</a>: why a warm-up is built per player rather than copied down, and the three primary factors of breathing, tonguing and embouchure.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Jean-Baptiste_Arban">Jean-Baptiste Arban</a>: the 1864 instruction method still studied by modern brass players, the oldest name in the lineage your blocks' drills belong to.</li>
+      <li><a href="https://en.wikipedia.org/wiki/Pedal_tone">Pedal tone</a>: the fundamental below the normal range. Named here, not used: the routine does not include them yet, and they are likely the next lesson's tool rather than tonight's.</li>
+    </ol>
+    <aside class="note">Two known communities I could not read from this workspace: <a href="https://www.reddit.com/r/horn/">r/horn</a> and the <a href="https://www.trumpetherald.com/forum/phpBB3/">Trumpet Herald forum</a>. Warm-up and endurance threads live there, and player experience reports too. Open them from your own browser and weigh them as experience, not as citations; the two articles above are where the mechanism comes from. One gap on my side: no reachable IHS or Horn Call warm-up article turned up here, and I will chase one before the next lesson.</aside>
+    <p>Two things this lesson deliberately left out. Mouthpiece buzzing alone, which you have never done, becomes the "is it the buzz or the horn?" check in a later lesson. And nothing above the G above middle C: the top of the range is not a warm-up tool, it is the thing the warm-up makes room for.</p>
+  </section>
+
+  <footer class="closing">
+    <p>Anything unclear? Ask me in the chat; I can explain any part again, another way, or go deeper.</p>
+    <p>A short quiz on this lesson is ready, quiz 0001: the blocks, the two dials and the stop signs. Ask me for it when you want to check what stuck.</p>
+  </footer>
+
+</main>
+<script>
+  // Practice checks: mark the chosen option and explain it at once.
+  document.querySelectorAll("[data-check]").forEach(function (box) {
+    var buttons = box.querySelectorAll("button[data-correct]");
+    var out = box.querySelector(".feedback");
+    buttons.forEach(function (button) {
+      button.addEventListener("click", function () {
+        buttons.forEach(function (b) { b.classList.remove("right", "wrong"); });
+        var right = button.getAttribute("data-correct") === "true";
+        button.classList.add(right ? "right" : "wrong");
+        if (out) { out.textContent = (right ? "Yes. " : "Not quite. ") + (button.getAttribute("data-why") || ""); }
+      });
+    });
+  });
+
+  // Figure 2: each block reveals what to listen for, and what done sounds like.
+  (function () {
+    var panel = document.getElementById("block-notes");
+    var group = document.getElementById("fig2-timeline");
+    if (!panel || !group) { return; }
+    var notes = {
+      b1: "Minutes 0 to 3, long tones from F below middle C to the G above. Listen for: the pitch already centred inside the first second, no wave or swell at the start, one steady stream to the end. Done sounds like: the last note as steady as the first, at the same dynamic.",
+      b2: "Minutes 6 to 9, long tones again, softer. Listen for: the core of the note still there at the lower dynamic, and the mouthpiece wanting to sit lighter. Done sounds like: soft without going airy, and no pressing to hold the pitch.",
+      b3: "Minutes 12 to 15, lip slurs F up to C then F. Listen for: one air speed across the change, and the top note arriving at the bottom note's volume. Done sounds like: one line with no bump, no smudge, no push at the change.",
+      b4: "Minutes 18 to 21, lip slurs again, ends kept short. Listen for: the faster air arriving before the change, not after it, and quiet preparation. Done sounds like: the top note touches and comes down at the same volume it left on.",
+      b5: "Minutes 24 to 27, easy middle register. Listen for: the sound you already own, nothing new asked for. Done sounds like: you stop while the block still feels easy, because that is what you bank for tomorrow.",
+      r: "Rest block. Listen for: nothing. Horn off the lap, no buzzing, no silent one-more in your head. Done sounds like: silence for the full length, then you start the next block.",
+      c: "Rest block, then the four checks in ten seconds. Check: your minute-5 top, soft attacks, whether the mouthpiece wants to sit heavier, and the notes that were fine five minutes ago. Done sounds like: keep, shrink or stop, with no debate."
+    };
+    var rows = group.querySelectorAll("[data-block]");
+    Array.prototype.forEach.call(rows, function (row) {
+      row.addEventListener("click", function () { show(row); });
+      row.addEventListener("keydown", function (event) {
+        var key = event.key;
+        if (key === "Enter" || key === " " || key === "Spacebar") {
+          if (event.preventDefault) { event.preventDefault(); }
+          show(row);
+        }
+      });
+    });
+    function show(row) {
+      var id = row.getAttribute("data-block");
+      if (Object.prototype.hasOwnProperty.call(notes, id)) {
+        panel.textContent = notes[id];
+      }
+      Array.prototype.forEach.call(rows, function (other) {
+        if (other === row) { other.classList.add("on"); } else { other.classList.remove("on"); }
+      });
+    }
+  })();
+</script>
+</body>
+</html>

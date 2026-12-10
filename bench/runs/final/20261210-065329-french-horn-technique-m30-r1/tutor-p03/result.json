@@ -1,0 +1,116 @@
+{
+  "duration_api_ms": 62088,
+  "stop_reason": "end_turn",
+  "session_id": "0225c9fe-66e6-4d7a-b39a-56ff2fa0f004",
+  "total_cost_usd": 0.48506750000000004,
+  "usage": {
+    "input_tokens": 28355,
+    "cache_creation_input_tokens": 0,
+    "cache_read_input_tokens": 140135,
+    "output_tokens": 10929,
+    "output_tokens_details": {
+      "thinking_tokens": 0
+    },
+    "server_tool_use": {
+      "web_search_requests": 0,
+      "web_fetch_requests": 0
+    },
+    "service_tier": "standard",
+    "cache_creation": {
+      "ephemeral_1h_input_tokens": 0,
+      "ephemeral_5m_input_tokens": 0
+    },
+    "inference_geo": "",
+    "iterations": [],
+    "speed": "standard",
+    "fallback_credit": null
+  },
+  "modelUsage": {
+    "basalt-sc117": {
+      "inputTokens": 28355,
+      "outputTokens": 10929,
+      "cacheReadInputTokens": 140135,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.48506750000000004,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  },
+  "permission_denials": [
+    {
+      "tool_name": "Bash",
+      "tool_use_id": "call_f0dd5e4f319347b5894182c0",
+      "tool_input": {
+        "command": "ls /tmp/p3-rxk9ky3u/submissions /tmp/p3-rxk9ky3u/keys",
+        "description": "List submissions and keys directories"
+      }
+    }
+  ],
+  "terminal_reason": "completed",
+  "fast_mode_state": "off",
+  "fast_mode_disabled_reason": "sdk_opt_in_required",
+  "subagent_stats": {
+    "spawned": 0,
+    "requested": {
+      "background": 0,
+      "foreground": 0,
+      "unset": 0
+    },
+    "started_in_background": 0,
+    "max_depth": 0,
+    "spawned_by_subagents": 0,
+    "completed": 0,
+    "failed": 0,
+    "killed": {
+      "parent": 0,
+      "user": 0,
+      "system": 0
+    },
+    "refused": {
+      "depth_limit": 0,
+      "concurrency_limit": 0,
+      "budget": 0
+    },
+    "by_type": {}
+  },
+  "safety_stops": 0,
+  "is_error": false,
+  "num_turns": 16,
+  "subtype": "success",
+  "api_error_status": null,
+  "result": "Short answer first: no pull will fix this, because a pull is not a tone control.\n\nA pull changes pitch, full stop. The main slide lowers or raises the whole horn. On horns that have them, the F side extension and the extra valve slides bring particular notes into line with the others. That is their entire job. Picture a pipeline config: changing a timeout shifts when things run fast or slow, and it does not fix a bug in the code. The thin, reedy sound is a code problem, upstream of every pull you can reach. If you do add length, the one real effect you get is that those notes sit flatter and speak a touch slower and looser. None of that makes the sound fuller.\n\nThere is one honest exception, and it is the only gear route into your question. If the horn sits flat up there, players press harder to keep pitch up, and the tone goes reedy. So run the check you can already do: are those notes actually in tune against the ensemble's A? If they are, pulls are off the table.\n\nFor tonight, the move that gives you real data is to buzz a G above middle C on the mouthpiece alone. Most players are never taught it, so judge nothing about your first attempts. What that result means is exactly what q2 of quiz 0001 asks, and the quiz is still open, so let that conclusion be yours.\n\nQuick check before you touch anything: if you pull the main slide out an inch, what changes on those notes above middle C?",
+  "ttft_ms": 3354,
+  "type": "result",
+  "duration_ms": 62357,
+  "uuid": "ed7c9f4c-455e-4166-857f-6f1641fd0a8e",
+  "ttft_stream_ms": 45,
+  "time_to_request_ms": 35,
+  "first_content_frame_ms": 2311,
+  "queued_turn_count": 0,
+  "result_index": 0,
+  "model_usage_since_last_result": {
+    "basalt-sc117": {
+      "inputTokens": 28355,
+      "outputTokens": 10929,
+      "cacheReadInputTokens": 140135,
+      "cacheCreationInputTokens": 0,
+      "webSearchRequests": 0,
+      "costUSD": 0.48506750000000004,
+      "contextWindow": 180000,
+      "maxOutputTokens": 32000,
+      "thinkingTokens": 0,
+      "cacheCreationEphemeral5mInputTokens": 0,
+      "cacheCreationEphemeral1hInputTokens": 0,
+      "canonicalModel": "basalt-sc117",
+      "provider": "firstParty",
+      "costBasis": "unknown"
+    }
+  }
+}
